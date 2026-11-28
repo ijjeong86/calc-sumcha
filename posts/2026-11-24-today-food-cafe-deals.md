@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-11-28
+updated: 2026-11-29
 deals:
   - name: "버거킹 2FOR6000 + 2FOR7000"
     period: "11월 14일 ~ 11월 29일"
@@ -69,6 +69,7 @@ deals:
     url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
     note: "설향 딸기 음료 5종 중 3잔 포함 총 15잔 구매 시 한정판 러그 증정. 한정 수량이라 일찍 끝날 수 있어요"
 log:
+  - "2026-11-29: 행사 확인, 변경 없음 (버거킹 2FOR 오늘 마감, 나머지 14개 진행 중)"
   - "2026-11-28: 폴 바셋 겨울 e-스탬프 기간 바로잡음 (적립·앱 예약 1/11, 수령 1/18까지, 한정 수량)"
   - "2026-11-28: 끝난 프랭크버거·한솥도시락·BBQ 블랙 프라이드 데이 빼고, 배스킨라빈스 케이크 굿즈 사전예약(~12/2)·폴 바셋 겨울 e-스탬프(~1/1) 추가, 14개로 정리"
   - "2026-11-27: 한솥도시락 블랙프라이데이(~11/27)·파파이스 두배로데이 블프위크(~11/30) 추가, 상시 행사(스타벅스 원 모어 커피)·bhc 1만원 페이백 추첨 빼고 15개로 정리"
