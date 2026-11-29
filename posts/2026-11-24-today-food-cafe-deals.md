@@ -10,12 +10,8 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-11-29
+updated: 2026-11-30
 deals:
-  - name: "버거킹 2FOR6000 + 2FOR7000"
-    period: "11월 14일 ~ 11월 29일"
-    url: "https://www.burgerking.co.kr/event/detail/1777"
-    note: "와퍼주니어·불고기와퍼주니어·콰트로치즈와퍼주니어·롱치킨버거 2개 묶음 할인"
   - name: "파파이스 두배로데이 블프위크"
     period: "11월 27일 ~ 11월 30일"
     url: "https://www.foodtoday.or.kr/news/article.html?no=210118"
@@ -69,6 +65,7 @@ deals:
     url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
     note: "설향 딸기 음료 5종 중 3잔 포함 총 15잔 구매 시 한정판 러그 증정. 한정 수량이라 일찍 끝날 수 있어요"
 log:
+  - "2026-11-30: 끝난 버거킹 2FOR6000+2FOR7000(~11/29) 빼고 13개로 정리 (파파이스·bhc·롯데리아·맥도날드 KT·파파존스 KT·네네치킨은 오늘 마감)"
   - "2026-11-29: 행사 확인, 변경 없음 (버거킹 2FOR 오늘 마감, 나머지 14개 진행 중)"
   - "2026-11-28: 폴 바셋 겨울 e-스탬프 기간 바로잡음 (적립·앱 예약 1/11, 수령 1/18까지, 한정 수량)"
   - "2026-11-28: 끝난 프랭크버거·한솥도시락·BBQ 블랙 프라이드 데이 빼고, 배스킨라빈스 케이크 굿즈 사전예약(~12/2)·폴 바셋 겨울 e-스탬프(~1/1) 추가, 14개로 정리"
@@ -90,8 +87,6 @@ faq:
   - q: "매일 몇 시에 바뀌나요?"
     a: "매일 아침 한 번 확인해서 고쳐요. 그날 오후에 새로 시작하는 깜짝 행사는 다음 날 반영될 수 있어요."
 sources:
-  - title: "버거킹 26년 11월 2FOR6000 + 2FOR7000원 프로모션 (버거킹 공식)"
-    url: "https://www.burgerking.co.kr/event/detail/1777"
   - title: "bhc, 블랙프라이데이 맞아 앱 고객 대상 프로모션 (핀포인트뉴스, 2026.11.24)"
     url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=507526"
   - title: "롯데리아, 11월 인기 메뉴 6종 최대 38% 할인 (한국금융경제신문)"
