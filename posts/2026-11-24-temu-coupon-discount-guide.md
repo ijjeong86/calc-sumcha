@@ -10,13 +10,14 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "테무 쿠폰팩|진짜 할인은?"
 icon: gift
 refresh: "monthly"
-updated: 2026-11-24
+updated: 2026-12-01
 deals:
   - name: "신규 가입 쿠폰팩"
     period: "상시 (계정별 다름)"
     url: "https://www.temu.com/kr"
     note: "여러 장의 조건부 쿠폰 묶음, 최소 주문금액 확인"
 log:
+  - "2026-12-01: 행사 확인, 변경 없음"
   - "2026-11-24: 처음 정리"
 lead: "테무 광고에서 '신규 가입하면 수십만원 쿠폰팩'이라는 문구를 자주 보죠. 그런데 막상 가입해 보면 그 금액을 한 번에 쓸 수 있는 게 아니에요. 쿠폰팩이 어떻게 생겼는지, 기존 회원은 어디서 할인을 받는지, 그리고 해외직구라서 꼭 챙겨야 할 면세 한도까지 정리했어요."
 summary:

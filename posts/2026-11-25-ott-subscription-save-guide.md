@@ -10,8 +10,9 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "OTT 4개 구독료|1년에 얼마?"
 icon: coins
 refresh: "monthly"
-updated: 2026-11-25
+updated: 2026-12-01
 log:
+  - "2026-12-01: 행사 확인, 변경 없음"
   - "2026-11-25: 처음 정리 (디즈니+ 11월 10일 요금 개편 반영)"
 lead: "넷플릭스에 티빙, 웨이브, 디즈니+까지 하나씩 늘리다 보면 한 달 구독료가 휴대폰 요금만큼 나와요. 그런데 같은 콘텐츠를 그대로 보면서도 요금을 꽤 줄이는 조합이 있어요. 요금제를 낮추는 것보다 '어디서 결제하느냐'가 더 큰 차이를 만들어요."
 summary:

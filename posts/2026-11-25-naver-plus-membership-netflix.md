@@ -10,8 +10,9 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "네이버플러스 넷플릭스|얼마 더 낼까?"
 icon: gift
 refresh: "monthly"
-updated: 2026-11-25
+updated: 2026-12-01
 log:
+  - "2026-12-01: 행사 확인, 변경 없음"
   - "2026-11-25: 처음 정리"
 lead: "네이버플러스 멤버십에 가입하면 넷플릭스를 볼 수 있다는 얘기, 들어 보셨죠? 맞는 말이지만 조건이 있어요. 어떤 요금제로 보느냐에 따라 추가로 내는 돈이 달라지고, 따로 구독하는 것보다 싼지도 달라져요."
 summary:

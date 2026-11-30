@@ -10,12 +10,8 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "아고다 할인|코드보다 큰 것"
 icon: gift
 refresh: "monthly"
-updated: 2026-11-24
+updated: 2026-12-01
 deals:
-  - name: "아고다 메가 세일"
-    period: "~ 11월 30일"
-    url: "https://www.agoda.com/ko-kr"
-    note: "참여 호텔 최대 60%, 항공 최대 30%"
   - name: "KB국민카드 × 아고다"
     period: "~ 12월 31일"
     url: "https://www.agoda.com/ko-kr"
@@ -33,6 +29,7 @@ deals:
     url: "https://www.agoda.com/ko-kr"
     note: "로그인 시 'VIP 특가' 표시 숙소"
 log:
+  - "2026-12-01: 끝난 아고다 메가 세일(~11/30) 빼고, 카드사 제휴 할인(~12/31)은 유지"
   - "2026-11-24: 카드사 제휴 할인(KB국민·현대·비자) 추가"
   - "2026-11-24: 처음 정리"
 lead: "아고다 결제창의 '프로모션 코드' 칸을 보면 일단 코드부터 찾게 되죠. 그런데 검색해서 나오는 코드는 대부분 몇 % 수준이에요. 같은 호텔, 같은 날짜인데 결제 금액이 달라지는 이유는 코드 말고도 여러 가지가 있어요."
