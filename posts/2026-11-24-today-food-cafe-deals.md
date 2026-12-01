@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-12-01
+updated: 2026-12-02
 deals:
   - name: "배스킨라빈스 NICI 키링 테디백 사전예약"
     period: "12월 2일까지 (수령 12월 9~13일)"
@@ -20,6 +20,14 @@ deals:
     period: "11월 19일 ~ 12월 2일"
     url: "https://www.kyochon.com"
     note: "교촌 앱 쿠폰상점에서 100포인트로 치킨 4,000원 할인쿠폰·사이드 교환권, 매일 오전 11시 선착순"
+  - name: "역전우동0410 우동 페스타"
+    period: "12월 1일 ~ 12월 3일"
+    url: "https://daily.hankooki.com/news/articleView.html?idxno=1430261"
+    note: "우동 5종(꼬치어묵·우삼겹마늘후추·새우튀김·새우완탕면·얼큰새우완탕면)과 미니덮밥·롤김밥·사이드돈까스 세트 2,000원 할인, 매장 식사 고객 대상"
+  - name: "컴포즈커피 × 디즈니 굿즈 세트 배민 할인"
+    period: "12월 13일까지"
+    url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=492538"
+    note: "배달의민족에서 앨리스 드립백 세트·디즈니 랜덤 스퀴시+아메리카노 세트 주문 시 1,500원 할인, 배달·포장 모두 1일 1회"
   - name: "배스킨라빈스 크리스마스 케이크 사전예약"
     period: "12월 15일까지"
     url: "https://www.segye.com/newsView/20261128502009"
@@ -52,6 +60,10 @@ deals:
     period: "12월 31일까지"
     url: "https://www.twosome.co.kr"
     note: "투썸하트 앱 주문·케이크 예약 때 결제액 최대 60%(매장 주문 50%)를 M포인트로 결제, 특수 매장 제외"
+  - name: "CU 12월 와인 할인전"
+    period: "12월 1일 ~ 12월 31일"
+    url: "https://supple.kr/news/cmx40f9cxdziikwp8k31bq07c"
+    note: "와인 270여 종 최대 72% 할인, 중고가 와인 70여 종은 네이버페이 머니·포인트 결제 시 30% 추가 할인. 자체 브랜드 '음mmm!' 22종은 행사 카드 결제 시 40% 추가 할인"
   - name: "스타벅스 겨울 e-프리퀀시"
     period: "10월 22일 ~ 12월 31일"
     url: "https://www.starbucks.co.kr"
@@ -61,6 +73,7 @@ deals:
     url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
     note: "설향 딸기 음료 5종 중 3잔 포함 총 15잔 구매 시 한정판 러그 증정. 한정 수량이라 일찍 끝날 수 있어요"
 log:
+  - "2026-12-02: 역전우동0410 우동 페스타(~12/3)·컴포즈커피 디즈니 세트 배민 1,500원 할인(~12/13)·CU 12월 와인 할인전 추가해 15개로 정리 (배스킨라빈스 NICI 굿즈·교촌 블프는 오늘 마감)"
   - "2026-12-01: 11월 말 끝난 파파이스·bhc·롯데리아 2건·맥도날드 KT·파파존스 KT·네네치킨 빼고, 배민 12월 배짱할인·KT 멤버십 12월 혜택(도미노 포장 50% 등)·파리바게뜨·뚜레쥬르·배스킨라빈스·파스쿠찌 크리스마스 사전예약 추가해 12개로 정리"
   - "2026-11-30: 끝난 버거킹 2FOR6000+2FOR7000(~11/29) 빼고 13개로 정리 (파파이스·bhc·롯데리아·맥도날드 KT·파파존스 KT·네네치킨은 오늘 마감)"
   - "2026-11-29: 행사 확인, 변경 없음 (버거킹 2FOR 오늘 마감, 나머지 14개 진행 중)"
@@ -84,6 +97,12 @@ faq:
   - q: "매일 몇 시에 바뀌나요?"
     a: "매일 아침 한 번 확인해서 고쳐요. 그날 오후에 새로 시작하는 깜짝 행사는 다음 날 반영될 수 있어요."
 sources:
+  - title: "[유통레이더] 역전우동0410 우동 페스타·배민 배짱할인 外 (데일리한국, 2026.11.30)"
+    url: "https://daily.hankooki.com/news/articleView.html?idxno=1430261"
+  - title: "컴포즈커피, 디즈니 협업 굿즈 세트 배달의민족 할인 (스페셜타임스, 2026.12.01)"
+    url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=492538"
+  - title: "CU·세븐일레븐 연말 와인·맥주 할인전 (머니투데이·서플, 2026.12.01)"
+    url: "https://supple.kr/news/cmx40f9cxdziikwp8k31bq07c"
   - title: "교촌치킨 앱 블랙프라이데이 프로모션 (한국금융신문, 2026.11.20)"
     url: "https://www.fntimes.com/html/view.php?ud=202611201209046849923defd0cc_18"
   - title: "투썸플레이스 2026 홀리데이 케이크 사전예약 (스페셜타임스, 2026.11.19)"

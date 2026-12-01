@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "무신사 블프 쿠폰|언제 쓸까?"
 icon: gift
 refresh: "weekly"
-updated: 2026-11-25
+updated: 2026-12-02
 deals:
   - name: "무진장 26 겨울 블프 본 행사"
     period: "11월 22일 19시 ~ 12월 2일 자정"
@@ -29,6 +29,7 @@ deals:
     url: "https://www.lotteeatz.com/event/main"
     note: "무진장 버거·팩 구매 시 무신사 행운권·오프라인 매장 할인 쿠폰"
 log:
+  - "2026-12-02: 행사 확인, 변경 없음 (무진장 겨울 블프 본 행사 오늘 자정 종료, 롯데리아 제휴는 12/16까지)"
   - "2026-11-25: 행사 확인, 변경 없음 (블프 행사 기간이라 확인 주기를 weekly로 올림)"
   - "2026-11-24: 공식 보도자료로 종료일 12월 2일로 바로잡고 오픈런 뽑기·카운트업·유즈드·롯데리아 제휴 추가"
   - "2026-11-24: 처음 정리"
