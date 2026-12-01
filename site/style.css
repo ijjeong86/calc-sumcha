@@ -439,3 +439,13 @@ summary{padding:16px 18px}
 /* 애드센스 자리가 광고를 못 받았을 때(unfilled) 빈 공간이 남지 않게 접어요 */
 ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .google-auto-placed:has(ins[data-ad-status="unfilled"]){display:none!important}
+/* 공유 버튼 (share.js) */
+.share-bar{margin:22px 0 6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.share-bar.is-calc{margin:0}
+.share-msg{margin:0;font-size:.9rem;font-weight:600}
+.share-btns{display:flex;flex-wrap:wrap;gap:8px}
+.share-btns button{font:inherit;font-size:.88rem;border-radius:999px;padding:8px 15px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.share-btns .share-main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.share-btns button:hover{filter:brightness(.96)}
+.share-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#1b1f1d;color:#fff;padding:10px 16px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.share-toast.on{opacity:1;transform:translate(-50%,0)}

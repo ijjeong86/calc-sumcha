@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="숨차의 경제노트">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="style.css?v=20261125c">
+<link rel="stylesheet" href="style.css?v=20261201a">
 <link rel="alternate" type="application/rss+xml" title="숨차의 경제노트" href="https://calc-sumcha.com/rss.xml">
 <link rel="canonical" href="https://calc-sumcha.com/subscription.html">
 <!-- [광고 승인 코드 자리] 애드센스·애드핏에서 "head 안에 넣으세요"라고 주는 코드가 있으면 이 줄 바로 아래에 붙여 넣으세요 -->
@@ -201,6 +201,7 @@ $("form").addEventListener("input",e=>{const k=e.target.dataset.k,f=e.target.dat
   else if(f==="use")ST[k].use=e.target.value;
   else if(f==="name"){ST[k].name=e.target.value;if(e.target.value&&!ST[k].on){ST[k].on=1;$("r-"+k).classList.remove("off");$("r-"+k).querySelector('[data-f="on"]').checked=true;}}
   const c=$("exampleChip");if(c)c.hidden=true;save();render();});
+window.SHARE_STATE={get:()=>ST,set:o=>{if(o&&typeof o==="object"){ST=o;save();draw();render();["ai","car","fix","etc"].forEach(g=>{if(SVC.some(x=>x.g===g&&ST[x.k]&&ST[x.k].on)){const d=$("g-"+g).closest("details");if(d)d.open=true;}});}}};
 draw();render();
 fetch("data/fx.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.usd&&d.usd.rate){U=d.usd.rate;$("usdNote").textContent=`달러로 결제하는 구독은 ${d.date} 환율(1달러 ${U.toLocaleString("ko-KR")}원)에 부가세 10%를 더해 원화로 바꿨어요. 카드 해외결제 수수료(약 1~1.5%)는 빠져 있어요.`;draw();render();}}).catch(()=>{});
 ["ai","car","fix","etc"].forEach(g=>{if(SVC.some(x=>x.g===g&&ST[x.k]&&ST[x.k].on)){const d=$("g-"+g).closest("details");if(d)d.open=true;}});
@@ -215,6 +216,7 @@ fetch("data/fx.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{if
   <a class="minor" href="about.html">소개</a><a class="minor" href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a>
   <a href="https://blog.naver.com/ijjeong86" target="_blank" rel="noopener">네이버 블로그</a>
 </div>
+<script src="/share.js?v=1" defer></script>
 <script src="/nav.js?v=3" defer></script>
 </body>
 </html>
