@@ -50,37 +50,62 @@
 .mc-links button{border:0;background:none;color:var(--muted);font:inherit;font-size:.86rem;padding:0;cursor:pointer;text-decoration:underline}
 .mc-item.is-past{opacity:.55}
 .mc-empty{color:var(--muted);font-size:.9rem;padding:10px 0}
-.mc-cal{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:14px 14px 10px;margin:6px 0 18px;touch-action:pan-y;user-select:none}
-.mc-cal-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
-.mc-cal-head h2{margin:0 auto 0 0;font-size:1.25rem;order:-1;flex:1;white-space:nowrap}
-.mc-cal-head h2 small{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:4px}
-.mc-nav,.mc-today{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;height:36px;min-width:36px;font:inherit;font-size:1.2rem;cursor:pointer;line-height:1}
-.mc-today{font-size:.82rem;padding:0 12px}
-.mc-nav:disabled{opacity:.35;cursor:default}
-.mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.mc-dow{font-size:.74rem;color:var(--muted);text-align:center;padding:2px 0 4px}
-.mc-dow.sun,.mc-day.sun .n{color:var(--owe)}
-.mc-day{min-height:74px;border-radius:8px;padding:5px 5px 4px;background:var(--field);display:flex;flex-direction:column;gap:2px;min-width:0;border:1px solid transparent;cursor:default;font:inherit;text-align:left;color:var(--ink)}
-.mc-day.blank{background:transparent}
-.mc-day.has{cursor:pointer}
-.mc-day.has:hover{border-color:var(--accent)}
-.mc-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mc-cal{--sat:#2f6fd6;--hol:#d1453b;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:20px 20px 14px;margin:8px 0 20px;touch-action:pan-y;user-select:none;box-shadow:0 10px 30px rgba(16,32,26,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mc-cal{--sat:#7aa7f0;--hol:#f08a80}}
+:root[data-theme="dark"] .mc-cal{--sat:#7aa7f0;--hol:#f08a80}
+.mc-cal-head{display:flex;align-items:flex-end;gap:8px;margin-bottom:6px}
+.mc-cal-head h2{margin:0 auto 0 0;order:-1;flex:1;line-height:1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.mc-cal-head h2 .y{font-size:.95rem;color:var(--muted);font-weight:600}
+.mc-cal-head h2 .m{font-size:2.1rem;font-weight:800;letter-spacing:-.04em}
+.mc-nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.mc-nav svg{width:18px;height:18px}
+.mc-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.mc-nav:disabled{opacity:.3;cursor:default}
+.mc-today{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:0 14px;cursor:pointer}
+.mc-today:hover{border-color:var(--accent);color:var(--accent)}
+.mc-sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.mc-sum span{font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--field);color:var(--muted)}
+.mc-sum .s-end{background:var(--owe-soft);color:var(--owe)} .mc-sum .s-hol{color:var(--hol)}
+.mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mc-dow{font-size:.74rem;font-weight:600;color:var(--muted);text-align:center;padding:8px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--field)}
+.mc-dow.sun{color:var(--hol)} .mc-dow.sat{color:var(--sat)}
+.mc-day{border-radius:0;appearance:none;min-height:96px;padding:6px 6px 5px;background:var(--surface);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;font:inherit;text-align:left;color:var(--ink);cursor:default;transition:background .15s}
+.mc-day.blank{background:var(--field)}
+.mc-day.has{cursor:pointer} .mc-day.has:hover{background:var(--accent-soft)}
 .mc-day.sel{background:var(--accent-soft)}
-.mc-day .n{font-size:.8rem;font-weight:600}
-.mc-day .ev{font-size:.68rem;line-height:1.25;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc-day .ev.end{background:var(--owe-soft);color:var(--owe)}
-.mc-day .ev.start{background:var(--accent-soft);color:var(--accent)}
-.mc-day .ev.past{opacity:.5}
-.mc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.76rem;color:var(--muted);margin:10px 2px 0}
-.mc-legend .dot{display:inline-block;width:9px;height:9px;border-radius:3px}
-.mc-legend .dot.end{background:var(--owe)} .mc-legend .dot.start{background:var(--accent)}
+.mc-day .top{display:flex;align-items:center;gap:4px;min-width:0}
+.mc-day .n{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.mc-day.sun .n,.mc-day.hol .n{color:var(--hol)} .mc-day.sat:not(.hol) .n{color:var(--sat)}
+.mc-day.today .n{background:var(--accent);color:#fff}
+.mc-day .hn{font-size:.66rem;font-weight:600;color:var(--hol);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-day .evs{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mc-day .ev{font-size:.68rem;font-weight:600;line-height:1.3;padding:2px 5px 2px 6px;border-radius:4px;border-left:3px solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-day .ev.end{background:var(--owe-soft);color:var(--owe);border-color:var(--owe)}
+.mc-day .ev.start{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.mc-day .ev.past{opacity:.45}
+.mc-day .more{font-size:.66rem;color:var(--muted);padding-left:4px}
+.mc-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:.76rem;color:var(--muted);margin:12px 2px 0}
+.mc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mc-legend .i-end{background:var(--owe)} .mc-legend .i-start{background:var(--accent)} .mc-legend .i-hol{background:var(--hol)}
 .mc-legend .hint{margin-left:auto}
-.mc-grid.slide-l{animation:mcl .22s ease} .mc-grid.slide-r{animation:mcr .22s ease}
-@keyframes mcl{from{opacity:.2;transform:translateX(24px)}to{opacity:1;transform:none}}
-@keyframes mcr{from{opacity:.2;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.mc-holis{font-size:.8rem;color:var(--muted);margin:8px 2px 0}
+.mc-holis b{color:var(--hol);font-weight:600}
+.mc-grid.slide-l{animation:mcl .24s ease} .mc-grid.slide-r{animation:mcr .24s ease}
+@keyframes mcl{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes mcr{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.mc-grid.slide-l,.mc-grid.slide-r{animation:none}}
 .mc-item.flash{background:var(--accent-soft);border-radius:8px}
-@media (max-width:640px){.mc-day{min-height:52px;padding:4px 3px;align-items:center}.mc-day .ev{width:7px;height:7px;padding:0;border-radius:50%;font-size:0}.mc-day .ev.end{background:var(--owe)}.mc-day .ev.start{background:var(--accent)}.mc-day .evs{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.mc-legend .hint{margin-left:0;width:100%}}
+@media (max-width:640px){
+  .mc-cal{padding:16px 12px 12px;border-radius:16px}
+  .mc-cal-head h2 .m{font-size:1.8rem}
+  .mc-day{min-height:58px;padding:4px 2px;align-items:center}
+  .mc-day .top{flex-direction:column;gap:0}
+  .mc-day .hn{font-size:.56rem;max-width:100%;letter-spacing:-.04em}
+  .mc-day .evs{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:2px}
+  .mc-day .ev{width:7px;height:7px;padding:0;border:0;border-radius:50%;font-size:0}
+  .mc-day .ev.end{background:var(--owe)} .mc-day .ev.start{background:var(--accent)}
+  .mc-day .more{display:none}
+  .mc-legend .hint{margin-left:0;width:100%}}
 @media (max-width:640px){.mc-item{grid-template-columns:minmax(0,1fr)}.mc-when b{display:inline;margin-right:6px}}
 </style>
 <!-- calc-ld --><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "돈 달력 2027 | 세금·신청 마감일 한눈에 (자동차세 연납·연말정산·종소세·장려금)", "description": "2026년 12월~2027년 12월 자동차세 연납, 연말정산, 부가세, 종합소득세, 근로·자녀장려금, 재산세, 종부세, 연금저축 마감까지 돈 관련 일정을 달별로 모으고 D-day로 알려 주는 돈 달력. 나한테 해당하는 일정만 골라 보고 휴대폰 캘린더에 넣을 수 있어요", "url": "https://calc-sumcha.com/money-calendar.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "숨차의 경제노트"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "날짜가 고지서와 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "지방세(자동차세·재산세·주민세)는 지자체 고지서에 적힌 납부기한이 기준이에요. 이 달력은 법정 기한으로 계산했으니, 고지서나 국세청 안내와 다르면 그쪽을 따르세요. 알려 주시면 고칠게요."}}, {"@type": "Question", "name": "\"발표 전\"은 무슨 뜻이에요?", "acceptedAnswer": {"@type": "Answer", "text": "해마다 열리지만 올해 날짜가 아직 공식 발표되지 않은 일정이에요. 보통 열리는 달에 표시해 두고, 발표가 나오면 날짜를 넣어요."}}, {"@type": "Question", "name": "캘린더에 추가하면 개인정보가 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 일정 파일은 이 화면에서 바로 만들어져 내 기기로 내려받아지고, 어디에도 보내지 않아요."}}]}]</script><!-- /calc-ld -->
@@ -101,13 +126,15 @@
   <section class="mc-now" id="now"><h2>지금 챙길 일</h2><div id="nowList"></div></section>
   <section class="mc-cal" id="cal" aria-label="돈 달력">
     <div class="mc-cal-head">
-      <button type="button" class="mc-nav" id="prev" aria-label="이전 달">‹</button>
+      <button type="button" class="mc-nav" id="prev" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <h2 id="calTitle" aria-live="polite"></h2>
-      <button type="button" class="mc-nav" id="next" aria-label="다음 달">›</button>
+      <button type="button" class="mc-nav" id="next" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
       <button type="button" class="mc-today" id="toToday">오늘</button>
     </div>
+    <div class="mc-sum" id="calSum"></div>
     <div class="mc-grid" id="grid" role="grid"></div>
-    <p class="mc-legend"><span class="dot end"></span>마감 <span class="dot start"></span>시작 <span class="hint">옆으로 밀거나 ‹ › 를 눌러 다음 달을 봐요</span></p>
+    <p class="mc-holis" id="calHoli" hidden></p>
+    <p class="mc-legend"><span><i class="i-end"></i>마감</span><span><i class="i-start"></i>신청 시작</span><span><i class="i-hol"></i>공휴일</span><span class="hint">옆으로 밀거나 화살표를 눌러 다음 달을 봐요</span></p>
   </section>
   <div id="monthList"></div>
 
@@ -136,7 +163,7 @@
   <p class="ad-note" id="coupangNote" hidden>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
 
-<script src="/money-calendar.js?v=2"></script>
+<script src="/money-calendar.js?v=3"></script>
 <script>
 const $=id=>document.getElementById(id);
 (function(){var s=$("adCoupang");if(s&&s.children.length)$("coupangNote").hidden=false;})();
@@ -172,16 +199,22 @@ function evOf(list,k){ // 이 달 일정: 마감이 이 달 + 이 달에 시작�
   return {ends,starts};}
 function drawCal(dir){
   const list=MC.filter(mine), {ends,starts}=evOf(list,CUR), [y,m]=CUR.split("-").map(Number);
-  $("calTitle").innerHTML=`${y}년 ${m}월`+(ends.length?` <small>마감 ${ends.filter(e=>!e.tbd).length}건</small>`:"");
+  const H=window.MC_HOLI||{}, hol=Object.keys(H).filter(d=>d.slice(0,7)===CUR).sort();
+  $("calTitle").innerHTML=`<span class="m">${m}월</span><span class="y">${y}</span>`;
+  const nEnd=ends.filter(e=>!e.tbd).length;
+  $("calSum").innerHTML=(nEnd?`<span class="s-end">마감 ${nEnd}건</span>`:`<span>마감 없음</span>`)+(starts.length?`<span>신청 시작 ${starts.length}건</span>`:"")+(hol.length?`<span class="s-hol">공휴일 ${hol.length}일</span>`:"");
+  $("calHoli").hidden=!hol.length;
+  $("calHoli").innerHTML=hol.length?"이달 쉬는 날 · "+hol.map(d=>`<b>${+d.slice(8)}일</b> ${H[d]}`).join(" · "):"";
   $("prev").disabled=CUR<=MIN; $("next").disabled=CUR>=MAX;
   const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(), days=new Date(Date.UTC(y,m,0)).getUTCDate();
-  let h="일월화수목금토".split("").map((d,i)=>`<div class="mc-dow${i===0?" sun":""}">${d}</div>`).join("");
+  let h="일월화수목금토".split("").map((d,i)=>`<div class="mc-dow${i===0?" sun":i===6?" sat":""}">${d}</div>`).join("");
   for(let i=0;i<first;i++)h+=`<div class="mc-day blank"></div>`;
-  for(let d=1;d<=days;d++){const ds=`${CUR}-${pad(d)}`,dow=(first+d-1)%7;
-    const e1=ends.filter(e=>!e.tbd&&e.end===ds), e2=starts.filter(e=>e.start===ds);
-    const has=e1.length||e2.length;
-    const evs=e1.map(e=>`<span class="ev end${e.end<T?" past":""}" title="${e.title} 마감">${e.title}</span>`).join("")+e2.map(e=>`<span class="ev start" title="${e.title} 시작">${e.title}</span>`).join("");
-    h+=`<button type="button" class="mc-day${dow===0?" sun":""}${ds===T?" today":""}${has?" has":""}${SELD===ds?" sel":""}" data-d="${ds}" ${has?"":"tabindex=-1"} aria-label="${m}월 ${d}일${has?`, 일정 ${e1.length+e2.length}건`:""}"><span class="n">${d}</span><span class="evs">${evs}</span></button>`;}
+  for(let d=1;d<=days;d++){const ds=`${CUR}-${pad(d)}`,dow=(first+d-1)%7,hn=H[ds];
+    const e1=ends.filter(e=>!e.tbd&&e.end===ds), e2=starts.filter(e=>e.start===ds), all=[...e1.map(e=>[e,"end"]),...e2.map(e=>[e,"start"])];
+    const has=all.length, MAXS=3;
+    const evs=all.slice(0,MAXS).map(([e,k])=>`<span class="ev ${k}${k==="end"&&e.end<T?" past":""}" title="${e.title} ${k==="end"?"마감":"시작"}">${e.title}</span>`).join("")+(all.length>MAXS?`<span class="more">+${all.length-MAXS}</span>`:"");
+    h+=`<button type="button" class="mc-day${dow===0?" sun":dow===6?" sat":""}${hn?" hol":""}${ds===T?" today":""}${has?" has":""}${SELD===ds?" sel":""}" data-d="${ds}" ${has?"":"tabindex=-1"} aria-label="${m}월 ${d}일${hn?" "+hn:""}${has?`, 일정 ${has}건`:""}"><span class="top"><span class="n">${d}</span>${hn?`<span class="hn">${hn}</span>`:""}</span><span class="evs">${evs}</span></button>`;}
+  const rest=(7-(first+days)%7)%7;for(let i=0;i<rest;i++)h+=`<div class="mc-day blank"></div>`;
   const g=$("grid");g.innerHTML=h;g.classList.remove("slide-l","slide-r");if(dir){void g.offsetWidth;g.classList.add(dir>0?"slide-l":"slide-r");}
   const sortE=(a,b)=>(a.tbd?"9":a.end).localeCompare(b.tbd?"9":b.end);
   let out=`<section class="mc-month"><h2>${m}월 마감 일정 <small>${ends.length}건</small></h2>`+(ends.length?ends.sort(sortE).map(e=>item(e,true)).join(""):`<p class="mc-empty">${SEL.length?"고른 조건에 맞는 ":""}이 달에 마감되는 일정이 없어요.</p>`)+`</section>`;
