@@ -105,7 +105,7 @@
       var after = $(".post-faq", post) || $("article.post-body", post);
       if (after) after.insertAdjacentElement("afterend", bar("post"));
     } else {
-      var now = $("#now"); // 돈 달력
+      var now = $("#monthList") || $("#now"); // 돈 달력
       if (now) now.insertAdjacentElement("afterend", bar("page"));
     }
   }
