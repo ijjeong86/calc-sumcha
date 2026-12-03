@@ -10,12 +10,8 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-12-03
+updated: 2026-12-04
 deals:
-  - name: "역전우동0410 우동 페스타"
-    period: "12월 1일 ~ 12월 3일"
-    url: "https://daily.hankooki.com/news/articleView.html?idxno=1430261"
-    note: "우동 5종(꼬치어묵·우삼겹마늘후추·새우튀김·새우완탕면·얼큰새우완탕면)과 미니덮밥·롤김밥·사이드돈까스 세트 2,000원 할인, 매장 식사 고객 대상"
   - name: "교촌치킨 땡겨요 × 신한 SOL트래블J 할인"
     period: "12월 2일 ~ 12월 6일"
     url: "https://www.thepublic.kr/news/articleView.html?idxno=328721"
@@ -60,6 +56,10 @@ deals:
     period: "12월 31일까지"
     url: "https://www.twosome.co.kr"
     note: "투썸하트 앱 주문·케이크 예약 때 결제액 최대 60%(매장 주문 50%)를 M포인트로 결제, 특수 매장 제외"
+  - name: "또봉이통닭 12월 배달앱 연말 할인"
+    period: "12월 1일 ~ 12월 31일 (앱별 기간 다름)"
+    url: "https://supple.kr/news/cmx7gqlu5hot1qv7iet2jf9ht"
+    note: "땡겨요 12/1~13 2만원 이상 3,000원·12/14~31 5,000원, 요기요 12월 한 달 1만9,000원 이상 3,000원, 쿠팡이츠 12/1~6·12/14~27 2만원 이상 3,000원, 배민 12/7~13·12/28~31 1만9,000원 이상 3,000원 쿠폰"
   - name: "CU 12월 와인 할인전"
     period: "12월 1일 ~ 12월 31일"
     url: "https://supple.kr/news/cmx40f9cxdziikwp8k31bq07c"
@@ -73,6 +73,7 @@ deals:
     url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
     note: "설향 딸기 음료 5종 중 3잔 포함 총 15잔 구매 시 한정판 러그 증정. 한정 수량이라 일찍 끝날 수 있어요"
 log:
+  - "2026-12-04: 끝난 역전우동0410 우동 페스타(~12/3) 빼고, 또봉이통닭 12월 배달앱 연말 할인(땡겨요·요기요·쿠팡이츠·배민, ~12/31) 추가해 15개 유지"
   - "2026-12-03: 끝난 배스킨라빈스 NICI 굿즈·교촌 블프 빼고, 교촌 땡겨요×신한 SOL트래블J 1만2,000원 할인(~12/6)·배민 크리스마스 케이크 사전예약(~12/18)·GS25 12월 배달 주문 할인 추가, 증정 행사인 스타벅스 e-프리퀀시 빼서 15개로 정리 (역전우동 우동 페스타는 오늘 마감)"
   - "2026-12-02: 역전우동0410 우동 페스타(~12/3)·컴포즈커피 디즈니 세트 배민 1,500원 할인(~12/13)·CU 12월 와인 할인전 추가해 15개로 정리 (배스킨라빈스 NICI 굿즈·교촌 블프는 오늘 마감)"
   - "2026-12-01: 11월 말 끝난 파파이스·bhc·롯데리아 2건·맥도날드 KT·파파존스 KT·네네치킨 빼고, 배민 12월 배짱할인·KT 멤버십 12월 혜택(도미노 포장 50% 등)·파리바게뜨·뚜레쥬르·배스킨라빈스·파스쿠찌 크리스마스 사전예약 추가해 12개로 정리"
@@ -104,8 +105,8 @@ sources:
     url: "https://daily.hankooki.com/news/articleView.html?idxno=1431219"
   - title: "[유통레이더] 도미노피자 KT 포장 50%·배민 크리스마스 케이크 사전예약 外 (데일리한국, 2026.12.01)"
     url: "https://daily.hankooki.com/news/articleView.html?idxno=1430696"
-  - title: "[유통레이더] 역전우동0410 우동 페스타·배민 배짱할인 外 (데일리한국, 2026.11.30)"
-    url: "https://daily.hankooki.com/news/articleView.html?idxno=1430261"
+  - title: "또봉이통닭, 12월 주요 배달앱 연말 프로모션 (머니투데이·서플, 2026.12.03)"
+    url: "https://supple.kr/news/cmx7gqlu5hot1qv7iet2jf9ht"
   - title: "컴포즈커피, 디즈니 협업 굿즈 세트 배달의민족 할인 (스페셜타임스, 2026.12.01)"
     url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=492538"
   - title: "CU·세븐일레븐 연말 와인·맥주 할인전 (머니투데이·서플, 2026.12.01)"
