@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="숨차의 경제노트">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="style.css?v=20261203c">
+<link rel="stylesheet" href="style.css?v=20261203d">
 <link rel="alternate" type="application/rss+xml" title="숨차의 경제노트" href="https://calc-sumcha.com/rss.xml">
 <link rel="canonical" href="https://calc-sumcha.com/money-calendar.html">
 <!-- [광고 승인 코드 자리] 애드센스·애드핏에서 "head 안에 넣으세요"라고 주는 코드가 있으면 이 줄 바로 아래에 붙여 넣으세요 -->
@@ -27,7 +27,8 @@
 
 <style>
 .mc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.mc-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:.86rem;cursor:pointer}
+.mc-chips button{display:inline-flex;align-items:center;min-height:38px;border:1px solid transparent;background:var(--field);color:var(--ink);border-radius:999px;padding:7px 15px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.mc-chips button:hover{border-color:var(--accent);background:var(--accent-soft)}
 .mc-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .mc-now{border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin:18px 0 26px;background:var(--surface)}
 .mc-now h2{font-size:1.05rem;margin:14px 0 6px}
@@ -57,11 +58,11 @@
 .mc-cal-head h2{margin:0 auto 0 0;order:-1;flex:1;line-height:1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .mc-cal-head h2 .y{font-size:.95rem;color:var(--muted);font-weight:600}
 .mc-cal-head h2 .m{font-size:2.1rem;font-weight:800;letter-spacing:-.04em}
-.mc-nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.mc-nav{width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:var(--field);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .mc-nav svg{width:18px;height:18px}
 .mc-nav:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .mc-nav:disabled{opacity:.3;cursor:default}
-.mc-today{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:0 14px;cursor:pointer}
+.mc-today{height:38px;border-radius:999px;border:1px solid transparent;background:var(--field);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:0 14px;cursor:pointer}
 .mc-today:hover{border-color:var(--accent);color:var(--accent)}
 .mc-sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .mc-sum span{font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--field);color:var(--muted)}

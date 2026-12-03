@@ -226,7 +226,7 @@ function pageCat(c, all) {
   const list = all.filter(p => p.category === c.name);
   let s = head({ title: `${c.name} 정보 | 숨차의 경제노트`, desc: c.desc, url, image: `${SITE}/og-site.png` }) + rails;
   s += `<div class="wrap">\n${nav(c.key)}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › ${esc(c.name)}</nav>\n<h1>${esc(c.name)}</h1>\n<p class="post-lead">${esc(c.desc)}</p>\n`;
-  if (c.calcs.length) s += `<div class="cat-calcs">${c.calcs.map(([h, t]) => `<a href="${h}">${esc(t)} <b>→</b></a>`).join("")}</div>\n`;
+  if (c.calcs.length) s += `<div class="cat-calcs">${c.calcs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join("")}</div>\n`;
   s += chips(all, c.key);
   if (c.groups && list.length) { // 할인·쿠폰: 묶음(group)별로 나눠 보여 줘요
     const gs = c.groups.concat(list.some(p => !c.groups.includes(p.group)) ? ["기타"] : []);

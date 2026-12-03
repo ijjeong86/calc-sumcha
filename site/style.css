@@ -492,3 +492,12 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
   .today-grid>section:last-child,.home .latest li:last-child{margin-right:16px}
   .home .fortune .ft-box{grid-template-columns:minmax(0,1fr)}
 }
+/* 둥근 버튼 통일 (홈 계산기 버튼과 같은 모양) */
+.cat-chips a,.cat-chips button,.deal-jump a,.cat-calcs a,.share-btns button:not(.share-main){display:inline-flex;align-items:center;gap:6px;min-height:38px;box-sizing:border-box;padding:7px 15px;border:1px solid transparent;border-radius:999px;background:var(--field);color:var(--ink);font-size:.88rem;font-weight:600;text-decoration:none;transition:border-color .15s,background .15s,color .15s;filter:none}
+.cat-chips a:hover,.cat-chips button:hover,.deal-jump a:hover,.cat-calcs a:hover,.share-btns button:not(.share-main):hover{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);filter:none}
+.cat-chips a[aria-current],.cat-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat-calcs a::after{content:"›";color:var(--muted);font-size:1.05rem;line-height:1;transition:transform .15s,color .15s}
+.cat-calcs a:hover::after{color:var(--accent);transform:translateX(2px)}
+.share-btns .share-main{min-height:38px;padding:7px 16px}
+.post-cta,.cta{border-radius:999px}
+.post-cta{padding:13px 22px}
