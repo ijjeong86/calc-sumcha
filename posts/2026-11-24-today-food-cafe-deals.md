@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-12-04
+updated: 2026-12-05
 deals:
   - name: "교촌치킨 땡겨요 × 신한 SOL트래블J 할인"
     period: "12월 2일 ~ 12월 6일"
@@ -68,11 +68,12 @@ deals:
     period: "12월 1일 ~ 12월 31일"
     url: "https://daily.hankooki.com/news/articleView.html?idxno=1431219"
     note: "GS25 퀵커머스(배달) 주문 시 상품 약 1,000종 10%, 신선식품 20% 할인. 치킨25·고피자는 매주 목~일 최대 3,000원 할인"
-  - name: "폴 바셋 겨울 e-스탬프"
-    period: "적립·앱 예약 2027년 1월 11일까지, 수령 1월 18일까지"
-    url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
-    note: "설향 딸기 음료 5종 중 3잔 포함 총 15잔 구매 시 한정판 러그 증정. 한정 수량이라 일찍 끝날 수 있어요"
+  - name: "BC카드 페이북 마이태그 12월 외식·편의점 할인"
+    period: "12월 31일까지 (외식은 12월 10일부터)"
+    url: "https://www.greened.kr/news/articleView.html?idxno=356361"
+    note: "페이북 앱에서 혜택을 먼저 태그한 뒤 BC카드(회원사 개인 신용·체크)로 결제. GS25·CU·세븐일레븐·이마트24 1만원 이상 1,000원, 12/10부터 파리바게뜨·뚜레쥬르 2만원 이상 2,000원, 아웃백·빕스 10만원 이상 5,000원 할인"
 log:
+  - "2026-12-05: 증정 행사인 폴 바셋 겨울 e-스탬프 빼고, BC카드 페이북 마이태그 12월 외식·편의점 할인(~12/31) 추가해 15개 유지 (교촌 땡겨요×신한 SOL트래블J는 내일 마감)"
   - "2026-12-04: 끝난 역전우동0410 우동 페스타(~12/3) 빼고, 또봉이통닭 12월 배달앱 연말 할인(땡겨요·요기요·쿠팡이츠·배민, ~12/31) 추가해 15개 유지"
   - "2026-12-03: 끝난 배스킨라빈스 NICI 굿즈·교촌 블프 빼고, 교촌 땡겨요×신한 SOL트래블J 1만2,000원 할인(~12/6)·배민 크리스마스 케이크 사전예약(~12/18)·GS25 12월 배달 주문 할인 추가, 증정 행사인 스타벅스 e-프리퀀시 빼서 15개로 정리 (역전우동 우동 페스타는 오늘 마감)"
   - "2026-12-02: 역전우동0410 우동 페스타(~12/3)·컴포즈커피 디즈니 세트 배민 1,500원 할인(~12/13)·CU 12월 와인 할인전 추가해 15개로 정리 (배스킨라빈스 NICI 굿즈·교촌 블프는 오늘 마감)"
@@ -99,6 +100,8 @@ faq:
   - q: "매일 몇 시에 바뀌나요?"
     a: "매일 아침 한 번 확인해서 고쳐요. 그날 오후에 새로 시작하는 깜짝 행사는 다음 날 반영될 수 있어요."
 sources:
+  - title: "BC카드, 연말 외식·쇼핑 할인 혜택 확대…마이태그로 소비자 공략 (녹색경제신문, 2026.12.04)"
+    url: "https://www.greened.kr/news/articleView.html?idxno=356361"
   - title: "신한은행, SOL트래블J 고객에 교촌치킨 1만2000원 할인 (더퍼블릭, 2026.11.27)"
     url: "https://www.thepublic.kr/news/articleView.html?idxno=328721"
   - title: "[유통레이더] GS25 12월 퀵커머스 할인 外 (데일리한국, 2026.12.02)"
@@ -115,8 +118,6 @@ sources:
     url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=487421"
   - title: "투썸플레이스, 현대카드 M포인트 최대 60% 사용 (스페셜타임스, 2026.11.20)"
     url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=487976"
-  - title: "폴 바셋 겨울 e-stamp 이벤트 (폴 바셋 공식 안내)"
-    url: "https://www.baristapaulbassett.co.kr/whatsNews/event/View.pb?eventSeq=3654"
   - title: "배민, 12월 '배짱할인' 돌입…버거·치킨 반값에 판다 (파이낸셜뉴스, 2026.11.30)"
     url: "https://www.fnnews.com/news/202611301444297714"
   - title: "KT, 12월 멤버십 혜택 강화…베이커리 최대 40%·피자 50% 할인 (아이뉴스24, 2026.11.30)"
