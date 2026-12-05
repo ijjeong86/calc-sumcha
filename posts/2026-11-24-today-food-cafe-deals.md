@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "오늘의 할인|어디가 쌀까?"
 icon: gift
 refresh: "daily"
-updated: 2026-12-05
+updated: 2026-12-06
 deals:
   - name: "교촌치킨 땡겨요 × 신한 SOL트래블J 할인"
     period: "12월 2일 ~ 12월 6일"
@@ -52,10 +52,6 @@ deals:
     period: "12월 31일까지"
     url: "https://m.inews24.com/v/2031677"
     note: "도미노피자 자사 앱 방문포장 50%(2만5,000~4만5,000원 주문, 20만 장 한정), 파리바게뜨·뚜레쥬르 중 1곳 1만원 이상 4,000원 할인, 스타벅스 아메리카노 1+1(10만 장 한정)"
-  - name: "투썸 × 현대카드 M포인트"
-    period: "12월 31일까지"
-    url: "https://www.twosome.co.kr"
-    note: "투썸하트 앱 주문·케이크 예약 때 결제액 최대 60%(매장 주문 50%)를 M포인트로 결제, 특수 매장 제외"
   - name: "또봉이통닭 12월 배달앱 연말 할인"
     period: "12월 1일 ~ 12월 31일 (앱별 기간 다름)"
     url: "https://supple.kr/news/cmx7gqlu5hot1qv7iet2jf9ht"
@@ -72,7 +68,12 @@ deals:
     period: "12월 31일까지 (외식은 12월 10일부터)"
     url: "https://www.greened.kr/news/articleView.html?idxno=356361"
     note: "페이북 앱에서 혜택을 먼저 태그한 뒤 BC카드(회원사 개인 신용·체크)로 결제. GS25·CU·세븐일레븐·이마트24 1만원 이상 1,000원, 12/10부터 파리바게뜨·뚜레쥬르 2만원 이상 2,000원, 아웃백·빕스 10만원 이상 5,000원 할인"
+  - name: "네네치킨 자사앱 12월 룰렛 쿠폰"
+    period: "12월 1일 ~ 12월 31일"
+    url: "https://www.businesskorea.co.kr/news/articleView.html?idxno=282618"
+    note: "네네치킨 자사앱에서 계정당 하루 1회 룰렛을 돌리면 7,000원·5,000원·3,000원 할인 쿠폰 중 하나가 무작위로 지급"
 log:
+  - "2026-12-06: 네네치킨 자사앱 12월 룰렛 쿠폰(3,000~7,000원, ~12/31) 추가, 할인이 아닌 포인트 결제 행사인 투썸×현대카드 M포인트 빼서 15개 유지 (교촌 땡겨요×신한 SOL트래블J·배민 배짱할인 1주차는 오늘 마감)"
   - "2026-12-05: 증정 행사인 폴 바셋 겨울 e-스탬프 빼고, BC카드 페이북 마이태그 12월 외식·편의점 할인(~12/31) 추가해 15개 유지 (교촌 땡겨요×신한 SOL트래블J는 내일 마감)"
   - "2026-12-04: 끝난 역전우동0410 우동 페스타(~12/3) 빼고, 또봉이통닭 12월 배달앱 연말 할인(땡겨요·요기요·쿠팡이츠·배민, ~12/31) 추가해 15개 유지"
   - "2026-12-03: 끝난 배스킨라빈스 NICI 굿즈·교촌 블프 빼고, 교촌 땡겨요×신한 SOL트래블J 1만2,000원 할인(~12/6)·배민 크리스마스 케이크 사전예약(~12/18)·GS25 12월 배달 주문 할인 추가, 증정 행사인 스타벅스 e-프리퀀시 빼서 15개로 정리 (역전우동 우동 페스타는 오늘 마감)"
@@ -100,6 +101,8 @@ faq:
   - q: "매일 몇 시에 바뀌나요?"
     a: "매일 아침 한 번 확인해서 고쳐요. 그날 오후에 새로 시작하는 깜짝 행사는 다음 날 반영될 수 있어요."
 sources:
+  - title: "네네치킨, 12월 한 달간 인기투표·룰렛 이벤트 진행 (비즈니스코리아, 2026.12.01)"
+    url: "https://www.businesskorea.co.kr/news/articleView.html?idxno=282618"
   - title: "BC카드, 연말 외식·쇼핑 할인 혜택 확대…마이태그로 소비자 공략 (녹색경제신문, 2026.12.04)"
     url: "https://www.greened.kr/news/articleView.html?idxno=356361"
   - title: "신한은행, SOL트래블J 고객에 교촌치킨 1만2000원 할인 (더퍼블릭, 2026.11.27)"
@@ -116,8 +119,6 @@ sources:
     url: "https://supple.kr/news/cmx40f9cxdziikwp8k31bq07c"
   - title: "투썸플레이스 2026 홀리데이 케이크 사전예약 (스페셜타임스, 2026.11.19)"
     url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=487421"
-  - title: "투썸플레이스, 현대카드 M포인트 최대 60% 사용 (스페셜타임스, 2026.11.20)"
-    url: "https://www.specialtimes.co.kr/news/articleView.html?idxno=487976"
   - title: "배민, 12월 '배짱할인' 돌입…버거·치킨 반값에 판다 (파이낸셜뉴스, 2026.11.30)"
     url: "https://www.fnnews.com/news/202611301444297714"
   - title: "KT, 12월 멤버십 혜택 강화…베이커리 최대 40%·피자 50% 할인 (아이뉴스24, 2026.11.30)"
