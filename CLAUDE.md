@@ -44,6 +44,8 @@
 
 ## 그 밖에
 
+- 네이버 키워드 검색량: `.github/workflows/keywords.yml`이 매일 04:08(KST) `keywords/seeds.txt`를 조회해 `keywords/latest.md`에 저장해요. 글 쓰기 전엔 `gh api -X POST repos/ijjeong86/calc-sumcha/actions/workflows/keywords.yml/dispatches -f ref=main -f 'inputs[seeds]=키워드1,키워드2'`로 후보를 조회하고 `keywords/query.md`를 봐요(띄어쓰기 없이, 한 번에 25개 이하). 키(NAVER_AD_*)는 GitHub Secrets에만 있어요.
+
 - `site/rss.xml`은 빌드 때 자동으로 만들어져요(최근 50편). 배포가 끝나면 `scripts/indexnow.mjs`가 오늘·어제 공개/수정된 글과 바뀐 페이지를 네이버·IndexNow에 알려요. 키 파일은 `site/84b4abd893cffab331c87a26f8de5b5d.txt`라 지우면 안 돼요.
 
 - 계산기 아래 설명(계산 기준·예시·FAQ·관련 글)은 `scripts/calc-guides.py`에서 고치고 `python3 scripts/calc-guides.py`로 다시 넣어요. 계산기 상수(세율·요율·상한액)를 바꾸면 여기 숫자도 같이 고쳐요.
