@@ -13,7 +13,13 @@ const fromEnv = (process.env.SEEDS || "").split(",");
 const fromFile = fs.existsSync("keywords/seeds.txt")
   ? fs.readFileSync("keywords/seeds.txt", "utf8").split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"))
   : [];
-const seeds = [...new Set((fromEnv.some((s) => s.trim()) ? fromEnv : fromFile).map((s) => s.replace(/\s+/g, "").trim()).filter(Boolean))];
+// SEEDS에 "|"를 넣으면 묶음별로 따로 조회해요(묶음마다 5개까지). 글 하나의 후보 키워드끼리 묶을 때 써요.
+const clean = (s) => s.replace(/\s+/g, "").trim();
+const raw = process.env.SEEDS || "";
+const groups = raw.includes("|")
+  ? raw.split("|").map((g) => [...new Set(g.split(",").map(clean).filter(Boolean))].slice(0, 5)).filter((g) => g.length)
+  : null;
+const seeds = groups ? [...new Set(groups.flat())] : [...new Set((fromEnv.some((s) => s.trim()) ? fromEnv : fromFile).map(clean).filter(Boolean))];
 if (!seeds.length) { console.log("조회할 키워드가 없어요"); process.exit(0); }
 
 const num = (v) => (typeof v === "number" ? v : /</.test(String(v)) ? 5 : Number(v) || 0);
@@ -28,23 +34,26 @@ async function call(hints) {
 
 const rows = new Map();
 const seedRows = [];
-for (let i = 0; i < seeds.length; i += 5) {
-  const group = seeds.slice(i, i + 5);
+const seen = new Set();
+const groupOut = [];
+const batches = groups || Array.from({ length: Math.ceil(seeds.length / 5) }, (_, i) => seeds.slice(i * 5, i * 5 + 5));
+for (const group of batches) {
   let list = [];
   try { list = await call(group); } catch (e) { console.log("실패:", group.join(","), e.message); continue; }
   for (const k of list) {
     const row = { kw: k.relKeyword, pc: num(k.monthlyPcQcCnt), mo: num(k.monthlyMobileQcCnt), comp: k.compIdx || "" };
     row.total = row.pc + row.mo;
-    if (group.includes(k.relKeyword)) seedRows.push({ ...row, seed: true });
+    if (group.includes(k.relKeyword)) { if (!seen.has(row.kw)) { seen.add(row.kw); seedRows.push({ ...row, seed: true }); } }
     else if (!rows.has(row.kw)) rows.set(row.kw, { ...row, from: group.join(",") });
   }
+  if (groups) groupOut.push({ hints: group, related: list.filter((k) => !group.includes(k.relKeyword)).map((k) => ({ kw: k.relKeyword, total: num(k.monthlyPcQcCnt) + num(k.monthlyMobileQcCnt), comp: k.compIdx || "" })).sort((a, b) => b.total - a.total).slice(0, 15) });
   await new Promise((r) => setTimeout(r, 400));
 }
 const related = [...rows.values()].sort((a, b) => b.total - a.total).slice(0, 300);
 seedRows.sort((a, b) => b.total - a.total);
 
 const name = fromEnv.some((s) => s.trim()) ? "query" : "latest"; // 글쓰기 전 직접 조회는 query, 아침 기본 조회는 latest
-const out = { date: today, seeds, seedRows, related };
+const out = { date: today, seeds, seedRows, related, ...(groups ? { groups: groupOut } : {}) };
 fs.mkdirSync("keywords", { recursive: true });
 fs.writeFileSync(`keywords/${name}.json`, JSON.stringify(out, null, 1));
 const fmt = (n) => n.toLocaleString("ko-KR");
