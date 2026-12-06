@@ -1,5 +1,6 @@
 // 네이버 검색광고 키워드도구에서 월 검색량·경쟁 정도·연관 키워드를 받아 keywords/에 저장해요.
 // 키는 GitHub Secrets에만 있어요: NAVER_AD_CUSTOMER_ID, NAVER_AD_ACCESS_KEY, NAVER_AD_SECRET_KEY
+// 결과: SEEDS로 조회하면 keywords/query.*, 아니면 keywords/latest.*
 // 조회할 말: SEEDS 환경변수(쉼표로 구분)가 있으면 그것, 없으면 keywords/seeds.txt
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -42,10 +43,11 @@ for (let i = 0; i < seeds.length; i += 5) {
 const related = [...rows.values()].sort((a, b) => b.total - a.total).slice(0, 300);
 seedRows.sort((a, b) => b.total - a.total);
 
+const name = fromEnv.some((s) => s.trim()) ? "query" : "latest"; // 글쓰기 전 직접 조회는 query, 아침 기본 조회는 latest
 const out = { date: today, seeds, seedRows, related };
 fs.mkdirSync("keywords", { recursive: true });
-fs.writeFileSync("keywords/latest.json", JSON.stringify(out, null, 1));
+fs.writeFileSync(`keywords/${name}.json`, JSON.stringify(out, null, 1));
 const fmt = (n) => n.toLocaleString("ko-KR");
 const table = (list) => ["| 키워드 | 월 검색량 | 모바일 | 경쟁 |", "|---|---|---|---|", ...list.map((r) => `| ${r.kw} | ${fmt(r.total)} | ${fmt(r.mo)} | ${r.comp} |`)].join("\n");
-fs.writeFileSync("keywords/latest.md", `# 네이버 키워드 조회 (${today})\n\n조회한 말: ${seeds.join(", ")}\n\n## 조회한 키워드\n\n${table(seedRows)}\n\n## 연관 키워드 (검색량 순 상위 100)\n\n${table(related.slice(0, 100))}\n`);
+fs.writeFileSync(`keywords/${name}.md`, `# 네이버 키워드 조회 (${today})\n\n조회한 말: ${seeds.join(", ")}\n\n## 조회한 키워드\n\n${table(seedRows)}\n\n## 연관 키워드 (검색량 순 상위 100)\n\n${table(related.slice(0, 100))}\n`);
 console.log(`키워드 ${seedRows.length}개, 연관 키워드 ${related.length}개 저장`);
