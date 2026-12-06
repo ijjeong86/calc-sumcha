@@ -8,6 +8,9 @@
   var days = [4, 3, 2, 1, 0].map(day), today = days[4];
   var seen = false;
   try { seen = localStorage.getItem("calc-visit-day") === today; } catch (e) {}
+  // 검색엔진 로봇·자동화 브라우저·링크 미리보기는 숫자만 보고 세지 않아요
+  var BOT = /bot|crawl|spider|slurp|yeti|daum|bingpreview|headless|lighthouse|pagespeed|preview|scrap|facebookexternalhit|kakaotalk-scrap|whatsapp|telegram|python|curl|wget|playwright|puppeteer/i;
+  if (navigator.webdriver || BOT.test(navigator.userAgent || "")) seen = true;
   // 1순위: 사주노트 서버의 방문자 카운터 → 안 되면 예전 무료 카운터(abacus)
   function fromOwn() {
     return fetch("https://saju-note.co.kr/api/account?action=visit&site=calc" + (seen ? "" : "&hit=1"))
