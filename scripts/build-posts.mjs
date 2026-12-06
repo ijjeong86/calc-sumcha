@@ -240,12 +240,17 @@ function pageCat(c, all) {
 
 // ---------- 사이트맵 ----------
 async function sitemap(all) {
-  const pages = (await readdir("site")).filter(n => n.endsWith(".html") && !n.startsWith("google"));
+  const pages = (await readdir("site")).filter(n => n.endsWith(".html") && !n.startsWith("google") && n !== "404.html");
   const pri = { "index.html": "1.0", "yearend.html": "0.9", "salary.html": "0.9", "savings.html": "0.9", "loan.html": "0.9", "car.html": "0.9", "margin.html": "0.9", "severance.html": "0.9", "hourly.html": "0.9", "vat.html": "0.9", "unemployment.html": "0.9", "compound.html": "0.9", "exchange.html": "0.9", "support.html": "0.9", "customs.html": "0.9", "apptech.html": "0.9", "subscription.html": "0.9", "money-calendar.html": "0.9", "insurance.html": "0.9", "freelance.html": "0.9" };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const urls = pages.map(n => `  <url><loc>${SITE}/${n === "index.html" ? "" : n}</loc><lastmod>${today}</lastmod><priority>${pri[n] || "0.5"}</priority></url>`);
-  urls.push(`  <url><loc>${SITE}/posts/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`);
-  for (const c of CAT_INFO) urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>`);
+  // 계산기·소개 페이지는 매번 오늘 날짜를 넣으면 구글이 lastmod를 믿지 않게 돼요. 실제로 파일이 바뀐 날(git 기록)만 넣고, 모르면 비워 둬요.
+  const { execSync } = await import("node:child_process");
+  const gitDate = n => { try { return execSync(`git log -1 --format=%cs -- site/${n}`, { encoding: "utf8" }).trim(); } catch { return ""; } };
+  const lm = d => d ? `<lastmod>${d}</lastmod>` : "";
+  const newest = all.reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), "");
+  const urls = pages.map(n => `  <url><loc>${SITE}/${n === "index.html" ? "" : n}</loc>${lm(n === "index.html" ? newest : gitDate(n))}<priority>${pri[n] || "0.5"}</priority></url>`);
+  urls.push(`  <url><loc>${SITE}/posts/</loc>${lm(newest)}<priority>0.8</priority></url>`);
+  for (const c of CAT_INFO) { const d = all.filter(p => p.category === c.name).reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), ""); urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc>${lm(d)}<priority>0.8</priority></url>`); }
   for (const p of all) urls.push(`  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`);
   await writeFile("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 }

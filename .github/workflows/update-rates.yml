@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2   # 바뀐 페이지를 검색엔진에 알리려고 직전 커밋까지 받아요
+          fetch-depth: 0   # 사이트맵 lastmod(파일이 실제로 바뀐 날)와 검색엔진 알림에 git 기록을 써요
       - uses: actions/setup-node@v4
         with:
           node-version: 22
