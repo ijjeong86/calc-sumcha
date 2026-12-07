@@ -165,7 +165,7 @@
   <p class="ad-note" id="coupangNote" hidden>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
 
-<script src="/money-calendar.js?v=5"></script>
+<script src="/money-calendar.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id);
 (function(){var s=$("adCoupang");if(s&&s.children.length)$("coupangNote").hidden=false;})();
@@ -179,7 +179,7 @@ const mine=e=>!SEL.length||e.who.includes("all")||e.who.some(w=>SEL.includes(w))
 function badge(e){if(e.tbd)return `<span class="mc-d">발표 전</span>`;
   if(e.end<T)return `<span class="mc-d past">끝남</span>`;
   if(e.start>T){const d=mcDays(T,e.start);return `<span class="mc-d">시작 D-${d}</span>`;}
-  const d=mcDays(T,e.end);return `<span class="mc-d${d<=7?" hot":""}">${d===0?"오늘 마감":"마감 D-"+d}</span>`;}
+  const d=mcDays(T,e.end);if(e.kind==="start")return `<span class="mc-d">${d===0?"오늘":"D-"+d}</span>`;return `<span class="mc-d${d<=7?" hot":""}">${d===0?"오늘 마감":"마감 D-"+d}</span>`;}
 function when(e){if(e.tbd){const [y,m]=e.month.split("-");return `<b>${+m}월 중</b>날짜 발표 전`;}
   return e.start===e.end?`<b>${mcFmt(e.end)}</b>`:`<b>~${mcFmt(e.end)}</b>${mcFmt(e.start)}부터`;}
 function item(e,full){const past=!e.tbd&&e.end<T;
@@ -246,9 +246,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ics]");if(
   const esc=s=>s.replace(/[,;\\]/g,m=>"\\"+m);
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//calc-sumcha//money-calendar//KO","BEGIN:VEVENT",
     "UID:"+ev.id+"@calc-sumcha.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
-    "DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+n,"SUMMARY:"+esc("[마감] "+ev.title),
+    "DTSTART;VALUE=DATE:"+d,"DTEND;VALUE=DATE:"+n,"SUMMARY:"+esc((ev.kind==="start"?"":"[마감] ")+ev.title),
     "DESCRIPTION:"+esc(ev.desc+" https://calc-sumcha.com/money-calendar.html#"+ev.id),
-    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:"+esc(ev.title+" 마감 3일 전"),"END:VALARM",
+    ...(ev.kind==="start"?["BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+esc("내일 "+ev.title),"END:VALARM"]:["BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:"+esc(ev.title+" 마감 3일 전"),"END:VALARM"]),
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download=ev.id+".ics";a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);});

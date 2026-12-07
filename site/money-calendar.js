@@ -1,5 +1,6 @@
 // 돈 달력 데이터 — /money-calendar.html 과 홈 '이번 달 놓치면 안 되는 돈' 칸이 같이 써요.
 // 날짜는 법정 기한 기준이에요. 기한이 토·일·공휴일이면 다음 평일로 미뤄 적었어요.
+// kind: "start" = 마감이 아니라 열리는 날(예: 간소화 자료 열림). 달력 추가 때 [마감]·3일 전 알림을 붙이지 않아요.
 // 날짜가 아직 발표되지 않은 일정은 tbd: 1 (달만 적고 "발표 전"으로 보여 줘요). 공식 발표가 나오면 start·end를 넣고 tbd를 지워요.
 // who: all 누구나 · work 직장인 · biz 자영업·프리랜서 · car 차 있음 · home 집 있음 · kid 자녀 있음 · low 장려금(소득 적음) · student 대학생
 window.MC_TAGS = [["work", "직장인"], ["biz", "자영업·프리랜서"], ["car", "차 있음"], ["home", "집 있음"], ["kid", "자녀 있음"], ["low", "장려금 대상"], ["student", "대학생"]];
@@ -14,7 +15,8 @@ window.MC = [
   { id: "kosaf-2027-1-docs", start: "2026-11-24", end: "2027-01-14", title: "국가장학금 서류제출·가구원 동의 마감 (18시)", who: ["student"], desc: "부모(기혼이면 배우자)의 정보 제공 동의와 서류제출이 끝나야 소득 구간 심사가 시작돼요. 놓치면 지원을 못 받거나 '마' 구간으로 봐요.", links: [["가구원 동의 방법", "/posts/national-scholarship-2027-first-application.html"], ["한국장학재단", "https://www.kosaf.go.kr"]] },
 
   { id: "vat-2026-2", start: "2027-01-01", end: "2027-01-25", title: "부가세 확정신고 (2026년 2기)", who: ["biz"], desc: "일반과세자는 2026년 7~12월분, 간이과세자는 2026년 1년분을 신고해요.", links: [["계산 방법", "/posts/vat-filing-january-2027.html"], ["카드 매출 1.3% 공제", "/posts/card-sales-vat-credit-extension-2027.html"], ["부가세 계산기", "/vat.html"], ["홈택스", "https://www.hometax.go.kr"]] },
-  { id: "ye-2026", start: "2027-01-15", end: "2027-02-26", title: "연말정산 (2026년 귀속)", who: ["work"], desc: "1월 15일 간소화 자료가 열려요. 회사 제출 마감은 회사마다 달라요(보통 1월 말~2월).", links: [["환급 늘리는 법", "/posts/year-end-tax-refund-tips-2026.html"], ["연말정산 계산기", "/yearend.html"]] },
+  { id: "ye-simplified-2026", kind: "start", start: "2027-01-15", end: "2027-01-15", title: "연말정산 간소화 자료 열림 (2026년 귀속)", who: ["work"], desc: "해마다 1월 15일 홈택스에 간소화 자료가 열려요. 회사에 내는 마감일은 회사마다 달라서 공통 마감이 없어요. 사내 공지로 꼭 확인하세요.", links: [["환급 늘리는 법", "/posts/year-end-tax-refund-tips-2026.html"], ["연말정산 계산기", "/yearend.html"]] },
+  { id: "ye-bulk-consent-2026", start: "2027-01-19", end: "2027-01-19", title: "연말정산 자료 일괄제공 동의 마감 (회사가 신청한 경우)", who: ["work"], desc: "회사가 일괄제공 서비스를 신청했다면(1월 14일까지 명단 등록) 근로자와 부양가족은 1월 19일까지 홈택스·손택스에서 동의해요. 동의하면 1월 20~22일 회사로 간소화 자료가 바로 넘어가요. 회사가 신청하지 않았다면 해당 없어요.", links: [["국세청 안내", "https://d.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1356610"], ["연말정산 계산기", "/yearend.html"]] },
   { id: "cartax-annual-1", start: "2027-01-16", end: "2027-02-01", title: "자동차세 연납 신청 (할인 가장 큼)", who: ["car"], desc: "1년치를 1월에 한 번에 내면 가장 많이 깎아 줘요. 1월 31일이 일요일이라 2월 1일까지예요.", links: [["연납 할인 계산", "/posts/car-tax-annual-payment-2027.html"], ["위택스", "https://www.wetax.go.kr"]] },
   { id: "license-tax-2027", start: "2027-01-16", end: "2027-02-01", title: "등록면허세(면허분) 납부", who: ["biz"], desc: "영업 허가·신고 면허를 가진 사업자가 1년에 한 번 내요.", links: [["위택스", "https://www.wetax.go.kr"]] },
   { id: "eitc-half-2026-2", start: "2027-03-02", end: "2027-03-15", title: "근로장려금 반기 신청 (2026년 하반기분)", who: ["low"], desc: "근로소득만 있는 사람은 반기 신청으로 더 빨리 받을 수 있어요.", links: [["소득·재산 조건", "/posts/earned-income-tax-credit-2027.html"], ["홈택스", "https://www.hometax.go.kr"]] },
@@ -60,7 +62,7 @@ window.mcFmt = function (s) { const d = new Date(s + "T00:00:00Z"); return (d.ge
   if (!list.length) return;
   box.querySelector("ol").innerHTML = list.map(e => {
     const open = e.start <= t, d = open ? mcDays(t, e.end) : mcDays(t, e.start);
-    const badge = open ? (d === 0 ? "오늘 마감" : "마감 D-" + d) : "시작 D-" + d;
+    const badge = e.kind === "start" ? (d === 0 ? "오늘" : "D-" + d) : open ? (d === 0 ? "오늘 마감" : "마감 D-" + d) : "시작 D-" + d;
     return `<li><span class="mc-d${open && d <= 7 ? " hot" : ""}">${badge}</span><a href="/money-calendar.html#${e.id}">${e.title}</a><small>~${mcFmt(e.end)}</small></li>`;
   }).join("");
   box.hidden = false;
