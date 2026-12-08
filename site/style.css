@@ -531,3 +531,18 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .fav-group li a{background:#fdf6df}.fav-group li a:hover{background:#fbeec4;border-color:#e6b422}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fav-group li a{background:#2e2810}}
 :root[data-theme="dark"] .fav-group li a{background:#2e2810}
+/* 목록의 작은 별 */
+.has-fav{position:relative}
+.fav-mini{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--muted);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fav-mini svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fav-mini:hover{color:#d99a00;border-color:#e6b422}
+.fav-mini.on{color:#d99a00;border-color:#e6b422;background:#fdf6df}
+.fav-mini.on svg{fill:#f5b301}
+.fav-mini.in-pill{top:50%;right:6px;transform:translateY(-50%);width:26px;height:26px;border:0;background:transparent;box-shadow:none}
+.fav-mini.in-pill svg{width:15px;height:15px}
+.fav-mini.in-pill.on{background:transparent}
+.calc-group li.has-fav a{padding-right:34px}
+.calc-group li.has-fav a::after{display:none}
+img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));min-height:96px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fav-mini.on{background:#3a3110}}
+:root[data-theme="dark"] .fav-mini.on{background:#3a3110}
