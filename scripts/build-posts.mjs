@@ -241,7 +241,7 @@ function pageCat(c, all) {
 // ---------- 사이트맵 ----------
 async function sitemap(all) {
   const pages = (await readdir("site")).filter(n => n.endsWith(".html") && !n.startsWith("google") && n !== "404.html");
-  const pri = { "index.html": "1.0", "yearend.html": "0.9", "salary.html": "0.9", "savings.html": "0.9", "loan.html": "0.9", "car.html": "0.9", "margin.html": "0.9", "severance.html": "0.9", "hourly.html": "0.9", "vat.html": "0.9", "unemployment.html": "0.9", "compound.html": "0.9", "exchange.html": "0.9", "support.html": "0.9", "customs.html": "0.9", "apptech.html": "0.9", "subscription.html": "0.9", "money-calendar.html": "0.9", "insurance.html": "0.9", "freelance.html": "0.9" };
+  const pri = { "index.html": "1.0", "yearend.html": "0.9", "salary.html": "0.9", "savings.html": "0.9", "loan.html": "0.9", "car.html": "0.9", "margin.html": "0.9", "severance.html": "0.9", "hourly.html": "0.9", "vat.html": "0.9", "unemployment.html": "0.9", "compound.html": "0.9", "exchange.html": "0.9", "support.html": "0.9", "customs.html": "0.9", "apptech.html": "0.9", "subscription.html": "0.9", "money-calendar.html": "0.9", "insurance.html": "0.9", "freelance.html": "0.9", "car-tax.html": "0.9" };
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   // 계산기·소개 페이지는 매번 오늘 날짜를 넣으면 구글이 lastmod를 믿지 않게 돼요. 실제로 파일이 바뀐 날(git 기록)만 넣고, 모르면 비워 둬요.
   const { execSync } = await import("node:child_process");
