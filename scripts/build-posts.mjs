@@ -288,8 +288,17 @@ try {
   let home = await readFile("site/index.html", "utf8");
   const a = "<!--LATEST_POSTS_START-->", b = "<!--LATEST_POSTS_END-->";
   if (home.includes(a) && unique.length) {
-    const li = unique.slice(0, 5).map(p => `<li><a href="posts/${p.slug}.html">${p.image ? `<img src="${esc(sq(p.image).replace(/^\//, ""))}" alt="${esc(p.title)}" loading="lazy" width="300" height="300">` : ""}<span><b>${esc(p.title)}</b><small>${esc(p.category)}</small></span></a></li>`).join("");
+    const card = (p, small) => `<li><a href="posts/${p.slug}.html">${p.image ? `<img src="${esc(sq(p.image).replace(/^\//, ""))}" alt="${esc(p.title)}" loading="lazy" width="300" height="300">` : ""}<span><b>${esc(p.title)}</b><small>${esc(small)}</small></span></a></li>`;
+    // 최신 정보 글: 할인·쿠폰은 아래 따로 보여 주니 빼요
+    const li = unique.filter(p => p.category !== "할인·쿠폰").slice(0, 5).map(p => card(p, p.category)).join("");
     home = home.slice(0, home.indexOf(a) + a.length) + `<ul class="latest">${li}</ul>` + home.slice(home.indexOf(b));
+    // 할인·쿠폰: 최근에 확인(갱신)한 순서로 5편
+    const da = "<!--DEALS_START-->", db = "<!--DEALS_END-->";
+    if (home.includes(da)) {
+      const md = d => { const [, m, dd] = String(d).split("-"); return `${+m}월 ${+dd}일 확인`; };
+      const deals = unique.filter(p => p.category === "할인·쿠폰").sort((x, y) => String(y.updated || y.date).localeCompare(String(x.updated || x.date))).slice(0, 5);
+      home = home.slice(0, home.indexOf(da) + da.length) + `<ul class="latest">${deals.map(p => card(p, `${p.group || "할인·쿠폰"} · ${md(p.updated || p.date)}`)).join("")}</ul>` + home.slice(home.indexOf(db));
+    }
     await writeFile("site/index.html", home);
   }
 } catch (e) { console.error("첫 화면 최신 글 넣기 실패:", e.message); }
