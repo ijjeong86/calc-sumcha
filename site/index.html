@@ -155,9 +155,10 @@
 (function(){
   function f(n){return n.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2});}
   fetch("data/fx.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    var L=[["미국 달러","USD 1달러",d.usd],["일본 엔","JPY 100엔",d.jpy100]];
+    // [이름, 단위, 값, 현찰 환전 수수료율(환전 계산기와 같은 값)]
+    var L=[["미국 달러","USD 1달러",d.usd,1.75],["일본 엔","JPY 100엔",d.jpy100,1.75],["유로","EUR 1유로",d.eur,1.98],["중국 위안","CNY 1위안",d.cny,5]].filter(function(x){return x[2]&&x[2].rate;});
     document.getElementById("fxList").innerHTML=L.map(function(x){var v=x[2],ch=v.prev!=null?v.rate-v.prev:0,
-      cls=ch>0?"up":ch<0?"down":"",sign=ch>0?"▲":ch<0?"▼":"",buy=v.rate*(1+0.0175*0.1);
+      cls=ch>0?"up":ch<0?"down":"",sign=ch>0?"▲":ch<0?"▼":"",buy=v.rate*(1+x[3]/100*0.1);
       return '<li class="fx"><span class="nm"><b>'+x[0]+'</b><small>'+x[1]+' · 90% 우대 살 때 '+f(buy)+'원</small></span><span class="r">'+f(v.rate)+'<small class="chg '+cls+'">'+(ch?sign+' '+f(Math.abs(ch)):'-')+'</small></span></li>';}).join("");
     document.getElementById("fxCap").textContent="매매기준율 · "+d.date+" "+d.source+" 기준";
     document.getElementById("fxSec").hidden=false;
