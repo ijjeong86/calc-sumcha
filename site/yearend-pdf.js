@@ -1,11 +1,12 @@
 // 홈택스 연말정산 간소화 PDF 불러오기
 // - PDF는 방문자의 브라우저 안에서만 읽어요. 서버로 보내지 않아요.
-// - pdf.js(cdnjs)를 버튼을 누를 때만 불러와요.
+// - pdf.js를 버튼을 누를 때만 불러와요.
 // - 국세청 '소득·세액공제 증명서류' 양식의 [항목] 제목과 '합계·인별합계금액' 줄을 읽어 계산기 칸(만원)에 넣어요.
 (function (root) {
   "use strict";
-  var PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-  var WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  // pdf.js는 사이트에 직접 올린 4.10.38(보안 패치 4.2.67 이후 버전)을 써요. CVE-2024-4367 대응으로 isEvalSupported도 꺼요.
+  var PDFJS = "/vendor/pdfjs-4.10.38/pdf.min.mjs";
+  var WORKER = "/vendor/pdfjs-4.10.38/pdf.worker.min.mjs";
 
   function num(s) { return +String(s).replace(/[^\d]/g, "") || 0; }
 
@@ -100,20 +101,17 @@
     return { values: out, found: Object.keys(found), skipped: Object.keys(skipped), year: year };
   }
 
+  var libP = null;
   function loadPdfjs() {
-    if (root.pdfjsLib) return Promise.resolve(root.pdfjsLib);
-    return new Promise(function (ok, no) {
-      var s = document.createElement("script"); s.src = PDFJS; s.async = true;
-      s.onload = function () { root.pdfjsLib.GlobalWorkerOptions.workerSrc = WORKER; ok(root.pdfjsLib); };
-      s.onerror = function () { no(new Error("PDF 읽기 도구를 불러오지 못했어요")); };
-      document.head.appendChild(s);
-    });
+    if (!libP) libP = import(PDFJS).then(function (lib) { lib.GlobalWorkerOptions.workerSrc = WORKER; return lib; })
+      .catch(function () { libP = null; throw new Error("PDF 읽기 도구를 불러오지 못했어요"); });
+    return libP;
   }
 
   function read(file, askPassword) {
     return loadPdfjs().then(function (lib) {
       return file.arrayBuffer().then(function (buf) {
-        var task = lib.getDocument({ data: new Uint8Array(buf) });
+        var task = lib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false, disableFontFace: true, enableXfa: false });
         task.onPassword = function (update, reason) {
           var pw = askPassword(reason === 2);
           if (pw == null) { task.destroy(); return; }
