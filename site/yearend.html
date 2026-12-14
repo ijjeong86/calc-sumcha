@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="숨차의 경제노트">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css">
-<link rel="stylesheet" href="style.css?v=20261208b">
+<link rel="stylesheet" href="style.css?v=20261214a">
 <link rel="alternate" type="application/rss+xml" title="숨차의 경제노트" href="https://calc-sumcha.com/rss.xml">
 <link rel="canonical" href="https://calc-sumcha.com/yearend.html">
 <!-- [광고 승인 코드 자리] 애드센스·애드핏에서 "head 안에 넣으세요"라고 주는 코드가 있으면 이 줄 바로 아래에 붙여 넣으세요 -->
@@ -41,6 +41,12 @@
 
   <div class="grid">
     <form class="inputs" id="form" autocomplete="off">
+      <div class="pdf-box">
+        <div class="pdf-head"><b>홈택스 간소화 PDF로 한 번에 채우기</b><span class="pdf-badge">NEW</span></div>
+        <p>홈택스 <b>연말정산 간소화 서비스</b>에서 내려받은 PDF를 고르면 4대보험·카드·보험료·의료비·주택청약 등을 자동으로 채워요. <b>PDF는 이 기기의 브라우저 안에서만 읽고 서버로 보내지 않아요. PDF 파일도 저장하지 않아요.</b></p>
+        <label class="pdf-btn"><input type="file" id="pdfFile" accept="application/pdf,.pdf"><span>PDF 파일 고르기</span></label>
+        <div class="pdf-msg" id="pdfMsg" role="status" hidden></div>
+      </div>
       <details open><summary>급여와 기납부세액 <span class="sum" id="s_pay"></span></summary>
         <div class="fields">
           <div class="f"><label for="S">총급여</label><div class="in"><input id="S" type="number" min="0" step="1"><span>만원</span></div><small>비과세(식대 월 20만원 등) 뺀 금액. 원천징수영수증 ⑯번</small></div>
@@ -228,9 +234,30 @@ function render(){const v=read();try{localStorage.setItem("yt26",JSON.stringify(
 
 function snapshot(){const o={};IDS.forEach(k=>o[k]=$(k).value);CHK.forEach(k=>o[k]=$(k).checked);o.birth=$("birth").value;return o;}
 function fill(o){IDS.forEach(k=>$(k).value=o[k]??"");CHK.forEach(k=>$(k).checked=!!o[k]);$("birth").value=o.birth||"0";}
-$("form").addEventListener("input",()=>{$("exampleChip").hidden=true;render();});
-$("form").addEventListener("change",render);
+$("form").addEventListener("input",e=>{if(e.target.id==="pdfFile")return;$("exampleChip").hidden=true;render();});
+$("form").addEventListener("change",e=>{if(e.target.id!=="pdfFile")render();});
 $("clearBtn").onclick=()=>{fill({});$("exampleChip").hidden=true;render();};
+// 홈택스 간소화 PDF 불러오기 (yearend-pdf.js, 브라우저 안에서만 읽어요)
+$("pdfFile").addEventListener("change",function(){
+  const f=this.files&&this.files[0];this.value="";if(!f)return;
+  const msg=$("pdfMsg");msg.hidden=false;msg.className="pdf-msg";msg.textContent="PDF를 읽는 중이에요…";
+  if(!window.YE_PDF){msg.textContent="PDF 읽기 기능을 아직 불러오지 못했어요. 잠시 뒤 다시 골라 주세요.";return;}
+  YE_PDF.read(f,(again)=>prompt(again?"비밀번호가 맞지 않아요. 다시 입력해 주세요":"PDF에 비밀번호가 걸려 있어요. 홈택스에서 내려받을 때 정한 비밀번호를 입력해 주세요","")).then(r=>{
+    if(!r.found.length){msg.className="pdf-msg warn";msg.textContent="이 PDF에서 연말정산 자료를 찾지 못했어요. 홈택스 '연말정산 간소화' 화면에서 내려받은 PDF인지 확인해 주세요.";return;}
+    const fresh=!$("exampleChip").hidden;if(fresh)fill({});$("exampleChip").hidden=true;
+    const MAP={np:"np",hi:"hi",ei:"ei",cc:"cc",dc:"dc",cul:"cul",mkt:"mkt",bus:"bus",sub:"sub",ps:"ps",irp:"irp",ins:"ins",medS:"medS",medO:"medO",edu:"edu",don:"don",rent:"rent"};
+    Object.keys(MAP).forEach(k=>{const v=r.values[k];if(v>0)$(MAP[k]).value=Math.round(v/1e4);});
+    render();
+    const need=[];if(!+$("S").value)need.push("총급여");if(!+$("paid").value)need.push("기납부 소득세");
+    msg.className="pdf-msg ok";
+    msg.innerHTML=`<b>${r.year?r.year+"년 귀속 ":""}자료를 불러왔어요.</b> 채운 항목: ${r.found.join(", ")}.`+
+      (need.length?`<br><b>${need.join("·")}</b>와 부양가족 수는 PDF에 없어서 직접 넣어 주세요. 회사에서 받은 원천징수영수증이나 12월 급여명세서에 있어요.`:"")+
+      `<br>보장성 보험료는 가족 명의 계약까지 더해져 있어요. 근로자 본인이 계약자인 보험만 공제되니 금액을 확인해 주세요. 공제 요건(부양가족 소득·나이, 무주택 세대주 등)은 직접 확인이 필요해요.`+
+      (r.skipped.length?`<br>계산기에 칸이 없어 넣지 않은 항목: ${r.skipped.join(", ")}`:"");
+    $("S").focus();
+  }).catch(e=>{msg.className="pdf-msg warn";msg.textContent="PDF를 읽지 못했어요. "+(e&&e.name==="PasswordException"?"비밀번호를 확인해 주세요.":"홈택스에서 내려받은 원본 PDF인지 확인해 주세요.");});
+});
+
 $("sampleBtn").onclick=()=>{fill(SAMPLE);$("exampleChip").hidden=false;render();};
 let saved=null;try{saved=JSON.parse(localStorage.getItem("yt26"))}catch(e){}
 if(saved){fill(saved);$("exampleChip").hidden=true;}else fill(SAMPLE);
@@ -249,6 +276,7 @@ render();
   <a class="minor" href="about.html">소개</a><a class="minor" href="contact.html">문의</a><a href="privacy.html">개인정보처리방침</a>
   <a href="https://blog.naver.com/ijjeong86" target="_blank" rel="noopener">네이버 블로그</a>
 </div>
+<script src="/yearend-pdf.js?v=1" defer></script>
 <script src="/share.js?v=2" defer></script>
 <script src="/nav.js?v=6" defer></script>
 </body>
