@@ -38,7 +38,10 @@ window.MC = [
   { id: "jongbu-2027", start: "2027-12-01", end: "2027-12-15", title: "종합부동산세 납부", who: ["home"], desc: "넘기면 가산세 3%가 바로 붙어요.", links: [["홈택스", "https://www.hometax.go.kr"]] },
   { id: "cartax-2-2027", start: "2027-12-16", end: "2027-12-31", title: "자동차세 2기분 납부", who: ["car"], desc: "1월에 연납했다면 고지서가 안 나와요.", links: [["위택스", "https://www.wetax.go.kr"]] },
   { id: "pension-2027", start: "2027-01-01", end: "2027-12-31", title: "연금저축·IRP 올해 납입 마감", who: ["work", "biz"], desc: "12월 31일까지 넣은 돈만 올해 세액공제에 들어가요.", links: [["세액공제 계산", "/posts/pension-savings-irp-tax-credit.html"]] },
-  { id: "checkup-2027", start: "2027-01-01", end: "2027-12-31", title: "직장인 건강검진 마감", who: ["work"], desc: "2027년은 홀수년도 출생자 대상이에요.", links: [["건강검진 정리", "/posts/employee-health-checkup-deadline-2026.html"]] }
+  { id: "checkup-2027", start: "2027-01-01", end: "2027-12-31", title: "직장인 건강검진 마감", who: ["work"], desc: "2027년은 홀수년도 출생자 대상이에요.", links: [["건강검진 정리", "/posts/employee-health-checkup-deadline-2026.html"]] },
+  { id: "std-house-price-opinion-2027", start: "2026-12-16", end: "2027-01-04", title: "표준단독주택 공시가격 의견제출 마감 (2027년)", who: ["home"], desc: "공시가격은 재산세 기준이에요. 부동산 공시가격 알리미나 시·군·구청에서 조회하고 의견을 내요. 결정·공시는 1월 22일 예정이에요.", links: [["재산세 계산", "/posts/standard-house-price-2027-property-tax.html"], ["공시가격 알리미", "https://www.realtyprice.kr"]] },
+  { id: "edu-voucher-apply-2026", start: "2026-04-01", end: "2027-02-28", title: "교육급여 바우처(2026년분) 신청 마감", who: ["kid", "low"], desc: "교육급여 수급자인데 이용권을 아직 신청하지 않았다면 교육급여 바우처 누리집에서 신청해요.", links: [["사용처·금액", "/posts/education-benefit-voucher-usage.html"], ["바우처 누리집", "https://e-voucher.kosaf.go.kr"]] },
+  { id: "edu-voucher-use-2026", start: "2026-04-01", end: "2027-03-31", title: "교육급여 바우처(2026년분) 사용 기한", who: ["kid", "low"], desc: "3월 31일이 지나면 남은 금액으로 결제할 수 없어요. 새 학기 준비물·참고서에 먼저 쓰세요.", links: [["사용처·금액", "/posts/education-benefit-voucher-usage.html"]] }
 ];
 
 // 공휴일 (우주항공청 월력요항 기준, 대체공휴일 포함). 임시공휴일이 지정되면 여기에 추가해요.
