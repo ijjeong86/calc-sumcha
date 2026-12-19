@@ -10,7 +10,7 @@ photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf
 thumb: "트립닷컴 할인|뭐가 더 클까?"
 icon: gift
 refresh: "biweekly"
-updated: 2026-12-06
+updated: 2026-12-20
 deals:
   - name: "신한카드 즉시할인"
     period: "~ 12월 31일 예약"
@@ -33,14 +33,15 @@ deals:
     url: "https://kr.trip.com/blog/trip-promotions/"
     note: "첫 호텔 예약 최대 10%(최대 13,000원)"
   - name: "비자카드 프로모션"
-    period: "~ 12월 31일 예약"
+    period: "~ 2027년 12월 31일 예약 (예산 소진 시 조기 종료)"
     url: "https://kr.trip.com/sale/w/3226/visa.html"
-    note: "비자카드 결제 할인, 예산 소진 시 조기 종료"
+    note: "전용 URL로 접속해 비자카드로 즉시 결제하면 호텔 6%, 항공 3%(세금·유류세 제외 운임), 액티비티 4% 할인. 모바일 웹·앱 한정, 트립코인·다른 할인코드와 중복 불가"
   - name: "트립타임 호텔 특가"
     period: "~ 12월 31일"
     url: "https://kr.trip.com/sale/w/35086/kr-triptime.html"
     note: "오전 10시·오후 6시 카카오페이 첫 호텔 예약 최대 4만원 쿠폰"
 log:
+  - "2026-12-20: 비자카드 프로모션 기간(2027년 12월 31일 예약까지)·할인율(호텔 6%·항공 3%·액티비티 4%) 갱신, 신규회원 항공 코드(TRIPFLIGHT26KR, ~12/31) 확인"
   - "2026-12-06: 11월 코드(TRIPH5·LPF3) 종료로 빼고, 신한카드(~12/31)·삼성 VISA(~2/28) 카드 할인과 오전 11시 호텔 코드 추가, 카드 할인 모음 표 추가"
   - "2026-11-24: 11월 호텔 5%·항공 3% 코드, 신규회원 코드, 트립타임 시간대 쿠폰 추가"
   - "2026-11-24: 처음 정리"
