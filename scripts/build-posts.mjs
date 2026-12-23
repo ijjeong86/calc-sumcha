@@ -359,6 +359,13 @@ const CARD_CSS = `<style>
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
 .ciss a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chero{display:flex;justify-content:center;background:var(--accent-soft);border-radius:16px;padding:26px 20px;margin:14px 0}
+.cplate{display:flex;justify-content:center;align-items:center;width:100%}
+.cplate img{max-width:100%;max-height:150px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.chero .cplate img{max-height:260px}
+.cplate .csvg{display:none;width:100%}
+.cplate.fail img{display:none}.cplate.fail .csvg{display:flex;justify-content:center}
+.cgrid .cthumb{min-height:194px;align-items:center}
+.ccredit{font-size:.76rem;color:var(--muted);text-align:center;margin:-6px 0 12px}
 .chero svg{width:100%;max-width:320px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.2))}
 .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc-grid>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
@@ -415,7 +422,14 @@ function cardSvg(c, big) {
     + L.map((t, k) => `<text x="22" y="${y0 + k * 24}" fill="${ink}" font-family="SUIT,sans-serif" font-size="${L.length > 1 ? 19 : 21}" font-weight="800">${esc(t)}</text>`).join("")
     + `</svg>`;
 }
-const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardSvg(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span>${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span></span></a></li>`;
+// 실제 카드 이미지(카드사 공식 페이지의 이미지 주소, c.plate)가 있으면 그걸 불러오고, 못 불러오면 그림으로 바꿔요
+function cardVis(c, big) {
+  const svg = cardSvg(c, big);
+  if (!c.plate) return svg;
+  const iss = (ISSM[c.ikey] || ISSM.etc).name;
+  return `<span class="cplate"><img src="${esc(c.plate)}" alt="${esc(c.name)} 카드 디자인 (이미지: ${esc(iss)})" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')"><span class="csvg">${svg}</span></span>`;
+}
+const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span>${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span></span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
@@ -448,7 +462,7 @@ function pageCard(c) {
   s += `<div class="wrap">\n${cardsNavCur(nav(""), c.type)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
   s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
-  s += `<div class="chero">${cardSvg(c, true)}</div>\n`;
+  s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
   if (c.lead) s += `<p class="post-lead">${esc(c.lead)}</p>\n`;
   if ((c.summary || []).length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${c.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
   s += `<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기로 내 결제 비교하기</span><b>→</b></a>\n`;
@@ -471,7 +485,7 @@ function pageCard(c) {
   if (src.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${src.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
   const rel = CARD_LIST.filter(x => x.slug !== c.slug && x.type === c.type).concat(CARD_LIST.filter(x => x.slug !== c.slug && x.type !== c.type)).slice(0, 3);
   if (rel.length) s += `<section class="post-rel"><h2>함께 보면 좋은 카드</h2><ul class="cgrid">${rel.map(cardLi).join("")}</ul></section>\n`;
-  s += `<p class="post-note">이 글은 ${fmtDate(c.checked || c.updated || c.date)} ${esc(i.name)} 공식 상품 페이지를 바탕으로 정리했어요. 카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
+  s += `<p class="post-note">이 글은 ${fmtDate(c.checked || c.updated || c.date)} ${esc(i.name)} 공식 상품 페이지를 바탕으로 정리했어요. ${c.plate ? "카드 이미지는 카드사 공식 홈페이지의 이미지를 불러온 것이고" : "카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고"}, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }

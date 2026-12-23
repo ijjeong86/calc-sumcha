@@ -38,6 +38,13 @@
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
 .ciss a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
 .chero{display:flex;justify-content:center;background:var(--accent-soft);border-radius:16px;padding:26px 20px;margin:14px 0}
+.cplate{display:flex;justify-content:center;align-items:center;width:100%}
+.cplate img{max-width:100%;max-height:150px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.chero .cplate img{max-height:260px}
+.cplate .csvg{display:none;width:100%}
+.cplate.fail img{display:none}.cplate.fail .csvg{display:flex;justify-content:center}
+.cgrid .cthumb{min-height:194px;align-items:center}
+.ccredit{font-size:.76rem;color:var(--muted);text-align:center;margin:-6px 0 12px}
 .chero svg{width:100%;max-width:320px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.2))}
 .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc-grid>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
