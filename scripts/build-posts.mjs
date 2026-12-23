@@ -366,20 +366,53 @@ const CARD_CSS = `<style>
 .pc-grid ul{margin:0;padding-left:18px}
 @media (max-width:640px){.pc-grid{grid-template-columns:1fr}}
 </style>`;
+// 카드 모양 그림: 카드사별 색 묶음 중 하나 + 무늬 6가지를 카드 slug로 골라 카드마다 다르게 그려요.
+// 카드 파일에 "theme": {"c1":"#..","c2":"#..","ink":"#fff","pattern":0~5}를 넣으면 그 값을 써요.
+const PAL = {
+  shinhan: [["#2f6bff", "#0a2c95", "#fff"], ["#00a3e0", "#0a4fa8", "#fff"], ["#1d2b64", "#0b0f2e", "#fff"], ["#6d5dfc", "#2b1d9e", "#fff"], ["#e9eef8", "#b9c6e4", "#14306e"], ["#13b5a6", "#0a5f7c", "#fff"], ["#ff7a59", "#c2324a", "#fff"], ["#2c2c2c", "#0d0d0d", "#e9c46a"]],
+  kb: [["#ffcf3f", "#e3a300", "#3b2f00"], ["#5b4a3a", "#2b2118", "#ffd34d"], ["#ff9f43", "#d9480f", "#fff"], ["#f6e7b4", "#d9bf6a", "#3b2f00"], ["#7c5cff", "#3d2a9e", "#fff"]],
+  hyundai: [["#444", "#111", "#fff"], ["#c9ccd1", "#8b9099", "#111"], ["#1e3a5f", "#0b1a2e", "#fff"], ["#b08d57", "#6b4f22", "#fff"], ["#e5e5e5", "#bdbdbd", "#111"]],
+  hana: [["#19ad9f", "#00756d", "#fff"], ["#7fd6c9", "#2a9d8f", "#063b36"], ["#0b4f4a", "#032b28", "#fff"], ["#ff8fab", "#d6336c", "#fff"]],
+  toss: [["#3b8cff", "#0b55d9", "#fff"], ["#191f28", "#06080b", "#fff"], ["#f2f4f6", "#c9cfd6", "#191f28"]],
+  samsung: [["#2c4fd8", "#13246e", "#fff"], ["#111", "#000", "#fff"]], lotte: [["#ef3b3b", "#a8101a", "#fff"], ["#222", "#000", "#ff5a5a"]],
+  woori: [["#1f86d6", "#0b4f8c", "#fff"], ["#7ec8f2", "#2a7fc0", "#06263f"]], nh: [["#22b35a", "#0a7a37", "#fff"]], bc: [["#f05a5a", "#b8262c", "#fff"]],
+  ibk: [["#2878c8", "#124a85", "#fff"]], kakao: [["#ffe14d", "#f2c200", "#3a2f00"], ["#191919", "#000", "#ffe14d"]], kbank: [["#3a3fd9", "#1d1f8a", "#fff"]], post: [["#e8483d", "#a52018", "#fff"]], etc: [["#6b7a72", "#3c4741", "#fff"]]
+};
+const hash = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+function cardTheme(c) {
+  // 같은 카드사 안에서 순서대로 다른 색을 주고, 무늬는 slug 해시로 골라요
+  const pal = PAL[c.ikey] || PAL.etc;
+  const same = CARD_LIST.filter(x => x.ikey === c.ikey).map(x => x.slug).sort();
+  const idx = Math.max(0, same.indexOf(c.slug));
+  const [c1, c2, ink] = pal[idx % pal.length];
+  const t = { c1, c2, ink, pattern: (hash(c.slug) + idx) % 6 };
+  return Object.assign(t, c.theme || {});
+}
+function cardPattern(n, ink) {
+  const o = `fill="${ink}" opacity=".10"`, so = `stroke="${ink}" stroke-opacity=".14" fill="none"`;
+  switch (n) {
+    case 1: return Array.from({ length: 9 }, (_, k) => `<path d="M${120 + k * 26} 0 L${40 + k * 26} 202" ${so} stroke-width="10"/>`).join("");
+    case 2: return [0, 1, 2, 3].map(k => `<path d="M0 ${130 + k * 18} C 80 ${100 + k * 18}, 160 ${170 + k * 18}, 320 ${120 + k * 18}" ${so} stroke-width="3"/>`).join("");
+    case 3: return Array.from({ length: 6 }, (_, r) => Array.from({ length: 8 }, (_, q) => `<circle cx="${190 + q * 17}" cy="${20 + r * 17}" r="2.6" ${o}/>`).join("")).join("");
+    case 4: return `<circle cx="270" cy="150" r="95" ${so} stroke-width="22"/><circle cx="270" cy="150" r="45" ${so} stroke-width="10"/>`;
+    case 5: return `<path d="M200 0 L320 0 L320 120 Z" ${o}/><path d="M240 202 L320 120 L320 202 Z" ${o}/><path d="M150 202 L230 130 L260 202 Z" fill="${ink}" opacity=".06"/>`;
+    default: return `<circle cx="292" cy="-10" r="120" fill="#fff" opacity=".08"/><circle cx="330" cy="210" r="90" fill="#000" opacity=".07"/>`;
+  }
+}
 function cardSvg(c, big) {
-  const i = ISSM[c.ikey] || ISSM.etc, id = `g${c.slug.replace(/[^a-z0-9]/g, "")}${big ? "b" : ""}`;
+  const i = ISSM[c.ikey] || ISSM.etc, th = cardTheme(c), id = `g${c.slug.replace(/[^a-z0-9]/g, "")}${big ? "b" : ""}`;
   const words = String(c.name).replace(i.name, "").replace(/^\s*(KB국민|신한카드|현대카드|하나|토스뱅크)\s*/, "").trim() || c.name;
   const lines = []; let cur = "";
   for (const w of words.split(/\s+/)) { if ((cur + " " + w).trim().length > 14 && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
   if (cur) lines.push(cur);
-  const L = lines.slice(0, 2), y0 = L.length > 1 ? 150 : 168;
-  return `<svg viewBox="0 0 320 202" role="img" aria-label="${esc(c.name)} 카드 모양 그림"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${i.c1}"/><stop offset="1" stop-color="${i.c2}"/></linearGradient></defs>`
-    + `<rect x="0" y="0" width="320" height="202" rx="16" fill="url(#${id})"/><circle cx="292" cy="-10" r="120" fill="#fff" opacity=".08"/><circle cx="330" cy="210" r="90" fill="#000" opacity=".07"/>`
-    + `<text x="22" y="36" fill="${i.ink}" font-family="SUIT,sans-serif" font-size="15" font-weight="700">${esc(i.name)}</text>`
-    + `<text x="298" y="36" fill="${i.ink}" opacity=".85" text-anchor="end" font-family="SUIT,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">${c.type === "credit" ? "CREDIT" : "CHECK"}</text>`
+  const L = lines.slice(0, 2), y0 = L.length > 1 ? 150 : 168, ink = th.ink;
+  return `<svg viewBox="0 0 320 202" role="img" aria-label="${esc(c.name)} 카드 모양 그림"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${th.c1}"/><stop offset="1" stop-color="${th.c2}"/></linearGradient><clipPath id="${id}c"><rect width="320" height="202" rx="16"/></clipPath></defs>`
+    + `<rect x="0" y="0" width="320" height="202" rx="16" fill="url(#${id})"/><g clip-path="url(#${id}c)">${cardPattern(th.pattern, ink)}</g>`
+    + `<text x="22" y="36" fill="${ink}" font-family="SUIT,sans-serif" font-size="15" font-weight="700">${esc(i.name)}</text>`
+    + `<text x="298" y="36" fill="${ink}" opacity=".85" text-anchor="end" font-family="SUIT,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">${c.type === "credit" ? "CREDIT" : "CHECK"}</text>`
     + `<rect x="22" y="60" width="40" height="30" rx="6" fill="#e9c46a" opacity=".95"/><path d="M22 75h40M42 60v30" stroke="#b88a2a" stroke-width="1" opacity=".6"/>`
-    + `<text x="22" y="116" fill="${i.ink}" opacity=".9" font-family="SUIT,sans-serif" font-size="13" font-weight="600">${esc(c.hook || "")}</text>`
-    + L.map((t, k) => `<text x="22" y="${y0 + k * 24}" fill="${i.ink}" font-family="SUIT,sans-serif" font-size="${L.length > 1 ? 19 : 21}" font-weight="800">${esc(t)}</text>`).join("")
+    + `<text x="22" y="116" fill="${ink}" opacity=".9" font-family="SUIT,sans-serif" font-size="13" font-weight="600">${esc(c.hook || "")}</text>`
+    + L.map((t, k) => `<text x="22" y="${y0 + k * 24}" fill="${ink}" font-family="SUIT,sans-serif" font-size="${L.length > 1 ? 19 : 21}" font-weight="800">${esc(t)}</text>`).join("")
     + `</svg>`;
 }
 const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardSvg(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span>${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span></span></a></li>`;
