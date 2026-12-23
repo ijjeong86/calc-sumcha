@@ -474,8 +474,9 @@ function pageCard(c) {
   if (c.tiers) s += `<h2 id="c3">3. 전월실적과 할인 한도</h2>\n${tbl2(c.tiers.head, c.tiers.rows)}\n`;
   if (p.rows) {
     s += `<h2 id="c4">4. 피킹률 계산: 한 달 ${won2(p.spend)} 쓰면</h2>\n<p>피킹률은 한 달에 쓴 돈 가운데 할인·적립으로 돌려받는 비율이에요. 아래처럼 쓴다고 가정하고 공식 할인 조건과 한도를 그대로 적용해 계산했어요.</p>\n`;
-    s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), won2(p.benefit), `피킹률 ${p.rate}%`]]));
-    s += `<p>한 달 ${won2(p.spend)}을 쓰면 <b>${won2(p.benefit)}</b>을 돌려받아 피킹률은 <b>${p.rate}%</b>예요.${p.fee_m ? ` 연회비를 12개월로 나눈 ${won2(p.fee_m)}을 빼면 실제 이득은 ${won2(p.net)}, ${p.net_rate}%예요.` : ""}</p>\n`;
+    s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), p.rewardLabel || won2(p.benefit), `피킹률 ${p.rate}%`]]));
+    if (p.result) s += `<p>${esc(p.result)}</p>\n`;
+    else s += `<p>한 달 ${won2(p.spend)}을 쓰면 <b>${won2(p.benefit)}</b>을 돌려받아 피킹률은 <b>${p.rate}%</b>예요.${p.fee_m ? ` 연회비를 12개월로 나눈 ${won2(p.fee_m)}을 빼면 실제 이득은 ${won2(p.net)}, ${p.net_rate}%예요.` : ""}</p>\n`;
     if (c.picknote) s += `<p>${esc(c.picknote)}</p>\n`;
   }
   s += `<h2 id="c5">5. ${esc(c.name)} 장점과 단점</h2>\n<div class="pc-grid"><div><h3>장점</h3><ul>${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>단점</h3><ul>${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>\n`;
