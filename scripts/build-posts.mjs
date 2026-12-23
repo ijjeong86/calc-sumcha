@@ -92,6 +92,39 @@ const CAT_INFO = [
 ];
 const CATS = Object.fromEntries(CAT_INFO.map(c => [c.name, c.key]));
 
+// ---------- 카드 모음 (cards/*.json) : 메뉴 신용카드·체크카드 드롭다운을 먼저 맞춰요 ----------
+const ISS = [
+  ["shinhan", "신한카드", "#2f6bff", "#0a2c95", "#fff"], ["kb", "KB국민카드", "#ffcf3f", "#e3a300", "#3b2f00"], ["samsung", "삼성카드", "#2c4fd8", "#13246e", "#fff"],
+  ["hyundai", "현대카드", "#444", "#111", "#fff"], ["lotte", "롯데카드", "#ef3b3b", "#a8101a", "#fff"], ["woori", "우리카드", "#1f86d6", "#0b4f8c", "#fff"],
+  ["hana", "하나카드", "#19ad9f", "#00756d", "#fff"], ["nh", "NH농협카드", "#22b35a", "#0a7a37", "#fff"], ["bc", "BC카드", "#f05a5a", "#b8262c", "#fff"],
+  ["ibk", "IBK기업은행", "#2878c8", "#124a85", "#fff"], ["toss", "토스뱅크", "#3b8cff", "#0b55d9", "#fff"], ["kakao", "카카오뱅크", "#ffe14d", "#f2c200", "#3a2f00"],
+  ["kbank", "케이뱅크", "#3a3fd9", "#1d1f8a", "#fff"], ["post", "우체국", "#e8483d", "#a52018", "#fff"], ["etc", "기타", "#6b7a72", "#3c4741", "#fff"]];
+const ISSM = Object.fromEntries(ISS.map(x => [x[0], { key: x[0], name: x[1], c1: x[2], c2: x[3], ink: x[4] }]));
+const CARD_LIST = [];
+try {
+  for (const n of (await readdir("cards")).filter(n => n.endsWith(".json")).sort()) {
+    try { const c = JSON.parse(await readFile(`cards/${n}`, "utf8")); if (!ISSM[c.ikey]) c.ikey = "etc"; if (c.draft !== true) CARD_LIST.push(c); }
+    catch (e) { console.error("카드 건너뜀:", n, e.message); }
+  }
+} catch { /* cards 폴더 없음 */ }
+CARD_LIST.sort((a, b) => ISS.findIndex(x => x[0] === a.ikey) - ISS.findIndex(x => x[0] === b.ikey) || a.name.localeCompare(b.name, "ko"));
+const TYPES = [["credit", "신용카드"], ["check", "체크카드"]];
+function cardNav() {
+  return "<!--CARDNAV-->" + TYPES.map(([t, tn]) => {
+    const iss = ISS.filter(x => CARD_LIST.some(c => c.type === t && c.ikey === x[0]));
+    return `<details class="dd" data-k="${t}card"><summary>${tn}</summary><div class="dd-panel"><a href="/cards/${t}/">${tn} 전체</a>${iss.map(x => `<a href="/cards/${t}/${x[0]}/">${x[1]}</a>`).join("")}</div></details>`;
+  }).join("") + "<!--/CARDNAV-->";
+}
+if (CARD_LIST.length) {
+  const cn = cardNav();
+  for (const n of (await readdir("site")).filter(n => n.endsWith(".html") && !n.startsWith("google"))) {
+    const f = `site/${n}`; let h = await readFile(f, "utf8"); const o = h;
+    if (h.includes("<!--CARDNAV-->")) h = h.replace(/<!--CARDNAV-->[\s\S]*?<!--\/CARDNAV-->/, cn);
+    else h = h.replace('</details><a href="/money-calendar.html">돈 달력</a>', `</details>${cn}<a href="/money-calendar.html">돈 달력</a>`);
+    if (h !== o) await writeFile(f, h);
+  }
+}
+
 // ---------- 공통 틀: car.html에서 머리말·광고·메뉴·바닥글을 가져와요 ----------
 const tpl = await readFile("site/car.html", "utf8");
 const abs = s => s.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:|data:)([^"]+)"/g, '$1="/$2"');
@@ -252,6 +285,13 @@ async function sitemap(all) {
   urls.push(`  <url><loc>${SITE}/posts/</loc>${lm(newest)}<priority>0.8</priority></url>`);
   for (const c of CAT_INFO) { const d = all.filter(p => p.category === c.name).reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), ""); urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc>${lm(d)}<priority>0.8</priority></url>`); }
   for (const p of all) urls.push(`  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`);
+  if (CARD_LIST.length) {
+    const cd = CARD_LIST.reduce((m, c) => ((c.updated || c.date) > m ? (c.updated || c.date) : m), "");
+    urls.push(`  <url><loc>${SITE}/cards/</loc>${lm(cd)}<priority>0.8</priority></url>`);
+    for (const [t] of TYPES) { const l = CARD_LIST.filter(c => c.type === t); if (!l.length) continue; urls.push(`  <url><loc>${SITE}/cards/${t}/</loc>${lm(cd)}<priority>0.8</priority></url>`);
+      for (const k of [...new Set(l.map(c => c.ikey))]) urls.push(`  <url><loc>${SITE}/cards/${t}/${k}/</loc>${lm(cd)}<priority>0.6</priority></url>`); }
+    for (const c of CARD_LIST) urls.push(`  <url><loc>${SITE}/cards/${c.slug}.html</loc><lastmod>${c.updated || c.date}</lastmod><priority>0.7</priority></url>`);
+  }
   await writeFile("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 }
 
@@ -303,3 +343,113 @@ try {
   }
 } catch (e) { console.error("첫 화면 최신 글 넣기 실패:", e.message); }
 console.log(`글 ${unique.length}편 생성 (대기 ${posts.length - live.length}편)`);
+
+// ---------- 카드 모음 페이지: /cards/ , /cards/credit|check/ , /cards/<종류>/<카드사>/ , /cards/<slug>.html ----------
+const CARD_CSS = `<style>
+.cgrid{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.cgrid li a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cgrid li a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,32,26,.08)}
+.cgrid .cthumb{background:var(--accent-soft);padding:22px 26px;display:flex;justify-content:center}
+.cgrid .cthumb svg{width:100%;max-width:230px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.cgrid .ctxt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.cgrid .ctxt b{font-size:1.02rem;line-height:1.45}
+.cgrid .ctxt span{font-size:.84rem;color:var(--muted);line-height:1.5}
+.cgrid .ctag{font-size:.76rem!important;color:var(--accent)!important;font-weight:600}
+.ciss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
+.ciss a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chero{display:flex;justify-content:center;background:var(--accent-soft);border-radius:16px;padding:26px 20px;margin:14px 0}
+.chero svg{width:100%;max-width:320px;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.2))}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc-grid>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.pc-grid h3{margin:0 0 6px;font-size:.98rem}
+.pc-grid ul{margin:0;padding-left:18px}
+@media (max-width:640px){.pc-grid{grid-template-columns:1fr}}
+</style>`;
+function cardSvg(c, big) {
+  const i = ISSM[c.ikey] || ISSM.etc, id = `g${c.slug.replace(/[^a-z0-9]/g, "")}${big ? "b" : ""}`;
+  const words = String(c.name).replace(i.name, "").replace(/^\s*(KB국민|신한카드|현대카드|하나|토스뱅크)\s*/, "").trim() || c.name;
+  const lines = []; let cur = "";
+  for (const w of words.split(/\s+/)) { if ((cur + " " + w).trim().length > 14 && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
+  if (cur) lines.push(cur);
+  const L = lines.slice(0, 2), y0 = L.length > 1 ? 150 : 168;
+  return `<svg viewBox="0 0 320 202" role="img" aria-label="${esc(c.name)} 카드 모양 그림"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${i.c1}"/><stop offset="1" stop-color="${i.c2}"/></linearGradient></defs>`
+    + `<rect x="0" y="0" width="320" height="202" rx="16" fill="url(#${id})"/><circle cx="292" cy="-10" r="120" fill="#fff" opacity=".08"/><circle cx="330" cy="210" r="90" fill="#000" opacity=".07"/>`
+    + `<text x="22" y="36" fill="${i.ink}" font-family="SUIT,sans-serif" font-size="15" font-weight="700">${esc(i.name)}</text>`
+    + `<text x="298" y="36" fill="${i.ink}" opacity=".85" text-anchor="end" font-family="SUIT,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">${c.type === "credit" ? "CREDIT" : "CHECK"}</text>`
+    + `<rect x="22" y="60" width="40" height="30" rx="6" fill="#e9c46a" opacity=".95"/><path d="M22 75h40M42 60v30" stroke="#b88a2a" stroke-width="1" opacity=".6"/>`
+    + `<text x="22" y="116" fill="${i.ink}" opacity=".9" font-family="SUIT,sans-serif" font-size="13" font-weight="600">${esc(c.hook || "")}</text>`
+    + L.map((t, k) => `<text x="22" y="${y0 + k * 24}" fill="${i.ink}" font-family="SUIT,sans-serif" font-size="${L.length > 1 ? 19 : 21}" font-weight="800">${esc(t)}</text>`).join("")
+    + `</svg>`;
+}
+const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardSvg(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span>${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span></span></a></li>`;
+const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
+function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
+function pageCardList(t, ikey) {
+  const tn = t ? TYPES.find(x => x[0] === t)[1] : "카드";
+  const list = CARD_LIST.filter(c => (!t || c.type === t) && (!ikey || c.ikey === ikey));
+  const iname = ikey ? ISSM[ikey].name : "";
+  const path = t ? `/cards/${t}/${ikey ? ikey + "/" : ""}` : "/cards/";
+  const title = ikey ? `${iname} ${tn} 추천 모음 | 혜택·전월실적·피킹률 정리` : t ? `${tn} 모음ZIP | 카드사별 ${tn} 혜택·전월실적·피킹률 정리` : "카드 모음ZIP | 신용카드·체크카드 혜택·전월실적·피킹률 정리";
+  const desc = ikey ? `${iname} ${tn}의 할인·적립 혜택, 전월실적 조건, 한 달 사용 예시로 계산한 피킹률과 장단점을 카드사 공식 상품 페이지 기준으로 정리했어요.` : `카드사별 인기 ${tn}의 혜택, 전월실적, 피킹률, 장단점을 카드사 공식 상품 페이지 기준으로 한곳에 모았어요. 발급 링크 없이 정보만 정리해요.`;
+  let s = head({ title, desc, url: SITE + path, image: `${SITE}/og-cards.png`, extra: CARD_CSS }) + rails;
+  let n = nav(""); if (t) n = cardsNavCur(n, t);
+  s += `<div class="wrap">\n${n}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a>${t ? ` › <a href="/cards/${t}/">${tn}</a>` : ""}${ikey ? ` › ${esc(iname)}` : ""}</nav>\n`;
+  s += `<h1>${ikey ? `${esc(iname)} ${tn}` : t ? `${tn} 모음ZIP` : "카드 모음ZIP"}</h1>\n<p class="post-lead">${esc(desc)}</p>\n`;
+  s += `<div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>\n`;
+  if (t) { const iss = ISS.filter(x => CARD_LIST.some(c => c.type === t && c.ikey === x[0])); s += `<nav class="ciss" aria-label="카드사"><a href="/cards/${t}/"${ikey ? "" : ' aria-current="page"'}>전체 ${CARD_LIST.filter(c => c.type === t).length}</a>${iss.map(x => `<a href="/cards/${t}/${x[0]}/"${ikey === x[0] ? ' aria-current="page"' : ""}>${x[1]} ${CARD_LIST.filter(c => c.type === t && c.ikey === x[0]).length}</a>`).join("")}</nav>\n`; }
+  else s += `<nav class="ciss" aria-label="종류">${TYPES.map(([k, v]) => `<a href="/cards/${k}/">${v} ${CARD_LIST.filter(c => c.type === k).length}</a>`).join("")}</nav>\n`;
+  if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
+  else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
+  s += `<p class="post-note">카드 혜택은 각 카드사 공식 상품 페이지에서 확인한 내용만 정리하고, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>\n`;
+  s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
+  return s;
+}
+function pageCard(c) {
+  const url = `${SITE}/cards/${c.slug}.html`, i = ISSM[c.ikey] || ISSM.etc, tn = c.type === "credit" ? "신용카드" : "체크카드", p = c.picking || {};
+  const faq = c.faq || [], src = c.sources || [];
+  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: c.updated || c.date, author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
+  if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+  let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
+  s += `<div class="wrap">\n${cardsNavCur(nav(""), c.type)}\n<main class="post">\n`;
+  s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
+  s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
+  s += `<div class="chero">${cardSvg(c, true)}</div>\n`;
+  if (c.lead) s += `<p class="post-lead">${esc(c.lead)}</p>\n`;
+  if ((c.summary || []).length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${c.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
+  s += `<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기로 내 결제 비교하기</span><b>→</b></a>\n`;
+  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·할인 한도"], ["c4", "피킹률 계산"], ["c5", "장점과 단점"]];
+  s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>\n`;
+  s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n<article class="post-body">\n`;
+  s += `<h2 id="c1">1. ${esc(c.name)} 기본 정보</h2>\n${tbl2(["항목", "내용"], c.info || [])}\n`;
+  s += `<h2 id="c2">2. ${esc(c.name)} 주요 혜택</h2>\n${tbl2(["구분", "혜택", "조건·한도"], c.benefits || [])}\n`;
+  if (c.tiers) s += `<h2 id="c3">3. 전월실적과 할인 한도</h2>\n${tbl2(c.tiers.head, c.tiers.rows)}\n`;
+  if (p.rows) {
+    s += `<h2 id="c4">4. 피킹률 계산: 한 달 ${won2(p.spend)} 쓰면</h2>\n<p>피킹률은 한 달에 쓴 돈 가운데 할인·적립으로 돌려받는 비율이에요. 아래처럼 쓴다고 가정하고 공식 할인 조건과 한도를 그대로 적용해 계산했어요.</p>\n`;
+    s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), won2(p.benefit), `피킹률 ${p.rate}%`]]));
+    s += `<p>한 달 ${won2(p.spend)}을 쓰면 <b>${won2(p.benefit)}</b>을 돌려받아 피킹률은 <b>${p.rate}%</b>예요.${p.fee_m ? ` 연회비를 12개월로 나눈 ${won2(p.fee_m)}을 빼면 실제 이득은 ${won2(p.net)}, ${p.net_rate}%예요.` : ""}</p>\n`;
+    if (c.picknote) s += `<p>${esc(c.picknote)}</p>\n`;
+  }
+  s += `<h2 id="c5">5. ${esc(c.name)} 장점과 단점</h2>\n<div class="pc-grid"><div><h3>장점</h3><ul>${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>단점</h3><ul>${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>\n`;
+  if ((c.fit || []).length) s += `<h3>이런 분께 맞아요</h3><ul>${c.fit.map(x => `<li>${esc(x)}</li>`).join("")}</ul>\n`;
+  s += `</article>\n<a class="post-cta" href="/cards.html"><span>다른 카드와 결제별 혜택 비교하기</span><b>→</b></a>\n`;
+  if (faq.length) s += `<section class="post-faq"><h2>자주 묻는 질문</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>\n`;
+  if (src.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${src.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
+  const rel = CARD_LIST.filter(x => x.slug !== c.slug && x.type === c.type).concat(CARD_LIST.filter(x => x.slug !== c.slug && x.type !== c.type)).slice(0, 3);
+  if (rel.length) s += `<section class="post-rel"><h2>함께 보면 좋은 카드</h2><ul class="cgrid">${rel.map(cardLi).join("")}</ul></section>\n`;
+  s += `<p class="post-note">이 글은 ${fmtDate(c.checked || c.updated || c.date)} ${esc(i.name)} 공식 상품 페이지를 바탕으로 정리했어요. 카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
+  s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
+  return s;
+}
+if (CARD_LIST.length) {
+  await mkdir("site/cards", { recursive: true });
+  await writeFile("site/cards/index.html", pageCardList("", ""));
+  for (const [t] of TYPES) {
+    await mkdir(`site/cards/${t}`, { recursive: true });
+    await writeFile(`site/cards/${t}/index.html`, pageCardList(t, ""));
+    for (const k of [...new Set(CARD_LIST.filter(c => c.type === t).map(c => c.ikey))]) { await mkdir(`site/cards/${t}/${k}`, { recursive: true }); await writeFile(`site/cards/${t}/${k}/index.html`, pageCardList(t, k)); }
+  }
+  for (const c of CARD_LIST) await writeFile(`site/cards/${c.slug}.html`, pageCard(c));
+  console.log(`카드 ${CARD_LIST.length}종 페이지 생성`);
+}

@@ -36,6 +36,14 @@
 - 제목 앞 `[YYYY년 M월]`(daily 글은 `[M월 D일]`)은 `updated:` 날짜로 자동으로 붙어요. 제목에 연도를 따로 쓰지 않아요.
 - `posts/2026-11-24-today-food-cafe-deals.md`(오늘의 먹거리·카페 할인)는 매일 고쳐요: 버거·치킨·피자·카페·편의점·배달앱의 진행 중 행사를 브랜드 공식 공지·보도자료로 확인해 `deals:`를 바꿔요. 기사 연도가 불분명하면 넣지 않아요.
 
+## 카드 모음 (/cards/)
+
+신용카드·체크카드 정리 글은 `cards/<slug>.json` 파일 하나가 카드 한 장이에요. `node scripts/build-posts.mjs`가 이 파일들로 카드 글(`/cards/<slug>.html`), 신용·체크 모음(`/cards/credit/`, `/cards/check/`), 카드사별 목록(`/cards/<종류>/<카드사>/`), 사이트맵, 상단 메뉴의 신용카드·체크카드 드롭다운(`<!--CARDNAV-->`)을 자동으로 만들어요.
+- 형식은 기존 파일을 그대로 따라요: slug, name, alias, issuer, ikey(shinhan·kb·samsung·hyundai·lotte·woori·hana·nh·bc·ibk·toss·kakao·kbank·post), type(credit/check), hook(썸네일 한 줄), title(검색 키워드 앞 + 질문·숫자 훅, "혜택·전월실적·피킹률·장단점"), description, lead, summary 3개, fee, min, info, benefits, tiers, picking(rows·spend·benefit·rate·fee_m·net·net_rate), picknote, pros, cons, fit, faq, sources, date, checked.
+- 숫자는 카드사 공식 상품 페이지(또는 공식 보도자료)에서 확인한 것만 써요. 비교 사이트(카드고릴라·뱅크샐러드 등)는 후보를 고를 때만 참고해요. 피킹률 예시는 공식 한도를 적용해 node/python으로 계산해 검증해요.
+- 카드 이미지는 실제 카드 디자인을 쓰지 않고, 빌드가 카드사 색·이름으로 그린 카드 모양 그림을 써요. 발급(제휴) 링크는 넣지 않아요.
+- 혜택이 바뀌면 같은 파일을 고치고 `updated`·`checked`를 오늘로 바꿔요(주소 유지). 카드 혜택 계산기(`/cards.html`)에 들어간 카드라면 `CARDS` 목록도 같이 고쳐요.
+
 ## 대표 사진 (필수)
 
 글마다 Higgsfield `gpt_image_2_6`, 정사각(1:1) 사진 1장을 만들어 `photo:`에 결과 주소를 넣어요 (약 0.25크레딧).
