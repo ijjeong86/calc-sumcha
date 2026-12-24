@@ -1,24 +1,40 @@
-// 메뉴: 휴대폰 ☰ 열고 닫기, 펼침 메뉴 하나만 열기, 바깥 누르면 닫기
+// 공통 메뉴
 (function () {
-  var bar = document.querySelector(".topnav");
+  const bar = document.querySelector(".topnav");
   if (!bar) return;
-  var btn = bar.querySelector(".nav-toggle"), dds = bar.querySelectorAll(".dd");
-  if (btn) btn.addEventListener("click", function () {
-    var open = bar.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open);
-    btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  const button = bar.querySelector(".nav-toggle");
+  const groups = [...bar.querySelectorAll(".dd")];
+  function closeGroups(except) {
+    groups.forEach(group => { if (group !== except) group.open = false; });
+  }
+  function mobile(open) {
+    bar.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    if (!open) closeGroups();
+  }
+  button.addEventListener("click", () => mobile(!bar.classList.contains("open")));
+  groups.forEach(group => group.addEventListener("toggle", () => {
+    if (group.open) closeGroups(group);
+  }));
+  function dismiss(event) {
+    if (!bar.contains(event.target)) mobile(false);
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const open = groups.find(group => group.open);
+    if (open) {
+      open.open = false;
+      open.querySelector("summary").focus();
+    } else if (bar.classList.contains("open")) {
+      mobile(false);
+      button.focus();
+    }
   });
-  dds.forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      if (d.open) dds.forEach(function (o) { if (o !== d) o.open = false; });
-    });
-  });
-  document.addEventListener("click", function (e) {
-    if (!bar.contains(e.target)) dds.forEach(function (d) { d.open = false; });
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { dds.forEach(function (d) { d.open = false; }); bar.classList.remove("open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
-  });
+  const narrow = matchMedia("(max-width: 940px)");
+  narrow.addEventListener?.("change", () => mobile(false));
 })();
 
 // 예전 글꼴 미리보기 기록 지우기

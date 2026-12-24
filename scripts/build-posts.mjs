@@ -92,7 +92,7 @@ const CAT_INFO = [
 ];
 const CATS = Object.fromEntries(CAT_INFO.map(c => [c.name, c.key]));
 
-// ---------- 카드 모음 (cards/*.json) : 메뉴 신용카드·체크카드 드롭다운을 먼저 맞춰요 ----------
+// ---------- 카드 모음 (cards/*.json) : 카드 메뉴에 사용할 상품을 읽어요 ----------
 const ISS = [
   ["shinhan", "신한카드", "#2f6bff", "#0a2c95", "#fff"], ["kb", "KB국민카드", "#ffcf3f", "#e3a300", "#3b2f00"], ["samsung", "삼성카드", "#2c4fd8", "#13246e", "#fff"],
   ["hyundai", "현대카드", "#444", "#111", "#fff"], ["lotte", "롯데카드", "#ef3b3b", "#a8101a", "#fff"], ["woori", "우리카드", "#1f86d6", "#0b4f8c", "#fff"],
@@ -109,20 +109,56 @@ try {
 } catch { /* cards 폴더 없음 */ }
 CARD_LIST.sort((a, b) => ISS.findIndex(x => x[0] === a.ikey) - ISS.findIndex(x => x[0] === b.ikey) || a.name.localeCompare(b.name, "ko"));
 const TYPES = [["credit", "신용카드"], ["check", "체크카드"]];
-function cardNav() {
-  return "<!--CARDNAV-->" + TYPES.map(([t, tn]) => {
-    const iss = ISS.filter(x => CARD_LIST.some(c => c.type === t && c.ikey === x[0]));
-    return `<details class="dd" data-k="${t}card"><summary>${tn}</summary><div class="dd-panel"><a href="/cards/${t}/">${tn} 전체</a>${iss.map(x => `<a href="/cards/${t}/${x[0]}/">${x[1]}</a>`).join("")}</div></details>`;
-  }).join("") + "<!--/CARDNAV-->";
+// 사이트 공통 메뉴. 시즌 링크는 season.mjs가 관리합니다.
+const headerSource = await readFile("site/car.html", "utf8");
+const headerPattern = /<div class="topnav">[\s\S]*?<\/nav><\/div>/;
+const header = headerSource.match(headerPattern)[0];
+const beforeSeason = header.split("<!--S-->")[0];
+const seasonLink = header.match(/<!--S-->[\s\S]*?<!--\/S-->/)[0].replace(/ aria-current="page"/g, "");
+const calculators = header.match(/<details class="dd" data-k="calc">[\s\S]*?<\/details>/)[0]
+  .replace(/ aria-current="page"| class="is-current"/g, "")
+  .replace(/<a href="\/(money-calendar|support|apptech)\.html">[^<]*<\/a>/g, "")
+  .replace("생활 · 혜택 · 부업", "생활 · 부업");
+
+function menuGroup(key, label, content, wide = false) {
+  return `<details class="dd" data-k="${key}"><summary>${label}</summary><div class="dd-panel${wide ? " dd-wide" : ""}">${content}</div></details>`;
 }
-if (CARD_LIST.length) {
-  const cn = cardNav();
-  for (const n of (await readdir("site")).filter(n => n.endsWith(".html") && !n.startsWith("google"))) {
-    const f = `site/${n}`; let h = await readFile(f, "utf8"); const o = h;
-    if (h.includes("<!--CARDNAV-->")) h = h.replace(/<!--CARDNAV-->[\s\S]*?<!--\/CARDNAV-->/, cn);
-    else h = h.replace('</details><a href="/money-calendar.html">돈 달력</a>', `</details>${cn}<a href="/money-calendar.html">돈 달력</a>`);
-    if (h !== o) await writeFile(f, h);
-  }
+const menuLink = (path, name) => `<a href="${path}">${name}</a>`;
+const column = (title, content) => `<div class="dd-col"><b>${title}</b>${content}</div>`;
+function cardNav() {
+  const types = TYPES.map(([type, label]) => {
+    const issuers = ISS.filter(([key]) => CARD_LIST.some(c => c.type === type && c.ikey === key));
+    return column(label, menuLink(`/cards/${type}/`, label + " 전체") +
+      issuers.map(([key, name]) => menuLink(`/cards/${type}/${key}/`, name)).join(""));
+  });
+  const quick = column("혜택별 찾기", [
+    ["use=oil", "주유"], ["use=shop", "쇼핑"], ["use=bills", "공과금·생활"],
+    ["use=transit", "교통·택시"], ["benefit=per", "건당 할인"], ["travel=korean", "대한항공 마일리지"]
+  ].map(([query, name]) => menuLink("/cards/?" + query, name)).join("") + menuLink("/cards.html", "카드 혜택 계산기"));
+  return "<!--CARDNAV-->" + menuGroup("cards", "카드",
+    '<a class="dd-all" href="/cards/">전체 카드 비교 →</a>' + types.join("") + quick, true) + "<!--/CARDNAV-->";
+}
+const categoryLinks = keys => keys.map(key => menuLink(`/posts/${key}/`, CAT_INFO.find(c => c.key === key).name)).join("");
+const groups = calculators + cardNav() +
+  menuGroup("economy", "경제 정보", categoryLinks(["work","tax","home","money","issue"]) + menuLink("/posts/", "전체 글 보기 →")) +
+  menuGroup("life", "생활 혜택", categoryLinks(["support","deals"]) + menuLink("/support.html","정부지원금 조회") + menuLink("/apptech.html","앱테크 체크리스트")) +
+  menuLink("/money-calendar.html", "돈 달력");
+function headerFor(path) {
+  const seasonal = seasonLink.replace(`href="${path}"`, `href="${path}" aria-current="page"`);
+  const selected = groups.replace(/<details class="dd" data-k="([^"]+)">[\s\S]*?<\/details>|<a [^>]*>[^<]*<\/a>/g, (item, key) => {
+    if (!path || !item.includes(`href="${path}"`)) return item;
+    if (key === "calc" && path === "/cards.html") return item;
+    return item.replace("<summary>", '<summary class="is-current">')
+      .replace(`href="${path}"`, `href="${path}" aria-current="page"`);
+  });
+  return beforeSeason + seasonal + selected + "</nav></div>";
+}
+for (const file of (await readdir("site")).filter(name => name.endsWith(".html"))) {
+  const path = "site/" + file;
+  const src = await readFile(path, "utf8");
+  if (!headerPattern.test(src)) continue;
+  const out = src.replace(headerPattern, () => headerFor(file === "index.html" ? "" : "/" + file));
+  if (out !== src) await writeFile(path, out);
 }
 
 // ---------- 공통 틀: car.html에서 머리말·광고·메뉴·바닥글을 가져와요 ----------
@@ -130,7 +166,6 @@ const tpl = await readFile("site/car.html", "utf8");
 const abs = s => s.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:|data:)([^"]+)"/g, '$1="/$2"');
 const headRaw = tpl.split("</head>")[0].replace(/<!-- calc-ld -->[\s\S]*?<!-- \/calc-ld -->\n?/, ""); // 계산기 구조화 데이터는 글에 넣지 않아요
 const rails = abs(tpl.split("<body>\n")[1].split('<div class="wrap">')[0]);
-const navRaw = tpl.match(/<div class="topnav">[\s\S]*?<\/nav><\/div>/)[0];
 const bottomStart = tpl.indexOf("  <!-- [쿠팡파트너스 상품 자리]");
 const noteEnd = tpl.indexOf("</p>", tpl.indexOf('id="coupangNote"')) + 4;
 const bottom = abs(tpl.slice(bottomStart, noteEnd));
@@ -150,9 +185,7 @@ function head({ title, desc, url, image, extra = "" }) {
   return abs(h) + extra + "\n</head>\n<body>\n";
 }
 function nav(current) {
-  let n = abs(navRaw.replace(/ aria-current="page"/g, "").replace(/ class="is-current"/g, ""));
-  if (current) n = n.replace(`href="/posts/${current}/"`, `href="/posts/${current}/" aria-current="page"`);
-  return n;
+  return headerFor(current ? `/posts/${current}/` : "/posts/");
 }
 const coupangScript = `<script>(function(){var s=document.getElementById("adCoupang");if(s&&s.children.length)document.getElementById("coupangNote").hidden=false;})();</script>\n`;
 
@@ -449,7 +482,6 @@ function travelInfo(c) {
 const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="card-hook">${esc(c.hook || "")}${c.mileage?.caption ? '' : ' · 전월실적 '+esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
-function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
 const CARD_FACETS = JSON.parse(await readFile("scripts/card-facets.json","utf8"));
 const FILTER_CSS = `<style>
 #card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
@@ -478,7 +510,7 @@ function pageCardList(t, ikey) {
   const title = ikey ? `${iname} ${tn} 추천 모음 | 혜택·전월실적·피킹률 정리` : t ? `${tn} 모음ZIP | 카드사별 ${tn} 혜택·전월실적·피킹률 정리` : "카드 모음ZIP | 신용카드·체크카드 혜택·전월실적·피킹률 정리";
   const desc = ikey ? `${iname} ${tn}의 할인·적립 혜택, 전월실적 조건, 한 달 사용 예시로 계산한 피킹률과 장단점을 카드사 공식 상품 페이지 기준으로 정리했어요.` : `카드사별 인기 ${tn}의 혜택, 전월실적, 피킹률, 장단점을 카드사 공식 상품 페이지 기준으로 한곳에 모았어요. 발급 링크 없이 정보만 정리해요.`;
   let s = head({ title, desc, url: SITE + path, image: `${SITE}/og-cards.png`, extra: CARD_CSS + FILTER_CSS }) + rails;
-  let n = nav(""); if (t) n = cardsNavCur(n, t);
+  const n = headerFor(path);
   s += `<div class="wrap">\n${n}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a>${t ? ` › <a href="/cards/${t}/">${tn}</a>` : ""}${ikey ? ` › ${esc(iname)}` : ""}</nav>\n`;
   s += `<h1>${ikey ? `${esc(iname)} ${tn}` : t ? `${tn} 모음ZIP` : "카드 모음ZIP"}</h1>\n<p class="post-lead">${esc(desc)}</p>\n`;
   s += `<div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>\n`;
@@ -507,7 +539,7 @@ function pageCard(c) {
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: c.updated || c.date, author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
-  s += `<div class="wrap">\n${cardsNavCur(nav(""), c.type)}\n<main class="post">\n`;
+  s += `<div class="wrap">\n${headerFor(`/cards/${c.type}/${c.ikey}/`)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
   s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;

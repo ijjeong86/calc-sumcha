@@ -317,7 +317,7 @@ summary{padding:16px 18px}
 .topnav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .topnav.open .nav-toggle span:nth-child(2){opacity:0}
 .topnav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-@media (max-width:1240px){
+@media (max-width:940px){
   .topnav{flex-wrap:wrap;padding:10px 0}
   .nav-toggle{display:flex}
   .menu{display:none;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;padding:6px 0 10px;max-height:calc(100vh - 80px);overflow-y:auto}
@@ -334,7 +334,7 @@ summary{padding:16px 18px}
 .dd,.dd[open]{border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:0!important;border-radius:0!important}
 .dd[open]>summary::after{content:""}
 .dd>summary{justify-content:flex-start;gap:0}
-@media (max-width:1240px){.dd>summary{justify-content:space-between}}
+@media (max-width:940px){.dd>summary{justify-content:space-between}}
 
 /* 분류 칩(링크)·분류 페이지 계산기 바로가기 */
 .cat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
@@ -508,7 +508,7 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
 .theme-toggle svg{width:18px;height:18px}
 .topnav .menu{order:2;margin-left:auto}
 .topnav .brand{order:1}
-@media (max-width:1240px){
+@media (max-width:940px){
   .theme-toggle{order:2;margin-left:auto;width:36px;height:36px}
   .topnav .nav-toggle{order:3}
   .topnav .menu{order:4;margin-left:0}
@@ -559,5 +559,33 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
 .pdf-msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:.84rem;line-height:1.6}
 .pdf-msg.ok{border-left:3px solid var(--accent)}
 .pdf-msg.warn{border-left:3px solid #d9534f}
-/* 메뉴가 많아져서(신용카드·체크카드) 1241~1440px에서는 간격을 줄여요 */
-@media (min-width:1241px) and (max-width:1440px){.menu>a,.dd>summary{padding:8px 7px;font-size:.92rem}.dd>summary::after{margin-left:5px}}
+
+
+/* 공통 주 메뉴 */
+.menu .dd>summary{font-size:.98rem}
+.menu :is(a,summary):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.menu .dd[open]>summary,.menu .dd-panel a:hover{color:var(--accent);background:var(--accent-soft)}
+.menu .dd-col b{color:var(--accent);font-size:.85rem}
+.menu .dd-panel .dd-all{display:block}
+.menu [data-k="cards"] .dd-all{margin:0 0 8px;border:0;border-bottom:1px solid var(--line);padding:6px 12px 12px!important}
+@media (min-width:941px){
+  .menu{gap:6px}
+  .menu [data-k="calc"],.menu [data-k="cards"]{position:static}
+  .menu .dd-panel{max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
+  .menu .dd-wide{left:auto;right:52px;top:calc(100% - 4px);width:670px;gap:6px 0;padding:18px}
+  .menu .dd-wide .dd-col{padding:0 8px}
+  .menu .dd-col+.dd-col{border-left:1px solid var(--line)}
+  .menu [data-k="cards"] .dd-col a{padding-block:6px}
+  .menu [data-k="cards"] .dd-col a:first-of-type{font-weight:600}
+}
+@media (max-width:940px){
+  .topnav.open{background:var(--surface)}
+  .topnav.open .menu{max-height:calc(100dvh - 88px);overscroll-behavior:contain}
+  .menu .dd>summary{padding-inline:10px;border-radius:6px}
+  .menu .dd-panel a{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  .menu [data-k="cards"] .dd-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .menu [data-k="cards"] .dd-col:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  .menu [data-k="cards"] .dd-col:last-child b{grid-column:1/-1}
+  .menu .dd-col b{padding-left:12px}
+  .menu .dd-panel a{min-height:44px}
+}
