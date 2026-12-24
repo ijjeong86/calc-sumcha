@@ -202,7 +202,7 @@ const CARDS=[
   return [v,"어디서나 0.8% (전월실적·한도 없음)"+(c.cat==="overseas"?". 해외 수수료는 따로 붙어요":"")];},
  tab:[["기본","국내외 모든 가맹점 0.8% 청구할인","전월실적·할인 한도·횟수 제한 없음"],["제외","세금·공과금, 전기·도시가스요금, 아파트관리비, 카드론·현금서비스 등","-"]],
  tiers:"전월실적 조건 없음"},
-{id:"soltravel",slug:"shinhan-sol-travel-check",n:"신한카드 SOL트래블 체크",t:"check",fee:"공식 페이지에 금액 표시 없음",min:"30만원 (일부)",url:"https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
+{id:"soltravel",slug:"shinhan-sol-travel-check",n:"신한카드 SOL트래블 체크",t:"check",fee:"없음",min:"30만원 (일부)",url:"https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
  calc(c){const a=c.amt,ok=c.prev>=30e4;
   if(c.cat==="overseas")return [fl(a*.012),"해외 수수료 면제 (국제브랜드 1% + 해외서비스 0.2%, 실적·한도 없음)"];
   if(c.cat==="conv"){if(!ok)return [0,"전월 국내 30만원 이상부터 편의점 5%"];return [Math.min(fl(.05*a),3000),"편의점 4사 5% (매장 결제, 하루 1회·월 3회 · 월 3천원)"];}
@@ -236,7 +236,7 @@ const CARDS=[
   if(!w)return [0,"할인 대상 업종이 아니에요 (빵집·고속버스·주차장 할인은 표 참고)"];return [v,w];},
  tab:[["해외","해외 가맹점 수수료(1%+0.25%)·해외 ATM 수수료(월 10회) 면제 / 해외 10% 할인","면제는 조건 없음 · 10% 할인은 전월 20만원 이상, 월 1만원"],["국내 (정액)","커피 1천원(5천원 이상) / 빵집·아이스크림 2천원(1만원 이상) / 철도 5천원(2만원 이상) / 고속·시외버스 2천원(1만원 이상) / 주차장 500원(월 6회) / KB Pay 200원(1만원 이상, 월 10회)","전월 20만원 이상 · 대부분 월 1회"]],
  tiers:"국내 할인은 전월 20만원 이상"},
-{id:"toss",slug:"tossbank-check",n:"토스뱅크 체크카드 (오프라인 캐시백)",t:"check",fee:"공식 페이지에 금액 표시 없음",min:"없음",url:"https://www.tossbank.com/card/benefits",
+{id:"toss",slug:"tossbank-check",n:"토스뱅크 체크카드 (오프라인 캐시백)",t:"check",fee:"없음",min:"없음",url:"https://www.tossbank.com/card/benefits",
  calc(c){const a=c.amt;if(c.cat==="overseas")return [fl(a*.01),"해외 결제 수수료 면제 (국제브랜드 1% + 건당 US$0.5, 토스뱅크 외화통장 연결 시)"];
   let ok=false;
   if(c.cat==="conv")ok=c.sub==="cugs";else if(c.cat==="cafe")ok=c.sub!=="other";else if(c.cat==="food")ok=c.sub==="fast";

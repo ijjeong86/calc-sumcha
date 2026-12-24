@@ -403,6 +403,9 @@ const CARD_CSS = `<style>
 .ciss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
 .ciss a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+.annual-fee,.cgrid .ctxt .annual-fee{display:flex;align-items:baseline;gap:8px;color:var(--ink);font-size:.9rem;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.annual-fee strong{flex:none;color:var(--accent);font-size:.84rem}
+.post>p.annual-fee{margin:12px 0;padding:12px 16px;border:1px solid var(--line);border-radius:12px;font-size:1rem}
 .chero{display:flex;justify-content:center;background:var(--accent-soft);border-radius:16px;padding:26px 20px;margin:14px 0}
 .cplate{display:flex;justify-content:center;align-items:center;width:100%}
 .cplate img{max-width:100%;max-height:150px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
@@ -486,7 +489,13 @@ function travelInfo(c) {
   return `<span class="travel-info" data-travel="${tags.join(' ')}">${miles}${f.lounge ? `<span>공항 라운지 무료 · ${esc(f.lounge)}</span>` : ''}${f.feeFree ? `<span>해외 결제 수수료 면제 · ${esc(f.feeFree)}</span>` : ''}</span>`;
 }
 
-const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="card-hook">${esc(c.hook || "")}${c.mileage?.caption ? '' : ' · 전월실적 '+esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
+function annualFee(c) {
+  if (!c.fee?.trim()) throw new Error("연회비 누락 " + c.slug);
+  const fee = c.fee.replace(/^없음/, "0원").replace(/(?:(\d+)만)?(?:(\d)천)?원/g,
+    (text, man, cheon) => man || cheon ? won2(Number(man || 0) * 10000 + Number(cheon || 0) * 1000) : text);
+  return '<strong>연회비</strong> ' + esc(fee);
+}
+const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="annual-fee">${annualFee(c)}</span><span class="card-hook">${esc(c.hook || "")}${c.mileage?.caption ? '' : ' · 전월실적 '+esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 const CARD_FACETS = JSON.parse(await readFile("scripts/card-facets.json","utf8"));
@@ -550,6 +559,7 @@ function pageCard(c) {
   s += `<div class="wrap">\n${headerFor(`/cards/${c.type}/${c.ikey}/`)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
   s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
+  s += `<p class="annual-fee">${annualFee(c)}</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
 
   const m = c.mileage, direct = m?.kind === 'direct';
