@@ -132,9 +132,21 @@
   {
    "title": "적립도 할인도 더욱 심플하게, 현대카드ZERO Edition3 (현대자동차그룹 뉴스)",
    "url": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000136784"
+  },
+  {
+   "title": "현대카드 M포인트 대한항공 전환 기준",
+   "url": "https://www.hyundaicard.com/cpp/em/CPPEM0302_01.hc"
   }
  ],
  "date": "2026-12-24",
  "checked": "2026-12-24",
- "plate": "https://card.hyundaicard.com/card/ongoing-event_img/event/category/zero_core_metal.png"
+ "plate": "https://card.hyundaicard.com/card/ongoing-event_img/event/category/zero_core_metal.png",
+ "mileage": {
+  "kind": "transfer",
+  "monthly": "별도 월 전환 한도 미명시 · 하루 1회, 회당 1,000~20,000마일",
+  "annual": "연 20,000마일 전환",
+  "estimate": "즉시 전환 0마일 · 480마일 상당",
+  "note": "국내 일반 가맹점 100만원 결제 시 12,000 M포인트 예상. 최소 25,000 M포인트부터 100마일 단위로 신청 · 보유 잔액 0점 가정. 25포인트를 대한항공 1마일로 전환하며 연간 한도는 1~12월 기준이에요. 자동 적립되지 않아요.",
+  "preview": "12,000 M포인트 적립 · 잔액 0점에서 시작, 최소 25,000점 필요"
+ }
 }

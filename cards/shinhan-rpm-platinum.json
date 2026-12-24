@@ -112,5 +112,13 @@
  ],
  "date": "2026-12-24",
  "checked": "2026-12-24",
- "plate": "https://www.shinhancard.com/pconts/static/images/card/plate/AFH920_00_h_f_s.png"
+ "plate": "https://www.shinhancard.com/pconts/static/images/card/plate/AFH920_00_h_f_s.png",
+ "mileage": {
+  "kind": "transfer",
+  "monthly": "별도 월 전환 한도 미명시 · 하루 1회",
+  "annual": "연 30,000마일 전환",
+  "estimate": "600마일 전환 가능",
+  "note": "국내 일반 가맹점 100만원 결제 시 15,000 마이신한포인트 예상. 전월 일반 이용액 100만원 가정 · 1.5% 적립, 50마일 단위로 신청. 25포인트를 대한항공 1마일로 전환하며 연간 한도는 1~12월 기준이에요. 자동 적립되지 않아요.",
+  "preview": "전월 100만원 가정 · 15,000점 적립, 50마일 단위로 신청"
+ }
 }

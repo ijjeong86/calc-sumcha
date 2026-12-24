@@ -356,6 +356,9 @@ const CARD_CSS = `<style>
 .cgrid .ctxt span{font-size:.84rem;color:var(--muted);line-height:1.5}
 .cgrid .ctxt .month-cap{background:var(--accent-soft);color:var(--ink);padding:9px 11px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
 .cgrid .month-cap strong{color:var(--accent);display:block;font-size:.79rem}
+.cgrid .travel-info{display:grid;gap:4px;border-top:1px solid var(--line);padding:10px 0 0;margin-top:4px}
+.cgrid .travel-info strong,.cgrid .travel-info b{color:var(--accent)}
+.cgrid .travel-info b{font-size:1.08rem}
 .cgrid .ctag{font-size:.76rem!important;color:var(--accent)!important;font-weight:600}
 .ciss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
@@ -431,14 +434,26 @@ function cardVis(c, big) {
   const iss = (ISSM[c.ikey] || ISSM.etc).name;
   return `<span class="cplate"><img src="${esc(c.plate)}" alt="${esc(c.name)} 카드 디자인 (이미지: ${esc(iss)})" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')"><span class="csvg">${svg}</span></span>`;
 }
-const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span class="card-hook">${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span></span></a></li>`;
+function travelInfo(c) {
+  const m = c.mileage, f = CARD_FACETS[c.slug] || {};
+  const tags = [m && 'korean', m?.kind, f.lounge && 'lounge', f.feeFree && 'fees'].filter(Boolean);
+  if (!tags.length) return '';
+  const direct = m?.kind === 'direct';
+  const miles = m ? `<strong>대한항공 · ${direct ? '직접 적립' : '포인트 전환'}</strong>
+    <span>국내 일반 100만원 기준</span><b>${esc(m.estimate)}</b>
+    ${direct ? `<span>해외 ${esc(m.scenarios[1][2])} · ${esc(m.scenarios[2][0])} ${esc(m.scenarios[2][2])}</span><span>전월 50만원 이상 · 보너스 제외 · 한도 내</span>` : `<span>${esc(m.preview)}</span><span>월 전환 · ${esc(m.monthly)}</span>`}
+    <span>연간 · ${esc(m.annual)}</span>` : '';
+  return `<span class="travel-info" data-travel="${tags.join(' ')}">${miles}${f.lounge ? `<span>공항 라운지 무료 · ${esc(f.lounge)}</span>` : ''}${f.feeFree ? `<span>해외 결제 수수료 면제 · ${esc(f.feeFree)}</span>` : ''}</span>`;
+}
+
+const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="card-hook">${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
 const CARD_FACETS = JSON.parse(await readFile("scripts/card-facets.json","utf8"));
 const FILTER_CSS = `<style>
 #card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-#card-filter[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
+#card-filter[hidden],#travel-row[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
 .cf-head,.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cf-head input{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;font:inherit;font-size:16px;padding:7px 12px;width:min(55%,245px)}
 .cf-row{display:flex;gap:12px;margin:14px 0;font-size:.88rem}
@@ -474,10 +489,11 @@ function pageCardList(t, ikey) {
   <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
   <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>
   <div class="cf-row"><b>혜택</b><div role="group" aria-label="혜택" data-key="benefit"></div></div>
+  <div class="cf-row" id="travel-row"><b>여행</b><div role="group" aria-label="항공·여행" data-key="travel"></div></div>
   <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
 </section>
 <script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
-<script src="/card-filter.js?v=2" defer></script>\n`;
+<script src="/card-filter.js?v=3" defer></script>\n`;
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
@@ -496,8 +512,17 @@ function pageCard(c) {
   s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
 
+  const m = c.mileage, direct = m?.kind === 'direct';
   const caps = CARD_FACETS[c.slug];
-  if (caps) {
+  if (m) {
+    s += `<section class="post-body"><h2>대한항공 마일리지 · ${direct ? '직접 적립' : '포인트 전환'}</h2>
+    ${tbl2(['구분','예상 마일·한도'], [['국내 일반 100만원',m.estimate],['월 한도',m.monthly || caps.monthly],['연간 한도',m.annual]])}
+    <p>${esc(m.note)}</p></section>`;
+  }
+  if (caps?.lounge || caps?.feeFree) {
+    s += `<section class="post-body"><h2>공항·해외 이용 혜택</h2>${tbl2(['혜택','이용 조건'], [['공항 라운지 무료',caps.lounge],['해외 결제 수수료 면제',caps.feeFree]].filter(r => r[1]))}</section>`;
+  }
+  if (caps && !direct) {
     const limits = new Map([[caps.monthly, c.hook || "대표 혜택"]]);
     for (const [, , note, limit] of caps.offers) {
       if (!limits.has(limit)) limits.set(limit, note);
@@ -510,13 +535,16 @@ function pageCard(c) {
   if (c.lead) s += `<p class="post-lead">${esc(c.lead)}</p>\n`;
   if ((c.summary || []).length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${c.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
   s += `<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기로 내 결제 비교하기</span><b>→</b></a>\n`;
-  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·혜택 한도"], ["c4", "피킹률 계산"], ["c5", "장점과 단점"]];
+  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·혜택 한도"], ["c4", direct ? "100만원 예상 마일" : "피킹률 계산"], ["c5", "장점과 단점"]];
   s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>\n`;
   s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n<article class="post-body">\n`;
   s += `<h2 id="c1">1. ${esc(c.name)} 기본 정보</h2>\n${tbl2(["항목", "내용"], c.info || [])}\n`;
   s += `<h2 id="c2">2. ${esc(c.name)} 주요 혜택</h2>\n${tbl2(["구분", "혜택", "조건·한도"], c.benefits || [])}\n`;
   if (c.tiers) s += `<h2 id="c3">3. 전월실적과 혜택 한도</h2>\n${tbl2(c.tiers.head, c.tiers.rows)}\n`;
-  if (p.rows) {
+  if (direct) {
+    s += `<h2 id="c4">4. 사용처별 100만원 예상 마일</h2><p>전월 50만원 이상을 채우고 한도가 남은 상태에서 100만원을 한 곳에 결제한 예시예요. 각 행은 별도 사례로, 연간 보너스와 프로모션은 제외했어요.</p>
+    ${tbl2(['사용처','1천원당','100만원 결제 시'],m.scenarios)}`;
+  } else if (p.rows) {
     s += `<h2 id="c4">4. 피킹률 계산: 한 달 ${won2(p.spend)} 쓰면</h2>\n<p>피킹률은 한 달에 쓴 돈 가운데 할인·적립으로 돌려받는 비율이에요. 아래처럼 쓴다고 가정하고 공식 할인 조건과 한도를 그대로 적용해 계산했어요.</p>\n`;
     s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), p.rewardLabel || won2(p.benefit), `피킹률 ${p.rate}%`]]));
     if (p.result) s += `<p>${esc(p.result)}</p>\n`;

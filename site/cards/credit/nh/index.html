@@ -35,6 +35,9 @@
 .cgrid .ctxt span{font-size:.84rem;color:var(--muted);line-height:1.5}
 .cgrid .ctxt .month-cap{background:var(--accent-soft);color:var(--ink);padding:9px 11px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
 .cgrid .month-cap strong{color:var(--accent);display:block;font-size:.79rem}
+.cgrid .travel-info{display:grid;gap:4px;border-top:1px solid var(--line);padding:10px 0 0;margin-top:4px}
+.cgrid .travel-info strong,.cgrid .travel-info b{color:var(--accent)}
+.cgrid .travel-info b{font-size:1.08rem}
 .cgrid .ctag{font-size:.76rem!important;color:var(--accent)!important;font-weight:600}
 .ciss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
@@ -55,7 +58,7 @@
 @media (max-width:640px){.pc-grid{grid-template-columns:1fr}}
 </style><style>
 #card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-#card-filter[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
+#card-filter[hidden],#travel-row[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
 .cf-head,.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cf-head input{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;font:inherit;font-size:16px;padding:7px 12px;width:min(55%,245px)}
 .cf-row{display:flex;gap:12px;margin:14px 0;font-size:.88rem}
@@ -84,16 +87,17 @@
 <h1>NH농협카드 신용카드</h1>
 <p class="post-lead">NH농협카드 신용카드의 할인·적립 혜택, 전월실적 조건, 한 달 사용 예시로 계산한 피킹률과 장단점을 카드사 공식 상품 페이지 기준으로 정리했어요.</p>
 <div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>
-<nav class="ciss" aria-label="카드사"><a href="/cards/credit/">전체 76</a><a href="/cards/credit/shinhan/">신한카드 39</a><a href="/cards/credit/kb/">KB국민카드 17</a><a href="/cards/credit/samsung/">삼성카드 1</a><a href="/cards/credit/hyundai/">현대카드 3</a><a href="/cards/credit/lotte/">롯데카드 3</a><a href="/cards/credit/woori/">우리카드 9</a><a href="/cards/credit/hana/">하나카드 2</a><a href="/cards/credit/nh/" aria-current="page">NH농협카드 1</a><a href="/cards/credit/bc/">BC카드 1</a></nav>
+<nav class="ciss" aria-label="카드사"><a href="/cards/credit/">전체 81</a><a href="/cards/credit/shinhan/">신한카드 40</a><a href="/cards/credit/kb/">KB국민카드 17</a><a href="/cards/credit/samsung/">삼성카드 1</a><a href="/cards/credit/hyundai/">현대카드 7</a><a href="/cards/credit/lotte/">롯데카드 3</a><a href="/cards/credit/woori/">우리카드 9</a><a href="/cards/credit/hana/">하나카드 2</a><a href="/cards/credit/nh/" aria-current="page">NH농협카드 1</a><a href="/cards/credit/bc/">BC카드 1</a></nav>
 <section id="card-filter" hidden aria-label="카드 필터">
   <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
   <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>
   <div class="cf-row"><b>혜택</b><div role="group" aria-label="혜택" data-key="benefit"></div></div>
+  <div class="cf-row" id="travel-row"><b>여행</b><div role="group" aria-label="항공·여행" data-key="travel"></div></div>
   <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
 </section>
 <script id="card-facets" type="application/json">{"nh-allbareun-flex":[["cafe","discount","스타벅스 50% 할인","스타벅스 1만원 · 하루 최대 5천원, 월 2회"]]}</script>
-<script src="/card-filter.js?v=2" defer></script>
-<ul class="cgrid"><li><a href="/cards/nh-allbareun-flex.html"><span class="cthumb"><span class="cplate"><img src="https://card.nonghyup.com/content/imgs/shopmall/pro_img/card/F10043.png" alt="올바른 FLEX카드 카드 디자인 (이미지: NH농협카드)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')"><span class="csvg"><svg viewBox="0 0 320 202" role="img" aria-label="올바른 FLEX카드 카드 모양 그림"><defs><linearGradient id="gnhallbareunflex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b35a"/><stop offset="1" stop-color="#0a7a37"/></linearGradient><clipPath id="gnhallbareunflexc"><rect width="320" height="202" rx="16"/></clipPath></defs><rect x="0" y="0" width="320" height="202" rx="16" fill="url(#gnhallbareunflex)"/><g clip-path="url(#gnhallbareunflexc)"><circle cx="270" cy="150" r="95" stroke="#fff" stroke-opacity=".14" fill="none" stroke-width="22"/><circle cx="270" cy="150" r="45" stroke="#fff" stroke-opacity=".14" fill="none" stroke-width="10"/></g><text x="22" y="36" fill="#fff" font-family="SUIT,sans-serif" font-size="15" font-weight="700">NH농협카드</text><text x="298" y="36" fill="#fff" opacity=".85" text-anchor="end" font-family="SUIT,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">CREDIT</text><rect x="22" y="60" width="40" height="30" rx="6" fill="#e9c46a" opacity=".95"/><path d="M22 75h40M42 60v30" stroke="#b88a2a" stroke-width="1" opacity=".6"/><text x="22" y="116" fill="#fff" opacity=".9" font-family="SUIT,sans-serif" font-size="13" font-weight="600">스타벅스 50% 할인</text><text x="22" y="168" fill="#fff" font-family="SUIT,sans-serif" font-size="21" font-weight="800">올바른 FLEX카드</text></svg></span></span></span><span class="ctxt"><span class="ctag">NH농협카드 · 신용카드</span><b>올바른 FLEX카드 혜택, 전월실적, 피킹률, 장단점 정리</b><span class="card-hook">스타벅스 50% 할인 · 전월실적 30만원 이상</span><span class="month-cap"><strong>월 한도</strong><span>스타벅스 1만원 · 하루 최대 5천원, 월 2회</span></span></span></a></li></ul>
+<script src="/card-filter.js?v=3" defer></script>
+<ul class="cgrid"><li><a href="/cards/nh-allbareun-flex.html"><span class="cthumb"><span class="cplate"><img src="https://card.nonghyup.com/content/imgs/shopmall/pro_img/card/F10043.png" alt="올바른 FLEX카드 카드 디자인 (이미지: NH농협카드)" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')"><span class="csvg"><svg viewBox="0 0 320 202" role="img" aria-label="올바른 FLEX카드 카드 모양 그림"><defs><linearGradient id="gnhallbareunflex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b35a"/><stop offset="1" stop-color="#0a7a37"/></linearGradient><clipPath id="gnhallbareunflexc"><rect width="320" height="202" rx="16"/></clipPath></defs><rect x="0" y="0" width="320" height="202" rx="16" fill="url(#gnhallbareunflex)"/><g clip-path="url(#gnhallbareunflexc)"><circle cx="270" cy="150" r="95" stroke="#fff" stroke-opacity=".14" fill="none" stroke-width="22"/><circle cx="270" cy="150" r="45" stroke="#fff" stroke-opacity=".14" fill="none" stroke-width="10"/></g><text x="22" y="36" fill="#fff" font-family="SUIT,sans-serif" font-size="15" font-weight="700">NH농협카드</text><text x="298" y="36" fill="#fff" opacity=".85" text-anchor="end" font-family="SUIT,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">CREDIT</text><rect x="22" y="60" width="40" height="30" rx="6" fill="#e9c46a" opacity=".95"/><path d="M22 75h40M42 60v30" stroke="#b88a2a" stroke-width="1" opacity=".6"/><text x="22" y="116" fill="#fff" opacity=".9" font-family="SUIT,sans-serif" font-size="13" font-weight="600">스타벅스 50% 할인</text><text x="22" y="168" fill="#fff" font-family="SUIT,sans-serif" font-size="21" font-weight="800">올바른 FLEX카드</text></svg></span></span></span><span class="ctxt"><span class="ctag">NH농협카드 · 신용카드</span><b>올바른 FLEX카드 혜택, 전월실적, 피킹률, 장단점 정리</b><span class="card-hook">스타벅스 50% 할인 · 전월실적 30만원 이상</span><span class="month-cap"><strong>월 한도</strong><span>스타벅스 1만원 · 하루 최대 5천원, 월 2회</span></span><span class="travel-info" data-travel="lounge"><span>공항 라운지 무료 · 지정 국제공항 연 1회 · 등록월 제외, 전월 30만원 이상</span></span></span></a></li></ul>
 <p class="post-note">카드 혜택은 각 카드사 공식 상품 페이지에서 확인한 내용만 정리하고, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>
 </main>
   <!-- [쿠팡파트너스 상품 자리] 상품을 넣으려면 아래 id="adCoupang" 칸 안에 블로그용 태그(<a>…</a>) 코드를 붙여 넣으세요 -->
