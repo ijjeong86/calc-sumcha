@@ -354,6 +354,8 @@ const CARD_CSS = `<style>
 .cgrid .ctxt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
 .cgrid .ctxt b{font-size:1.02rem;line-height:1.45}
 .cgrid .ctxt span{font-size:.84rem;color:var(--muted);line-height:1.5}
+.cgrid .ctxt .month-cap{background:var(--accent-soft);color:var(--ink);padding:9px 11px;border-radius:9px;line-height:1.6;overflow-wrap:anywhere}
+.cgrid .month-cap strong{color:var(--accent);display:block;font-size:.79rem}
 .cgrid .ctag{font-size:.76rem!important;color:var(--accent)!important;font-weight:600}
 .ciss{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
 .ciss a{padding:7px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;background:var(--surface)}
@@ -429,7 +431,7 @@ function cardVis(c, big) {
   const iss = (ISSM[c.ikey] || ISSM.etc).name;
   return `<span class="cplate"><img src="${esc(c.plate)}" alt="${esc(c.name)} 카드 디자인 (이미지: ${esc(iss)})" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fail')"><span class="csvg">${svg}</span></span>`;
 }
-const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span>${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span></span></a></li>`;
+const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} 혜택, 전월실적, 피킹률, 장단점 정리</b><span class="card-hook">${esc(c.hook || "")} · 전월실적 ${esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span></span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
@@ -467,7 +469,7 @@ function pageCardList(t, ikey) {
   s += `<div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>\n`;
   if (t) { const iss = ISS.filter(x => CARD_LIST.some(c => c.type === t && c.ikey === x[0])); s += `<nav class="ciss" aria-label="카드사"><a href="/cards/${t}/"${ikey ? "" : ' aria-current="page"'}>전체 ${CARD_LIST.filter(c => c.type === t).length}</a>${iss.map(x => `<a href="/cards/${t}/${x[0]}/"${ikey === x[0] ? ' aria-current="page"' : ""}>${x[1]} ${CARD_LIST.filter(c => c.type === t && c.ikey === x[0]).length}</a>`).join("")}</nav>\n`; }
   else s += `<nav class="ciss" aria-label="종류">${TYPES.map(([k, v]) => `<a href="/cards/${k}/">${v} ${CARD_LIST.filter(c => c.type === k).length}</a>`).join("")}</nav>\n`;
-  const facets = Object.fromEntries(list.map(c => [c.slug, CARD_FACETS[c.slug] || []]));
+  const facets = Object.fromEntries(list.map(c => [c.slug, CARD_FACETS[c.slug]?.offers || []]));
   s += `<section id="card-filter" hidden aria-label="카드 필터">
   <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
   <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>
@@ -475,7 +477,7 @@ function pageCardList(t, ikey) {
   <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
 </section>
 <script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
-<script src="/card-filter.js" defer></script>\n`;
+<script src="/card-filter.js?v=2" defer></script>\n`;
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
@@ -493,15 +495,27 @@ function pageCard(c) {
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
   s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
+
+  const caps = CARD_FACETS[c.slug];
+  if (caps) {
+    const limits = new Map([[caps.monthly, c.hook || "대표 혜택"]]);
+    for (const [, , note, limit] of caps.offers) {
+      if (!limits.has(limit)) limits.set(limit, note);
+      else if (limit !== caps.monthly && !limits.get(limit).includes(note)) limits.set(limit, limits.get(limit) + " / " + note);
+    }
+    s += `<section class="post-body"><h2>한 달에 얼마나 받을 수 있나요?</h2>
+    ${tbl2(["혜택", "월 한도·적용 조건"], Array.from(limits, ([limit, label]) => [label, limit]))}
+    <p class="post-note">실적과 한도가 여러 개면 앞에서부터 짝을 이뤄요. 이용액은 혜택이 적용되는 결제 금액이에요. 통합 한도는 여러 혜택이 함께 써요.</p></section>\n`;
+  }
   if (c.lead) s += `<p class="post-lead">${esc(c.lead)}</p>\n`;
   if ((c.summary || []).length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${c.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
   s += `<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기로 내 결제 비교하기</span><b>→</b></a>\n`;
-  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·할인 한도"], ["c4", "피킹률 계산"], ["c5", "장점과 단점"]];
+  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·혜택 한도"], ["c4", "피킹률 계산"], ["c5", "장점과 단점"]];
   s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>\n`;
   s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n<article class="post-body">\n`;
   s += `<h2 id="c1">1. ${esc(c.name)} 기본 정보</h2>\n${tbl2(["항목", "내용"], c.info || [])}\n`;
   s += `<h2 id="c2">2. ${esc(c.name)} 주요 혜택</h2>\n${tbl2(["구분", "혜택", "조건·한도"], c.benefits || [])}\n`;
-  if (c.tiers) s += `<h2 id="c3">3. 전월실적과 할인 한도</h2>\n${tbl2(c.tiers.head, c.tiers.rows)}\n`;
+  if (c.tiers) s += `<h2 id="c3">3. 전월실적과 혜택 한도</h2>\n${tbl2(c.tiers.head, c.tiers.rows)}\n`;
   if (p.rows) {
     s += `<h2 id="c4">4. 피킹률 계산: 한 달 ${won2(p.spend)} 쓰면</h2>\n<p>피킹률은 한 달에 쓴 돈 가운데 할인·적립으로 돌려받는 비율이에요. 아래처럼 쓴다고 가정하고 공식 할인 조건과 한도를 그대로 적용해 계산했어요.</p>\n`;
     s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), p.rewardLabel || won2(p.benefit), `피킹률 ${p.rate}%`]]));

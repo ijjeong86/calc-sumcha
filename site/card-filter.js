@@ -6,9 +6,10 @@
   const normalize = s => s.toLowerCase().replace(/\s/g,'');
   const cards = [...document.querySelectorAll('.cgrid li')].map(el => {
     const slug = el.querySelector('a').pathname.split('/').pop().replace(/\.html$/, '');
-    const rows = (data[slug] || []).map(([keys, method, note]) => ({keys:keys.split(' '), method, note}));
-    const label = el.querySelector('.ctxt span:last-child');
-    return {el, rows, label, initial:label.textContent, text:normalize(el.textContent + slug)};
+    const rows = (data[slug] || []).map(([keys, method, note, limit]) => ({keys:keys.split(' '), method, note, limit}));
+    const label = el.querySelector('.card-hook') || el.querySelector('.ctxt span:last-child');
+    const cap = el.querySelector('.month-cap span');
+    return {el, rows, label, cap, monthly:cap?.textContent, initial:label.textContent, text:normalize(el.textContent + slug)};
   });
   const url = new URL(location.href);
   const search = panel.querySelector('input');
@@ -42,6 +43,7 @@
       const row = c.rows.find(r => matches(r,use,benefit));
       c.el.hidden = !c.text.includes(query) || (!!(use || benefit) && !row);
       if (!c.el.hidden) count++;
+      if (c.cap) c.cap.textContent = row && (use || benefit) ? row.limit : c.monthly;
       c.label.textContent = row && (use || benefit) ? methods[row.method] + ' · ' + row.note : c.initial;
     }
     for (const section of document.querySelectorAll('.deal-group')) {
