@@ -567,7 +567,10 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
 .menu .dd[open]>summary,.menu .dd-panel a:hover{color:var(--accent);background:var(--accent-soft)}
 .menu .dd-col b{color:var(--accent);font-size:.85rem}
 .menu .dd-panel .dd-all{display:block}
-.menu [data-k="cards"] .dd-all{margin:0 0 8px;border:0;border-bottom:1px solid var(--line);padding:6px 12px 12px!important}
+.menu .dd-card-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+.menu .dd-card-head a{font-weight:600;color:var(--accent)}
+.menu .dd-uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.menu .dd-uses b{grid-column:1/-1}
 @media (min-width:941px){
   .menu{gap:6px}
   .menu [data-k="calc"],.menu [data-k="cards"]{position:static}
@@ -575,8 +578,10 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
   .menu .dd-wide{left:auto;right:52px;top:calc(100% - 4px);width:670px;gap:6px 0;padding:18px}
   .menu .dd-wide .dd-col{padding:0 8px}
   .menu .dd-col+.dd-col{border-left:1px solid var(--line)}
-  .menu [data-k="cards"] .dd-col a{padding-block:6px}
-  .menu [data-k="cards"] .dd-col a:first-of-type{font-weight:600}
+  .menu [data-k="cards"] .dd-wide{width:min(910px,calc(100vw - 110px));grid-template-columns:1fr 1fr 1.75fr 1.52fr;padding:14px}
+  .menu [data-k="cards"] .dd-col a{padding:5px 8px}
+  .menu [data-k="cards"] .dd-col b{padding:4px 8px}
+  .menu [data-k="cards"] .dd-col:not(.dd-uses):not(:last-child) a:first-of-type{font-weight:600}
 }
 @media (max-width:940px){
   .topnav.open{background:var(--surface)}
@@ -584,7 +589,8 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
   .menu .dd>summary{padding-inline:10px;border-radius:6px}
   .menu .dd-panel a{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
   .menu [data-k="cards"] .dd-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  .menu [data-k="cards"] .dd-col:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  .menu [data-k="cards"] :is(.dd-uses,.dd-col:last-child){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  .menu .dd-card-head a{font-size:.86rem;padding-inline:6px}
   .menu [data-k="cards"] .dd-col:last-child b{grid-column:1/-1}
   .menu .dd-col b{padding-left:12px}
   .menu .dd-panel a{min-height:44px}

@@ -125,18 +125,25 @@ function menuGroup(key, label, content, wide = false) {
 }
 const menuLink = (path, name) => `<a href="${path}">${name}</a>`;
 const column = (title, content) => `<div class="dd-col"><b>${title}</b>${content}</div>`;
+// 메뉴와 카드 목록에서 동일한 필터 키와 이름을 사용합니다.
+const filterLabels = {
+  use: {air:'항공권', oil:'주유', transit:'교통·택시', cafe:'카페', food:'외식·배달', store:'편의점', mart:'대형마트', shop:'쇼핑', phone:'통신비', media:'구독·문화', bills:'공과금·생활', rent:'렌탈', health:'병원·약국', book:'교육·서점', pay:'간편결제', overseas:'해외', basic:'일반 결제'},
+  benefit: {discount:'할인', per:'건당 할인', point:'적립', cash:'캐시백', waive:'수수료 면제'},
+  travel: {korean:'대한항공 마일리지', direct:'항공 마일리지 직접 적립', transfer:'포인트 마일리지 전환', lounge:'공항 라운지 무료 이용', fees:'해외 결제 수수료 면제'}
+};
 function cardNav() {
   const types = TYPES.map(([type, label]) => {
     const issuers = ISS.filter(([key]) => CARD_LIST.some(c => c.type === type && c.ikey === key));
     return column(label, menuLink(`/cards/${type}/`, label + " 전체") +
       issuers.map(([key, name]) => menuLink(`/cards/${type}/${key}/`, name)).join(""));
   });
-  const quick = column("혜택별 찾기", [
-    ["use=oil", "주유"], ["use=shop", "쇼핑"], ["use=bills", "공과금·생활"],
-    ["use=transit", "교통·택시"], ["benefit=per", "건당 할인"], ["travel=korean", "대한항공 마일리지"]
-  ].map(([query, name]) => menuLink("/cards/?" + query, name)).join("") + menuLink("/cards.html", "카드 혜택 계산기"));
+  const shortcuts = key => Object.entries(filterLabels[key])
+    .map(([value, label]) => menuLink('/cards/?' + key + '=' + value, label)).join("");
+  const quick = '<div class="dd-col dd-uses"><b>혜택별 찾기 · 사용처</b>' + shortcuts("use") + '</div>' +
+    column("혜택 방식", shortcuts("benefit") + "<b>여행·마일리지</b>" + shortcuts("travel"));
   return "<!--CARDNAV-->" + menuGroup("cards", "카드",
-    '<a class="dd-all" href="/cards/">전체 카드 비교 →</a>' + types.join("") + quick, true) + "<!--/CARDNAV-->";
+    '<div class="dd-card-head">' + menuLink("/cards/", "전체 카드 비교 →") +
+    menuLink("/cards.html", "카드 혜택 계산기 →") + '</div>' + types.join("") + quick, true) + "<!--/CARDNAV-->";
 }
 const categoryLinks = keys => keys.map(key => menuLink(`/posts/${key}/`, CAT_INFO.find(c => c.key === key).name)).join("");
 const groups = calculators + cardNav() +
@@ -524,8 +531,9 @@ function pageCardList(t, ikey) {
   <div class="cf-row" id="travel-row"><b>여행</b><div role="group" aria-label="항공·여행" data-key="travel"></div></div>
   <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
 </section>
+<script id="filter-labels" type="application/json">${JSON.stringify(filterLabels).replace(/</g, "\\u003c")}</script>
 <script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
-<script src="/card-filter.js?v=3" defer></script>\n`;
+<script src="/card-filter.js?v=4" defer></script>\n`;
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;

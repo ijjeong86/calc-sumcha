@@ -1,7 +1,6 @@
 (() => {
   const panel = document.querySelector('#card-filter');
-  const areas = {air:'항공권', oil:'주유', transit:'교통·택시', cafe:'카페', food:'외식·배달', store:'편의점', mart:'마트', shop:'쇼핑', phone:'통신', media:'구독·문화', bills:'공과금·생활', rent:'렌탈', health:'병원·약국', book:'교육·서점', pay:'간편결제', overseas:'해외', basic:'일반 결제'};
-  const methods = {discount:'할인', per:'건당 할인', point:'적립', cash:'캐시백', waive:'수수료 면제'};
+  const {use:areas, benefit:methods, travel:travelNames} = JSON.parse(document.querySelector('#filter-labels').textContent);
   const data = JSON.parse(document.querySelector('#card-facets').textContent);
   const normalize = s => s.toLowerCase().replace(/\s/g,'');
   const cards = [...document.querySelectorAll('.cgrid li')].map(el => {
@@ -35,7 +34,6 @@
       groups.push({key, value, label, button});
     }
   }
-  const travelNames = {korean:'대한항공 마일리지', direct:'항공 마일리지 직접 적립', transfer:'포인트 마일리지 전환', lounge:'공항 라운지 무료 이용', fees:'해외 결제 수수료 면제'};
   const travel = new Set((url.searchParams.get('travel') || '').split(',').filter(k => Object.hasOwn(travelNames,k)));
   const travelButtons = [];
   function toggled(key) {
