@@ -433,6 +433,26 @@ const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 function cardsNavCur(n, t) { return n.replace(`<details class="dd" data-k="${t}card"><summary>`, `<details class="dd" data-k="${t}card"><summary class="is-current">`); }
+const CARD_FACETS = JSON.parse(await readFile("scripts/card-facets.json","utf8"));
+const FILTER_CSS = `<style>
+#card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+#card-filter[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
+.cf-head,.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cf-head input{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;font:inherit;font-size:16px;padding:7px 12px;width:min(55%,245px)}
+.cf-row{display:flex;gap:12px;margin:14px 0;font-size:.88rem}
+.cf-row b{flex:0 0 46px;padding-top:6px}
+.cf-row div{display:flex;flex-wrap:wrap;gap:6px}
+#card-filter button{cursor:pointer;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);padding:6px 11px;border-radius:20px;line-height:1.45}
+#card-filter button:disabled{opacity:.43;cursor:default}
+#card-filter button:enabled:hover{border-color:var(--accent)}
+#card-filter button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
+#card-filter small{display:block;color:var(--muted);line-height:1.55}
+.cf-foot{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:.92rem}
+.cf-foot output{color:var(--accent);font-weight:700}
+#card-filter .clear{flex-shrink:0;border:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){#card-filter{padding:14px 12px 8px}.cf-row{display:block;font-size:.82rem}.cf-row div{margin-top:6px;gap:5px}#card-filter button{padding:7px 9px}.cf-head{flex-wrap:wrap}.cf-head input{width:100%}}
+</style>`;
+
 function pageCardList(t, ikey) {
   const tn = t ? TYPES.find(x => x[0] === t)[1] : "카드";
   const list = CARD_LIST.filter(c => (!t || c.type === t) && (!ikey || c.ikey === ikey));
@@ -440,13 +460,23 @@ function pageCardList(t, ikey) {
   const path = t ? `/cards/${t}/${ikey ? ikey + "/" : ""}` : "/cards/";
   const title = ikey ? `${iname} ${tn} 추천 모음 | 혜택·전월실적·피킹률 정리` : t ? `${tn} 모음ZIP | 카드사별 ${tn} 혜택·전월실적·피킹률 정리` : "카드 모음ZIP | 신용카드·체크카드 혜택·전월실적·피킹률 정리";
   const desc = ikey ? `${iname} ${tn}의 할인·적립 혜택, 전월실적 조건, 한 달 사용 예시로 계산한 피킹률과 장단점을 카드사 공식 상품 페이지 기준으로 정리했어요.` : `카드사별 인기 ${tn}의 혜택, 전월실적, 피킹률, 장단점을 카드사 공식 상품 페이지 기준으로 한곳에 모았어요. 발급 링크 없이 정보만 정리해요.`;
-  let s = head({ title, desc, url: SITE + path, image: `${SITE}/og-cards.png`, extra: CARD_CSS }) + rails;
+  let s = head({ title, desc, url: SITE + path, image: `${SITE}/og-cards.png`, extra: CARD_CSS + FILTER_CSS }) + rails;
   let n = nav(""); if (t) n = cardsNavCur(n, t);
   s += `<div class="wrap">\n${n}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a>${t ? ` › <a href="/cards/${t}/">${tn}</a>` : ""}${ikey ? ` › ${esc(iname)}` : ""}</nav>\n`;
   s += `<h1>${ikey ? `${esc(iname)} ${tn}` : t ? `${tn} 모음ZIP` : "카드 모음ZIP"}</h1>\n<p class="post-lead">${esc(desc)}</p>\n`;
   s += `<div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>\n`;
   if (t) { const iss = ISS.filter(x => CARD_LIST.some(c => c.type === t && c.ikey === x[0])); s += `<nav class="ciss" aria-label="카드사"><a href="/cards/${t}/"${ikey ? "" : ' aria-current="page"'}>전체 ${CARD_LIST.filter(c => c.type === t).length}</a>${iss.map(x => `<a href="/cards/${t}/${x[0]}/"${ikey === x[0] ? ' aria-current="page"' : ""}>${x[1]} ${CARD_LIST.filter(c => c.type === t && c.ikey === x[0]).length}</a>`).join("")}</nav>\n`; }
   else s += `<nav class="ciss" aria-label="종류">${TYPES.map(([k, v]) => `<a href="/cards/${k}/">${v} ${CARD_LIST.filter(c => c.type === k).length}</a>`).join("")}</nav>\n`;
+  const facets = Object.fromEntries(list.map(c => [c.slug, CARD_FACETS[c.slug] || []]));
+  s += `<section id="card-filter" hidden aria-label="카드 필터">
+  <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
+  <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>
+  <div class="cf-row"><b>혜택</b><div role="group" aria-label="혜택" data-key="benefit"></div></div>
+  <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
+</section>
+<script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
+<script src="/card-filter.js" defer></script>\n`;
+
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
   s += `<p class="post-note">카드 혜택은 각 카드사 공식 상품 페이지에서 확인한 내용만 정리하고, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>\n`;
