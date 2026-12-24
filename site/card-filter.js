@@ -4,13 +4,16 @@
   const bands = JSON.parse(document.querySelector('#fee-bands').textContent);
   const data = JSON.parse(document.querySelector('#card-facets').textContent);
   const normalize = s => s.toLowerCase().replace(/\s/g,'');
+  const heritageNames = {classic:'클래식', smart:'스마트', reserve:'리저브', exclusive:'익스클루시브'};
   const cards = [...document.querySelectorAll('.cgrid li')].map(el => {
     const slug = el.querySelector('a').pathname.split('/').pop().replace(/\.html$/, '');
+    const family = slug.startsWith('kb-heritage-') && heritageNames[slug.split('-')[2]];
+    const alias = family ? '헤리티지' + family + ' ' + family + '헤리티지' : '';
     const rows = (data[slug] || []).map(([keys, method, note, limit]) => ({keys:keys.split(' '), method, note, limit}));
     const label = el.querySelector('.card-hook') || el.querySelector('.ctxt span:last-child');
     const cap = el.querySelector('.month-cap span');
     const travel = el.querySelector('[data-travel]')?.dataset.travel.split(' ') || [];
-    return {el, fee:bands[slug], travel, rows, label, cap, monthly:cap?.textContent, initial:label.textContent, text:normalize(el.textContent + slug + (travel.includes('korean') ? '스카이패스 SKYPASS' : ''))};
+    return {el, fee:bands[slug], travel, rows, label, cap, monthly:cap?.textContent, initial:label.textContent, text:normalize(el.textContent + slug + alias + (travel.includes('korean') ? '스카이패스 SKYPASS' : ''))};
   });
   const url = new URL(location.href);
   const search = panel.querySelector('input');
@@ -81,7 +84,7 @@
       const row = c.rows.find(r => matches(r,use,benefit));
       c.el.hidden = !feeFits(c,fee) || !fits(c,travel) || !c.text.includes(query) || (!!(use || benefit) && !row);
       if (!c.el.hidden) count++;
-      if (c.cap) c.cap.textContent = row && (use || benefit) && !c.travel.includes('direct') ? row.limit : c.monthly;
+      if (c.cap) c.cap.textContent = row && (use || benefit) && (!c.travel.includes('direct') || row.method !== 'point') ? row.limit : c.monthly;
       c.label.textContent = row && (use || benefit) ? methods[row.method] + ' · ' + row.note : c.initial;
     }
     for (const section of document.querySelectorAll('.deal-group')) {

@@ -486,7 +486,7 @@ function travelInfo(c) {
   const direct = m?.kind === 'direct';
   const miles = m ? `<strong>대한항공 · ${direct ? '직접 적립' : '포인트 전환'}</strong>
     <span>국내 일반 100만원 기준</span><b>${esc(m.estimate)}</b>
-    ${direct ? `<span>${esc(m.scenarios[1][0])} ${esc(m.scenarios[1][2])} · ${esc(m.scenarios[2][0])} ${esc(m.scenarios[2][2])}</span><span>${esc(m.caption || '전월 50만원 이상 · 보너스 제외 · 한도 내')}</span>` : `<span>${esc(m.preview)}</span><span>월 전환 · ${esc(m.monthly)}</span>`}
+    ${direct ? `<span>${m.scenarios.slice(1).map(row => esc(row[0]) + ' ' + esc(row[2])).join(' · ')}</span><span>${esc(m.caption || '전월 50만원 이상 · 보너스 제외 · 한도 내')}</span>` : `<span>${esc(m.preview)}</span><span>월 전환 · ${esc(m.monthly)}</span>`}
     <span>연간 · ${esc(m.annual)}</span>` : '';
   return `<span class="travel-info" data-travel="${tags.join(' ')}">${miles}${f.lounge ? `<span>공항 라운지 무료 · ${esc(f.lounge)}</span>` : ''}${f.feeFree ? `<span>해외 결제 수수료 면제 · ${esc(f.feeFree)}</span>` : ''}</span>`;
 }
@@ -560,7 +560,7 @@ function pageCardList(t, ikey) {
 <script id="filter-labels" type="application/json">${JSON.stringify(filterLabels).replace(/</g, "\\u003c")}</script>
 <script id="fee-bands" type="application/json">${JSON.stringify(Object.fromEntries(list.map(c => [c.slug,feeBand(c)]))).replace(/</g, "\\u003c")}</script>
 <script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
-<script src="/card-filter.js?v=5" defer></script>\n`;
+<script src="/card-filter.js?v=6" defer></script>\n`;
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
