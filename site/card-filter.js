@@ -1,6 +1,7 @@
 (() => {
   const panel = document.querySelector('#card-filter');
-  const {use:areas, benefit:methods, travel:travelNames} = JSON.parse(document.querySelector('#filter-labels').textContent);
+  const {use:areas, benefit:methods, fee:fees, travel:travelNames} = JSON.parse(document.querySelector('#filter-labels').textContent);
+  const bands = JSON.parse(document.querySelector('#fee-bands').textContent);
   const data = JSON.parse(document.querySelector('#card-facets').textContent);
   const normalize = s => s.toLowerCase().replace(/\s/g,'');
   const cards = [...document.querySelectorAll('.cgrid li')].map(el => {
@@ -9,21 +10,21 @@
     const label = el.querySelector('.card-hook') || el.querySelector('.ctxt span:last-child');
     const cap = el.querySelector('.month-cap span');
     const travel = el.querySelector('[data-travel]')?.dataset.travel.split(' ') || [];
-    return {el, travel, rows, label, cap, monthly:cap?.textContent, initial:label.textContent, text:normalize(el.textContent + slug + (travel.includes('korean') ? '스카이패스 SKYPASS' : ''))};
+    return {el, fee:bands[slug], travel, rows, label, cap, monthly:cap?.textContent, initial:label.textContent, text:normalize(el.textContent + slug + (travel.includes('korean') ? '스카이패스 SKYPASS' : ''))};
   });
   const url = new URL(location.href);
   const search = panel.querySelector('input');
   search.value = url.searchParams.get('q') || '';
-  const state = {use:'', benefit:''};
+  const state = {use:'', benefit:'', fee:''};
   const matches = (row, use, benefit) => (!use || row.keys.includes(use)) &&
     (!benefit || row.method === benefit || (benefit === 'discount' && row.method === 'per'));
   const groups = [];
-  for (const [key, labels] of [['use',areas],['benefit',methods]]) {
+  for (const [key, labels] of [['use',areas],['benefit',methods],['fee',fees]]) {
     const group = panel.querySelector('[data-key="'+key+'"]');
     const requested = url.searchParams.get(key);
     if (Object.hasOwn(labels, requested)) state[key] = requested;
     for (const [value, label] of [['','전체'], ...Object.entries(labels)]) {
-      if (value && state[key] !== value && !cards.some(c => c.rows.some(r => key === 'use' ? r.keys.includes(value) : matches(r, '', value)))) continue;
+      if (key !== 'fee' && value && state[key] !== value && !cards.some(c => c.rows.some(r => key === 'use' ? r.keys.includes(value) : matches(r, '', value)))) continue;
       const button = document.createElement('button');
       button.textContent = label;
       button.onclick = () => {
@@ -61,12 +62,13 @@
   }
   panel.querySelector('#travel-row').hidden = travelButtons.length === 1;
   function render() {
-    const {use,benefit} = state;
+    const {use,benefit,fee} = state;
     const query = normalize(search.value);
     let count = 0;
     const found = cards.filter(c => c.text.includes(query));
+    const feeFits = (c, band) => !band || c.fee === band;
     const subset = found.filter(c => fits(c,travel));
-    const candidates = found.filter(c => !(use || benefit) || c.rows.some(r => matches(r,use,benefit)));
+    const candidates = found.filter(c => feeFits(c,fee) && (!(use || benefit) || c.rows.some(r => matches(r,use,benefit))));
     for (const {key,label,button} of travelButtons) {
       const on = key ? travel.has(key) : !travel.size;
       const next = key && on ? travel : toggled(key);
@@ -77,7 +79,7 @@
     }
     for (const c of cards) {
       const row = c.rows.find(r => matches(r,use,benefit));
-      c.el.hidden = !fits(c,travel) || !c.text.includes(query) || (!!(use || benefit) && !row);
+      c.el.hidden = !feeFits(c,fee) || !fits(c,travel) || !c.text.includes(query) || (!!(use || benefit) && !row);
       if (!c.el.hidden) count++;
       if (c.cap) c.cap.textContent = row && (use || benefit) && !c.travel.includes('direct') ? row.limit : c.monthly;
       c.label.textContent = row && (use || benefit) ? methods[row.method] + ' · ' + row.note : c.initial;
@@ -86,7 +88,9 @@
       section.hidden = !section.querySelector('.cgrid li:not([hidden])');
     }
     for (const {key,value,label,button} of groups) {
-      const n = subset.filter(c => c.rows.some(r => matches(r,key==='use'?value:use,key==='benefit'?value:benefit))).length;
+      const next = {...state, [key]:value};
+      const n = subset.filter(c => feeFits(c,next.fee) && (!(next.use || next.benefit) ||
+        c.rows.some(r => matches(r,next.use,next.benefit)))).length;
       button.setAttribute('aria-pressed',state[key]===value);
       button.textContent = label + ' ' + n;
       button.disabled = !n && !!value && state[key]!==value;
@@ -100,13 +104,13 @@
     for (const a of document.querySelectorAll('.ciss a, .crumb a[href^="/cards/"]')) {
       const target = new URL(a.href);
       target.search = '';
-      for (const key of ['use','benefit','travel','q']) if (url.searchParams.has(key)) target.searchParams.set(key,url.searchParams.get(key));
+      for (const key of ['use','benefit','fee','travel','q']) if (url.searchParams.has(key)) target.searchParams.set(key,url.searchParams.get(key));
       a.href = target.href;
     }
   }
   panel.querySelector('.clear').onclick = () => {
     travel.clear();
-    state.use = state.benefit = search.value = '';
+    state.use = state.benefit = state.fee = search.value = '';
     render();
   };
   search.addEventListener('input', render);

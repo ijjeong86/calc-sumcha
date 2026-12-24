@@ -595,3 +595,13 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
   .menu .dd-col b{padding-left:12px}
   .menu .dd-panel a{min-height:44px}
 }
+
+.menu .dd-fees{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px;background:var(--accent-soft);border-radius:10px;padding:6px 8px;margin-bottom:6px}
+.menu .dd-fees b{font-size:.85rem;color:var(--accent);padding:0 8px}
+.menu .dd-fees a{font-size:.88rem;padding:7px 9px}
+.menu .dd-fees a:hover{background:var(--surface)}
+@media(max-width:940px){
+  .menu .dd-fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menu .dd-fees b{grid-column:1/-1;padding-top:6px}
+  .menu .dd-fees a{display:flex;align-items:center}
+}

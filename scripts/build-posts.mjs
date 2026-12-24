@@ -129,6 +129,7 @@ const column = (title, content) => `<div class="dd-col"><b>${title}</b>${content
 const filterLabels = {
   use: {air:'항공권', oil:'주유', transit:'교통·택시', cafe:'카페', food:'외식·배달', store:'편의점', mart:'대형마트', shop:'쇼핑', phone:'통신비', media:'구독·문화', bills:'공과금·생활', rent:'렌탈', health:'병원·약국', book:'교육·서점', pay:'간편결제', overseas:'해외', basic:'일반 결제'},
   benefit: {discount:'할인', per:'건당 할인', point:'적립', cash:'캐시백', waive:'수수료 면제'},
+  fee: {free:'연회비 없음', low:'1만원 이하', mid:'1만원 초과~3만원 이하', high:'3만원 초과~5만원 미만', premium:'5만원 이상'},
   travel: {korean:'대한항공 마일리지', direct:'항공 마일리지 직접 적립', transfer:'포인트 마일리지 전환', lounge:'공항 라운지 무료 이용', fees:'해외 결제 수수료 면제'}
 };
 function cardNav() {
@@ -143,7 +144,8 @@ function cardNav() {
     column("혜택 방식", shortcuts("benefit") + "<b>여행·마일리지</b>" + shortcuts("travel"));
   return "<!--CARDNAV-->" + menuGroup("cards", "카드",
     '<div class="dd-card-head">' + menuLink("/cards/", "전체 카드 비교 →") +
-    menuLink("/cards.html", "카드 혜택 계산기 →") + '</div>' + types.join("") + quick, true) + "<!--/CARDNAV-->";
+    menuLink("/cards.html", "카드 혜택 계산기 →") + '</div>' +
+    '<div class="dd-fees"><b>연회비</b>' + shortcuts("fee") + '</div>' + types.join("") + quick, true) + "<!--/CARDNAV-->";
 }
 const categoryLinks = keys => keys.map(key => menuLink(`/posts/${key}/`, CAT_INFO.find(c => c.key === key).name)).join("");
 const groups = calculators + cardNav() +
@@ -489,11 +491,23 @@ function travelInfo(c) {
   return `<span class="travel-info" data-travel="${tags.join(' ')}">${miles}${f.lounge ? `<span>공항 라운지 무료 · ${esc(f.lounge)}</span>` : ''}${f.feeFree ? `<span>해외 결제 수수료 면제 · ${esc(f.feeFree)}</span>` : ''}</span>`;
 }
 
-function annualFee(c) {
+function feeText(c) {
   if (!c.fee?.trim()) throw new Error("연회비 누락 " + c.slug);
   const fee = c.fee.replace(/^없음/, "0원").replace(/(?:(\d+)만)?(?:(\d)천)?원/g,
     (text, man, cheon) => man || cheon ? won2(Number(man || 0) * 10000 + Number(cheon || 0) * 1000) : text);
-  return '<strong>연회비</strong> ' + esc(fee);
+  return fee;
+}
+function annualFee(c) {
+  return '<strong>연회비</strong> ' + esc(feeText(c));
+}
+function feeBand(c) {
+  // 발급수수료와 가족카드를 제외하고, 본인 발급 옵션 중 최저 연회비를 사용합니다.
+  const value = feeText(c);
+  if (value.startsWith("0원")) return "free";
+  const amounts = [...value.split("가족카드")[0].replace(/,/g, "").matchAll(/(\d+)(?=원|~)/g)].map(m => Number(m[1]));
+  if (!amounts.length) throw new Error("연회비 구간 확인 필요 " + c.slug);
+  const min = Math.min(...amounts);
+  return min === 0 ? "free" : min <= 10000 ? "low" : min <= 30000 ? "mid" : min < 50000 ? "high" : "premium";
 }
 const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="annual-fee">${annualFee(c)}</span><span class="card-hook">${esc(c.hook || "")}${c.mileage?.caption ? '' : ' · 전월실적 '+esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
 const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`;
@@ -511,7 +525,8 @@ const FILTER_CSS = `<style>
 #card-filter button:disabled{opacity:.43;cursor:default}
 #card-filter button:enabled:hover{border-color:var(--accent)}
 #card-filter button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
-#card-filter small{display:block;color:var(--muted);line-height:1.55}
+.cf-fee-note{margin-top:-6px;font-size:.8rem;word-break:keep-all}
+.cf-fee-note,#card-filter small{display:block;color:var(--muted);line-height:1.55}
 .cf-foot{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:.92rem}
 .cf-foot output{color:var(--accent);font-weight:700}
 #card-filter .clear{flex-shrink:0;border:0;text-decoration:underline;text-underline-offset:3px}
@@ -537,12 +552,15 @@ function pageCardList(t, ikey) {
   <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
   <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>
   <div class="cf-row"><b>혜택</b><div role="group" aria-label="혜택" data-key="benefit"></div></div>
+  <div class="cf-row"><b>연회비</b><div role="group" aria-label="연회비" data-key="fee"></div></div>
+  <div class="cf-fee-note">본인카드의 국내·해외겸용, 모바일 단독 등 발급 옵션 중 가장 낮은 연회비 기준이에요. 0원은 ‘연회비 없음’에만 포함해요.</div>
   <div class="cf-row" id="travel-row"><b>여행</b><div role="group" aria-label="항공·여행" data-key="travel"></div></div>
   <small></small><div class="cf-foot"><output aria-live="polite"></output><button class="clear">초기화</button></div>
 </section>
 <script id="filter-labels" type="application/json">${JSON.stringify(filterLabels).replace(/</g, "\\u003c")}</script>
+<script id="fee-bands" type="application/json">${JSON.stringify(Object.fromEntries(list.map(c => [c.slug,feeBand(c)]))).replace(/</g, "\\u003c")}</script>
 <script id="card-facets" type="application/json">${JSON.stringify(facets).replace(/</g, "\\u003c")}</script>
-<script src="/card-filter.js?v=4" defer></script>\n`;
+<script src="/card-filter.js?v=5" defer></script>\n`;
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
