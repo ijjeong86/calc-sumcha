@@ -197,6 +197,8 @@ function nav(current) {
   return headerFor(current ? `/posts/${current}/` : "/posts/");
 }
 const coupangScript = `<script>(function(){var s=document.getElementById("adCoupang");if(s&&s.children.length)document.getElementById("coupangNote").hidden=false;})();</script>\n`;
+// ---------- 카톡 오픈채팅 알림방 배너 (첫 화면 할인·쿠폰 섹션 · 글 하단 · 글 목록) ----------
+const KKO_BANNER = `<aside class="kko-banner" aria-label="쿠팡·토스 최저가 카톡 알림방"><div class="kko-txt"><strong class="kko-title">🛒 생필품 · 물가방어 실시간 최저가 알림방</strong><span class="kko-desc">광고 도배 없이 최근 7일 최저가 · 쿠팡/토스 특가만 하루 몇 건씩 먼저 알려드려요.</span></div><a class="kko-btn" href="https://open.kakao.com/o/gGi6hhRi" target="_blank" rel="noopener noreferrer">카톡 알림방 입장하기 →</a></aside>`;
 
 // ---------- 글 읽기 ----------
 async function listMd() {
@@ -269,6 +271,7 @@ function pagePost(p, all) {
   if (sources.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
   if (Array.isArray(p.log) && p.log.length) s += `<section class="post-log"><h2>업데이트 내역</h2><ul>${p.log.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>\n`;
   if (related.length) s += `<section class="post-rel"><h2>함께 보면 좋은 글</h2><ul>${related.map(r => `<li><a href="/posts/${r.slug}.html">${r.image ? `<img class="card-img" src="${esc(sq(r.image))}" alt="${esc(r.title)}" loading="lazy" width="300" height="300">` : ""}<span class="rel-cat">${esc(r.category)}</span>${esc(r.title)}</a></li>`).join("")}</ul></section>\n`;
+  s += KKO_BANNER + "\n";
   const REF = { daily: "매일", weekly: "매주", biweekly: "2주마다", monthly: "매달", quarterly: "석 달마다" };
   s += p.refresh
     ? `<p class="post-note">이 글은 ${fmtDate(p.updated || p.date)} 기준 각 쇼핑몰·카드사 공식 안내를 바탕으로 정리했고, ${REF[p.refresh] || "주기적으로"} 다시 확인해 고쳐요. 행사와 쿠폰은 예고 없이 바뀌거나 일찍 끝날 수 있으니 결제 전에 공식 페이지에서 한 번 더 확인하세요.</p>\n`
@@ -289,6 +292,7 @@ function pageIndex(all) {
   let s = head({ title: "정보 글 | 숨차의 경제노트", desc: "세금·연금, 월급·직장, 대출·부동산, 예적금·투자, 지원금, 경제 이슈까지 계산기와 함께 보면 좋은 돈 정보 모음", url, image: `${SITE}/og-site.png` }) + rails;
   s += `<div class="wrap">\n${nav("")}\n<main class="post-list">\n<h1>정보 글</h1>\n<p class="post-lead">정부 제도가 바뀔 때마다 내 돈이 어떻게 달라지는지 정리했어요. 글마다 관련 계산기로 바로 이어져요.</p>\n`;
   s += chips(all, "");
+  s += KKO_BANNER + "\n";
   s += `<ul class="cards">${all.map(card).join("")}</ul>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}`;
   // 예전 주소(/posts/#분류)로 들어오면 분류 페이지로 보내요
@@ -303,6 +307,7 @@ function pageCat(c, all) {
   s += `<div class="wrap">\n${nav(c.key)}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › ${esc(c.name)}</nav>\n<h1>${esc(c.name)}</h1>\n<p class="post-lead">${esc(c.desc)}</p>\n`;
   if (c.calcs.length) s += `<div class="cat-calcs">${c.calcs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join("")}</div>\n`;
   s += chips(all, c.key);
+  s += KKO_BANNER + "\n";
   if (c.groups && list.length) { // 할인·쿠폰: 묶음(group)별로 나눠 보여 줘요
     const gs = c.groups.concat(list.some(p => !c.groups.includes(p.group)) ? ["기타"] : []);
     s += `<nav class="deal-jump" aria-label="묶음">${gs.filter(g => list.some(p => (c.groups.includes(p.group) ? p.group : "기타") === g)).map((g, i) => `<a href="#g${i}">${esc(g)}</a>`).join("")}</nav>\n`;

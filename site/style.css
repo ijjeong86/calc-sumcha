@@ -605,3 +605,14 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
   .menu .dd-fees b{grid-column:1/-1;padding-top:6px}
   .menu .dd-fees a{display:flex;align-items:center}
 }
+
+/* 카톡 오픈채팅 최저가 알림방 배너 (첫 화면 할인·쿠폰 아래 · 글 하단 · 글 목록) */
+.kko-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:18px 20px;border:1px solid var(--accent);border-radius:16px;background:var(--accent-soft)}
+.kko-banner .kko-txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 260px}
+.kko-banner .kko-title{font-size:1.02rem;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.kko-banner .kko-desc{font-size:.9rem;line-height:1.55;color:var(--muted);word-break:keep-all}
+.kko-banner .kko-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.94rem;line-height:1.3;text-decoration:none;white-space:nowrap}
+.kko-banner .kko-btn:hover{filter:brightness(1.08)}
+.kko-banner .kko-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:560px){.kko-banner{padding:16px}.kko-banner .kko-btn{width:100%}}
+.deals-sec>.kko-banner{margin-bottom:18px}
