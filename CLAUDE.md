@@ -59,7 +59,7 @@
 
 - 계산기 아래 설명(계산 기준·예시·FAQ·관련 글)은 `scripts/calc-guides.py`에서 고치고 `python3 scripts/calc-guides.py`로 다시 넣어요. 계산기 상수(세율·요율·상한액)를 바꾸면 여기 숫자도 같이 고쳐요.
 - 연말정산 계산기 PDF 불러오기(`site/yearend-pdf.js`)는 사이트에 직접 올린 pdf.js(`site/vendor/pdfjs-4.10.38/`)를 쓰고 `isEvalSupported: false`로 열어요(CVE-2024-4367). pdf.js를 바꿀 때는 4.2.67 이상만 쓰고 이 옵션을 지우지 않아요.
-- 애드센스 코드(pub-6702302972903144)와 `site/ads.txt`가 있어요. 새 페이지를 만들면 `<head>`에 같은 코드를 넣어요.
+- 애드센스 코드(pub-2286127340189249, 애드몹에서 업그레이드한 통합 계정 — 사주노트와 같은 계정)와 `site/ads.txt`가 있어요. 새 페이지를 만들면 `<head>`에 같은 코드를 넣어요. 예전 계정 pub-6702302972903144는 쓰지 않아요(2026-12-25 교체).
 
 - 메뉴는 `site/*.html`의 topnav를 같이 고쳐야 해요 (글 페이지는 `site/car.html`의 메뉴를 복사해 만들어요).
 - 돈 달력(`/money-calendar.html`) 일정은 `site/money-calendar.js`의 MC 목록에서 고쳐요. 새 신청·마감 일정을 글로 쓰면 여기에도 넣고, `tbd: 1`(발표 전) 일정은 공식 발표가 나오면 start·end를 넣어요. 해가 바뀌기 전(11월쯤) 다음 해 일정을 추가해요. 파일을 고치면 html의 `money-calendar.js?v=` 값을 올려요.
