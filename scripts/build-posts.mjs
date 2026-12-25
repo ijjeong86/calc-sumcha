@@ -85,7 +85,7 @@ const CAT_INFO = [
   { name: "세금·연금", key: "tax", desc: "연말정산, 부가세, 자동차세, 퇴직연금처럼 해마다 바뀌는 세금과 연금 제도를 내 돈 기준으로 정리했어요.", calcs: [["/yearend.html", "연말정산 계산기"], ["/vat.html", "부가세 계산기"], ["/severance.html", "퇴직금 계산기"]] },
   { name: "월급·직장", key: "work", desc: "최저임금, 주휴수당, 퇴직금, 실업급여처럼 직장인과 알바가 꼭 알아야 할 월급 이야기를 모았어요.", calcs: [["/salary.html", "연봉 실수령액 계산기"], ["/insurance.html", "4대보험 계산기"], ["/freelance.html", "3.3% 계산기"], ["/hourly.html", "시급·주휴수당 계산기"], ["/unemployment.html", "실업급여 계산기"]] },
   { name: "대출·부동산", key: "home", desc: "대출 규제, 금리, 전월세, 중개수수료처럼 집과 대출에 관한 제도를 계산 예시와 함께 정리했어요.", calcs: [["/loan.html", "대출 이자 계산기"]] },
-  { name: "예적금·투자", key: "money", desc: "예금·적금 금리, 복리, 절세 계좌까지 돈을 모으고 불리는 방법을 숫자로 비교했어요.", calcs: [["/savings.html", "예금·적금 이자 계산기"], ["/compound.html", "복리 계산기"]] },
+  { name: "예적금·투자", key: "money", desc: "예금·적금 금리, 복리, 절세 계좌까지 돈을 모으고 불리는 방법을 숫자로 비교했어요.", calcs: [["/parking.html", "파킹통장 비교"], ["/parking-calculator.html", "파킹통장 이자 계산기"], ["/savings.html", "예금·적금 이자 계산기"], ["/compound.html", "복리 계산기"]] },
   { name: "지원금·혜택", key: "support", desc: "근로장려금, 청년·출산 지원금처럼 신청해야 받는 정부 지원금의 조건과 금액을 정리했어요.", calcs: [["/support.html", "정부지원금 조회"]] },
   { name: "할인·쿠폰", key: "deals", desc: "해외직구·여행·패션·뷰티 쇼핑몰에서 할인 받는 방법과 카드 혜택을 정리했어요. 쿠폰을 쓰기 전에 면세 한도와 조건까지 같이 확인하세요.", calcs: [["/cards.html", "카드 혜택 계산기"], ["/customs.html", "해외직구 관세 계산기"], ["/subscription.html", "구독료 계산기"], ["/exchange.html", "환전 계산기"]], groups: ["오늘의 할인", "해외직구", "여행", "패션·뷰티", "구독 서비스", "카드 혜택"] },
   { name: "경제 이슈", key: "issue", desc: "기준금리, 환율, 새 경제 정책이 내 대출·예금·생활비에 어떤 영향을 주는지 풀어 썼어요.", calcs: [["/loan.html", "대출 이자 계산기"], ["/savings.html", "예금·적금 이자 계산기"]] },
@@ -149,7 +149,7 @@ function cardNav() {
 }
 const categoryLinks = keys => keys.map(key => menuLink(`/posts/${key}/`, CAT_INFO.find(c => c.key === key).name)).join("");
 const groups = calculators + cardNav() +
-  menuGroup("economy", "경제 정보", categoryLinks(["work","tax","home","money","issue"]) + menuLink("/posts/", "전체 글 보기 →")) +
+  menuGroup("economy", "경제 정보", categoryLinks(["work","tax","home","money"]) + menuLink("/parking.html","파킹통장 비교") + categoryLinks(["issue"]) + menuLink("/posts/", "전체 글 보기 →")) +
   menuGroup("life", "생활 혜택", categoryLinks(["support","deals"]) + menuLink("/support.html","정부지원금 조회") + menuLink("/apptech.html","앱테크 체크리스트")) +
   menuLink("/money-calendar.html", "돈 달력");
 function headerFor(path) {
