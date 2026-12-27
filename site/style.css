@@ -616,3 +616,11 @@ img.img-fail{background:linear-gradient(135deg,var(--accent-soft),var(--field));
 .kko-banner .kko-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media (max-width:560px){.kko-banner{padding:16px}.kko-banner .kko-btn{width:100%}}
 .deals-sec>.kko-banner{margin-bottom:18px}
+
+[data-card-comparison] table{min-width:620px;table-layout:fixed}
+[data-card-comparison] th:first-child{width:21%}
+[data-card-comparison] th:nth-child(3){width:15%}
+[data-card-comparison] td{overflow-wrap:anywhere}
+[data-card-comparison] tbody tr:nth-child(2){background:var(--accent-soft)}
+[data-example] h3{font-size:1rem;margin:16px 0 5px}
+[data-example] a,[data-card-comparison] a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}

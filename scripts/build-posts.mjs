@@ -248,6 +248,35 @@ function renderBody(md) {
 const fmtDate = d => { const [y, mo, da] = d.split("-"); return `${y}년 ${Number(mo)}월 ${Number(da)}일`; };
 
 // ---------- 글 페이지 ----------
+// 본문과 같은 주제, 같은 계산기를 활용하는 글을 우선합니다.
+const topicCache = new WeakMap();
+function topics(post) {
+  if (!topicCache.has(post)) {
+    const words = post.title.match(/[가-힣]{2,}|[A-Za-z]{2,}/g) || [];
+    const tags = new Set(post.slug.split("-").filter(x => /^[a-z]{3,}$/.test(x) && !["application","guide","calculation","monthly","annual","deadline","tax","how","comparison"].includes(x)));
+    for (const word of words) {
+      for (let i=0; i+2<=word.length; i++) {
+        const pair = word.slice(i,i+2);
+        if (!["계산","방법","얼마","하면","신청","기준","정리","조건","까지","받는","올해","하는","내년"].includes(pair)) tags.add(pair);
+      }
+    }
+    topicCache.set(post,tags);
+  }
+  return topicCache.get(post);
+}
+function relatedPosts(p, all) {
+  const tags = topics(p);
+  return all.filter(x => x !== p).map(x => {
+    let score = x.category === p.category ? 3 : 0;
+    if (p.calc?.url && p.calc.url === x.calc?.url) score += 2;
+    if (x.body.includes('/posts/'+p.slug+'.html')) score += 8;
+    for (const tag of topics(x)) if (tags.has(tag)) score += tag.length>2 ? 3 : 1;
+    if (p.body.includes('/posts/'+x.slug+'.html')) score -= 20;
+    return {x,score};
+  }).sort((a,b)=>b.score-a.score).slice(0,4).map(r=>r.x);
+}
+const revised = p => [p.exampleUpdated, p.updated, p.date].filter(Boolean).sort().at(-1);
+
 function pagePost(p, all) {
   const url = `${SITE}/posts/${p.slug}.html`;
   const { html, toc } = renderBody(p.body);
@@ -255,10 +284,10 @@ function pagePost(p, all) {
   const mins = Math.max(1, Math.round(plain.length / 500));
   const faq = Array.isArray(p.faq) ? p.faq : [];
   const sources = Array.isArray(p.sources) ? p.sources : [];
-  const related = all.filter(x => x.slug !== p.slug && x.category === p.category).concat(all.filter(x => x.slug !== p.slug && x.category !== p.category)).slice(0, 4);
+  const related = relatedPosts(p, all);
   const ld = [{
     "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description || "",
-    datePublished: p.date, dateModified: p.updated || p.date, author: { "@type": "Person", name: "숨차" },
+    datePublished: p.date, dateModified: revised(p), author: { "@type": "Person", name: "숨차" },
     publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url
   }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
@@ -269,7 +298,7 @@ function pagePost(p, all) {
   let s = head({ title: p.title, desc: p.description || p.title, url, image, extra }) + rails;
   s += `<div class="wrap">\n${nav(catSlug)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › <a href="/posts/${catSlug}/">${esc(p.category)}</a></nav>\n`;
-  s += `<h1>${esc(p.title)}</h1>\n<p class="post-meta">${fmtDate(p.date)} 작성${p.updated ? ` · ${fmtDate(p.updated)} 수정` : ""} · ${mins}분 읽기</p>\n`;
+  s += `<h1>${esc(p.title)}</h1>\n<p class="post-meta">${fmtDate(p.date)} 작성${p.updated ? ` · ${fmtDate(p.updated)} 수정` : ""}${p.exampleUpdated ? ` · ${fmtDate(p.exampleUpdated)} 사례 보강` : ""} · ${mins}분 읽기</p>\n`;
   if (p.lead) s += `<p class="post-lead">${esc(p.lead)}</p>\n`;
   if (Array.isArray(p.summary) && p.summary.length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${p.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
   if (Array.isArray(p.deals) && p.deals.length) s += `<section class="deal-now post-body"><h2>지금 진행 중인 행사 <small>${fmtDate(p.updated || p.date)} 확인</small></h2><div class="tablewrap"><table><tr><th>행사</th><th>기간</th><th>내용</th></tr>${p.deals.map(d => `<tr><td>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="${d.sponsored === "true" ? "sponsored " : ""}noopener">${esc(d.name)}</a>` : esc(d.name)}</td><td>${esc(d.period || "")}</td><td>${marked.parseInline(String(d.note || ""))}</td></tr>`).join("")}</table></div></section>\n`;
@@ -342,13 +371,13 @@ async function sitemap(all) {
   const urls = pages.map(n => `  <url><loc>${SITE}/${n === "index.html" ? "" : n}</loc>${lm(n === "index.html" ? newest : gitDate(n))}<priority>${pri[n] || "0.5"}</priority></url>`);
   urls.push(`  <url><loc>${SITE}/posts/</loc>${lm(newest)}<priority>0.8</priority></url>`);
   for (const c of CAT_INFO) { const d = all.filter(p => p.category === c.name).reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), ""); urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc>${lm(d)}<priority>0.8</priority></url>`); }
-  for (const p of all) urls.push(`  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${p.updated || p.date}</lastmod><priority>0.7</priority></url>`);
+  for (const p of all) urls.push(`  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${revised(p)}</lastmod><priority>0.7</priority></url>`);
   if (CARD_LIST.length) {
     const cd = CARD_LIST.reduce((m, c) => ((c.updated || c.date) > m ? (c.updated || c.date) : m), "");
     urls.push(`  <url><loc>${SITE}/cards/</loc>${lm(cd)}<priority>0.8</priority></url>`);
     for (const [t] of TYPES) { const l = CARD_LIST.filter(c => c.type === t); if (!l.length) continue; urls.push(`  <url><loc>${SITE}/cards/${t}/</loc>${lm(cd)}<priority>0.8</priority></url>`);
       for (const k of [...new Set(l.map(c => c.ikey))]) urls.push(`  <url><loc>${SITE}/cards/${t}/${k}/</loc>${lm(cd)}<priority>0.6</priority></url>`); }
-    for (const c of CARD_LIST) urls.push(`  <url><loc>${SITE}/cards/${c.slug}.html</loc><lastmod>${c.updated || c.date}</lastmod><priority>0.7</priority></url>`);
+    for (const c of CARD_LIST) urls.push(`  <url><loc>${SITE}/cards/${c.slug}.html</loc><lastmod>${cardRevision(c)}</lastmod><priority>0.7</priority></url>`);
   }
   await writeFile("site/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 }
@@ -584,10 +613,42 @@ function pageCardList(t, ikey) {
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }
+function cardRevision(c) { return [c.updated || c.date, "2026-12-27"].sort().at(-1); }
+function cardPeers(c) {
+  const uses = x => new Set((CARD_FACETS[x.slug]?.offers || []).map(a=>a[0]));
+  const mine = uses(c);
+  const direct = x => x.mileage?.kind === "direct";
+  return CARD_LIST.filter(x=>x!==c && c.type===x.type && direct(x)===direct(c)).map(x=>{
+    let score = c.ikey===x.ikey ? 1 : 0;
+    if (x.min===c.min) score+=2;
+    if (x.picking?.spend && x.picking.spend===c.picking?.spend) score+=3;
+    if (x.ikey!==c.ikey && x.min===c.min) score+=1;
+    for(const use of uses(x)) if(mine.has(use)) score+=use==='basic'?1:5;
+    return {x,score};
+  }).sort((a,b)=>b.score-a.score).slice(0,3).map(v=>v.x);
+}
+function cardComparison(c, peers) {
+  if (!peers.length) return "";
+  const direct = c.mileage?.kind === "direct";
+  const sample = x => {
+    const p = x.picking;
+    if (direct) return x.mileage.estimate;
+    if (!p?.spend) return "상품 조건 참조";
+    return won2(p.spend)+" 결제 시 "+(p.rewardLabel || won2(p.benefit));
+  };
+  const rows = [c,...peers.slice(0,2)].map(x=>[x.name,feeText(x),x.min,x.hook,sample(x)]);
+  const note = direct
+    ? "각 상품의 100만원 결제 예시입니다. 전월실적과 건별 절사, 보너스 인정 조건에 따라 실제 마일이 달라져요."
+    : "상품별로 결제액과 사용처가 다른 예시입니다. 포인트는 상품별 단위로 표시하며 연회비는 별도입니다. 주로 쓰는 곳과 전월실적을 먼저 비교하세요.";
+  return `<section class="post-body" data-card-comparison><h2>${direct?'마일리지 카드':c.type==='check'?'체크카드':'신용카드'} ${rows.length}종 비교</h2>
+  <p>${note}</p>${tbl2(["상품","연회비","전월실적","주요 혜택",direct?"100만원 예시":"월 이용 예시"],rows)}
+  <p>${peers.slice(0,2).map(x=>`<a href="/cards/${x.slug}.html">${esc(x.name)} 조건 보기</a>`).join(" · ")}</p></section>`;
+}
 function pageCard(c) {
   const url = `${SITE}/cards/${c.slug}.html`, i = ISSM[c.ikey] || ISSM.etc, tn = c.type === "credit" ? "신용카드" : "체크카드", p = c.picking || {};
+  const rel = cardPeers(c);
   const faq = c.faq || [], src = c.sources || [];
-  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: c.updated || c.date, author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
+  const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: cardRevision(c), author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
   let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
   s += `<div class="wrap">\n${headerFor(`/cards/${c.type}/${c.ikey}/`)}\n<main class="post">\n`;
@@ -637,10 +698,9 @@ function pageCard(c) {
   }
   s += `<h2 id="c5">5. ${esc(c.name)} 장점과 단점</h2>\n<div class="pc-grid"><div><h3>장점</h3><ul>${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>단점</h3><ul>${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>\n`;
   if ((c.fit || []).length) s += `<h3>이런 분께 맞아요</h3><ul>${c.fit.map(x => `<li>${esc(x)}</li>`).join("")}</ul>\n`;
-  s += `</article>\n<a class="post-cta" href="/cards.html"><span>다른 카드와 결제별 혜택 비교하기</span><b>→</b></a>\n`;
+  s += `</article>\n${cardComparison(c, rel)}\n<a class="post-cta" href="/cards.html"><span>다른 카드와 결제별 혜택 비교하기</span><b>→</b></a>\n`;
   if (faq.length) s += `<section class="post-faq"><h2>자주 묻는 질문</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>\n`;
   if (src.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${src.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
-  const rel = CARD_LIST.filter(x => x.slug !== c.slug && x.type === c.type).concat(CARD_LIST.filter(x => x.slug !== c.slug && x.type !== c.type)).slice(0, 3);
   if (rel.length) s += `<section class="post-rel"><h2>함께 보면 좋은 카드</h2><ul class="cgrid">${rel.map(cardLi).join("")}</ul></section>\n`;
   s += `<p class="post-note">이 글은 ${fmtDate(c.checked || c.updated || c.date)} ${esc(i.name)} 공식 상품 페이지를 바탕으로 정리했어요. ${c.plate ? "카드 이미지는 카드사 공식 홈페이지의 이미지를 불러온 것이고" : "카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고"}, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
