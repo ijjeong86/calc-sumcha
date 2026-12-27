@@ -1,7 +1,7 @@
 // 본문 수치와 출처를 재사용합니다. 예시를 상품의 보장 수익으로 해석하지 않습니다.
 const safe = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const number = n => n.toLocaleString('ko-KR');
-export const toolsHead = '<link rel="stylesheet" href="/reader.css?v=1"><script defer src="/reader.js?v=1"></script>';
+export const toolsHead = '<link rel="stylesheet" href="/reader.css?v=2"><script defer src="/reader.js?v=1"></script>';
 const issuer = /(^|\.)(shinhancard\.com|kbcard\.com|hyundaicard\.com|samsungcard\.com|lottecard\.co\.kr|wooricard\.com|hanacard\.co\.kr|nonghyup\.com|tossbank\.com|bccard\.com|kakaobank\.com|kbanknow\.com)$/;
 export function references(items, date) {
   const groups = new Map();

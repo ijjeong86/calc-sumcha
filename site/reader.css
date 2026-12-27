@@ -1,3 +1,6 @@
+.wrap > main.post{width:100%;min-width:0;overflow-wrap:anywhere}
+main.post > .post-body,main.post .tablewrap{min-width:0;max-width:100%}
+main.post .tablewrap{overflow-x:auto}
 .post .annual-test{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);font-variant-numeric:tabular-nums}
 .post .annual-test h2{margin:0 0 8px;font-size:1.18rem}
 .annual-fields,.table-compare{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:12px 0}
