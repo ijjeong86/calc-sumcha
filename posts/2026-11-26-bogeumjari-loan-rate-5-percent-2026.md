@@ -27,9 +27,9 @@ faq:
     a: "대출 후 3년 안에 갚으면 최대 0.5%의 중도상환수수료가 붙고, 기간이 지날수록 줄어요. 3년이 지나면 수수료 없이 갚을 수 있어요."
 sources:
   - title: "보금자리론 금리안내 (한국주택금융공사)"
-    url: "https://www.hf.go.kr/ko/sub01/sub01_01_04.do"
-  - title: "보금자리론 상품안내·자격요건 (한국주택금융공사)"
-    url: "https://hf.go.kr/ko/sub01/sub01_01_01.do?menuPos=2"
+    url: "https://corp.hf.go.kr/ko/interest-rate-guidance.do"
+  - title: "보금자리론 상품설명서 및 실수요자 요건 (한국주택금융공사 PDF)"
+    url: "https://corp.hf.go.kr/cms/etcResourceDown.do?key=%24cms%24AwRg+sBsEExjlgBYRIHQAcAmAzIA&site=%24cms%24NYeyA#page=1"
   - title: "보금자리론 10년 만기 금리도 5%대…'역대 최고' (SBS Biz, 2026.11.2)"
     url: "https://biz.sbs.co.kr/amp/article/20000343687"
   - title: "올 연말엔 대출 나오나요?…은행 셧다운 없다지만 (비즈워치, 2026.11.17)"

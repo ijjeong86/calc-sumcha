@@ -29,7 +29,7 @@ sources:
   - title: "국토교통부 누리집 (2027년 예산안, 2026.9.1)"
     url: "https://www.molit.go.kr"
   - title: "청년 주거 안전망 강화…월세 지원 중위소득 60→100%로 완화 (데일리안, 2026.8.28)"
-    url: "https://www.dailian.co.kr/news/view/1683861"
+    url: "https://www.dailian.co.kr/news/view/1683861/%EC%B2%AD%EB%85%84-%EC%A3%BC%EA%B1%B0-%EC%95%88%EC%A0%84%EB%A7%9D-%EA%B0%95%ED%99%94%EC%9B%94%EC%84%B8-%EC%A4%91%EC%9C%84-2026"
   - title: "월 최대 20만원 지원, 국토부 청년월세 지원사업 상시 전환 (이투데이)"
     url: "https://www.etoday.co.kr/news/view/2566534"
 ---

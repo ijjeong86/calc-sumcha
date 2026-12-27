@@ -25,8 +25,8 @@ sources:
     url: "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=629&ccfNo=5&cciNo=2&cnpClsNo=2"
   - title: "가계대출 늘어도 '연말 대출절벽' 없을 듯 (파이낸셜뉴스, 2026.11.9)"
     url: "https://www.fnnews.com/news/202611091826136362"
-  - title: "한국주택금융공사 (모기지신용보증 MCG 안내)"
-    url: "https://www.hf.go.kr"
+  - title: "디딤돌대출 모기지신용보증(MCG) 개요 (주택도시보증공사)"
+    url: "https://www.khug.or.kr/khmb/m/hg/gg/didimdol/didimdolsub3.jsp"
 ---
 
 주택담보대출 한도는 LTV, DSR, 주택가격별 한도 중 가장 낮은 금액으로 정해져요. 여기에 하나가 더 붙는데, 상담 때 처음 듣는 사람이 많은 **방공제**예요.

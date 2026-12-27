@@ -36,7 +36,7 @@ sources:
   - title: "관세청 해외직구 예상세액 조회·통관 안내 (관세청 유니패스)"
     url: "https://unipass.customs.go.kr"
   - title: "[외국환시세 마감] 1,330원 선 안착한 원·달러 환율 (CBC뉴스, 2026.11.17)"
-    url: "https://cbci.co.kr/news/articleView.html?idxno=627834"
+    url: "https://www.cbci.co.kr/news/articleView.html?idxno=627834"
 ---
 
 2026년 블랙프라이데이는 **11월 27일(금)**, 사이버먼데이는 11월 30일이에요. 11월 17일 오후 3시 30분 기준 원·달러 매매기준율은 **1,338.20원**이에요. 1,400원대였던 때보다 같은 달러 가격이 싸게 느껴지지만, 면세 한도를 넘으면 할인 효과가 금세 줄어들어요.

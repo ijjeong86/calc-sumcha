@@ -36,7 +36,7 @@ sources:
   - title: "영세 소상공인 고정비 부담 던다, 바우처 25만원 지급 (뉴스서울, 2026.1.27)"
     url: "https://newsseoul.co.kr/news/view/1065608417789990"
   - title: "소상공인 경영안정 바우처 2월 9일부터 신청 (경향신문, 2026.1.27)"
-    url: "https://www.khan.co.kr/article/202601272106015/"
+    url: "https://www.khan.co.kr/article/202601272106015"
   - title: "사장님, 경영안정 바우처 연말까지 사용하세요! (KB국민은행 KB의 생각, 2026.12.4)"
     url: "https://kbthink.com/business/tips/ceo-tip/261204.html"
   - title: "소상공인 사회안전망 5744억 원 편성, 2027년 중기부 예산안 (정책브리핑, 2026.11.13)"

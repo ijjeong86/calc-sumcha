@@ -31,7 +31,7 @@ sources:
   - title: "청년미래적금 2차 41만명 가입…내년 3차부터 '모든 청년' 가입 가능 (아주경제, 2026.12.4, 금융위원회 발표)"
     url: "https://www.ajunews.com/view/20261204094416920"
   - title: "청년미래적금 2차 가입자 41만명…내년 소득 제한 폐지 (데일리안, 2026.12.3)"
-    url: "https://www.dailian.co.kr/news/view/1723253/%EC%B2%AD%EB%85%84%EB%AF%B8%EB%9E%98%EC%A0%81%EA%B8%88-2%EC%B0%A8-%EA%B0%80%EC%9E%85%EC%9E%90-41%EB%A7%8C%EB%AA%85%EB%82%B4%EB%85%84-2026"
+    url: "https://m.dailian.co.kr/news/view/1723253/%EC%B2%AD%EB%85%84%EB%AF%B8%EB%9E%98%EC%A0%81%EA%B8%88-2%EC%B0%A8-%EA%B0%80%EC%9E%85%EC%9E%90-41%EB%A7%8C%EB%AA%85%EB%82%B4%EB%85%84-2026"
   - title: "청년미래적금 2차 가입기간 운영 (금융위원회 보도자료, 2026.10.6)"
     url: "https://www.fsc.go.kr/no010101/87880"
   - title: "연 최고 19.4% 청년미래적금, 10월 7일부터 2차 가입 신청 (정책브리핑)"

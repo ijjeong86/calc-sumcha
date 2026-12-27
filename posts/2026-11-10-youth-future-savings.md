@@ -33,8 +33,8 @@ sources:
     url: "https://fsc.go.kr/no010101/87726?curPage=&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=&srchText="
   - title: "청년미래적금 2차 가입기간 운영 결과 (금융위원회, 2026.12.3)"
     url: "https://eiec.kdi.re.kr/policy/materialView.do?num=290744"
-  - title: "청년미래적금 안내 (서민금융진흥원)"
-    url: "https://fill4young.kinfa.or.kr/yfs/"
+  - title: "청년미래적금 출시 및 운영 개시 — 납입 한도와 기여금 구조 (금융위원회)"
+    url: "https://fsc.go.kr/no010101/87158?curPage=19&srchBeginDt=&srchCtgry=&srchEndDt=&srchKey=sj&srchText="
 ---
 
 청년미래적금은 2026년 6월에 처음 가입을 받은 정부 지원 적금이에요. 은행 이자에 **정부기여금**과 **비과세**가 더해져서, 같은 돈을 일반 적금에 넣을 때보다 훨씬 많이 받아요.

@@ -28,7 +28,7 @@ sources:
   - title: "내년 1월부터 '비거주 1주택자' 전세대출 제한 (경향신문, 2026.8.13)"
     url: "https://www.khan.co.kr/article/202608131200001"
   - title: "비거주 1주택자 전세대출 차단…\"하루라도 살았다면 예외\" [8·13 대책 Q&A] (데일리안, 2026.8.13)"
-    url: "https://www.dailian.co.kr/news/view/1678092"
+    url: "https://www.dailian.co.kr/news/view/1678092/%EB%B9%84%EA%B1%B0%EC%A3%BC-1%EC%A3%BC%ED%83%9D%EC%9E%90-%EC%A0%84%EC%84%B8%EB%8C%80%EC%B6%9C-%EC%B0%A8%EB%8B%A8%ED%95%98%EB%A3%A8%EB%9D%BC%EB%8F%84-2026"
   - title: "'집 사 놓고 실거주 한 적 없는' 비거주 1주택자, 전세대출 막힌다 (머니투데이, 2026.8.13)"
     url: "https://v.daum.net/v/20260813120323506"
 ---

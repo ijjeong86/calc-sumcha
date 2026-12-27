@@ -29,7 +29,7 @@ sources:
   - title: "문체부 내년 예산 첫 9조 원 돌파…청년문화패스, 19~34세로 확대 (정책브리핑, 2026.9.4)"
     url: "https://www.korea.kr/news/policyNewsView.do?newsId=148971276"
   - title: "청년문화예술패스 추가 발급…비수도권 청년 최대 20만원 지원 (경향신문, 2026.8.10)"
-    url: "https://www.khan.co.kr/article/202608101119001/"
+    url: "https://www.khan.co.kr/article/202608101119001"
   - title: "내년 문체부 예산 9조6307억원…청년문화패스 6855억원으로 늘어 (시대in, 2026.12.3)"
     url: "https://www.sidae.com/article/2026120311082627944"
   - title: "문체부 2027년 예산 9조6307억원 확정 (파이낸셜뉴스, 2026.12.3)"

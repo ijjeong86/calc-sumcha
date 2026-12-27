@@ -28,8 +28,8 @@ sources:
     url: "https://fine.fss.or.kr"
   - title: "은행연합회 소비자포털 — 대출금리 비교공시"
     url: "https://portal.kfb.or.kr"
-  - title: "한국주택금융공사 보금자리론 상환방식 안내"
-    url: "https://www.hf.go.kr"
+  - title: "보금자리론 상품설명서 5쪽 — 상환방법 비교 (한국주택금융공사 PDF)"
+    url: "https://corp.hf.go.kr/cms/etcResourceDown.do?key=%24cms%24AwRg+sBsEExjlgBYRIHQAcAmAzIA&site=%24cms%24NYeyA#page=5"
 ---
 
 상환방식은 대출 원금과 이자를 **언제, 얼마씩** 갚을지 정하는 규칙이에요. 금리가 같아도 원금이 줄어드는 속도가 다르면 이자 총액이 달라져요. 이자는 늘 **남아 있는 원금**에만 붙기 때문이에요.

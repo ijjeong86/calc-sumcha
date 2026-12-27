@@ -28,7 +28,7 @@ sources:
   - title: "청년 주택드림 청약통장 상품설명서 — 주택청약종합저축과 이율 비교표 (하나은행, 2026.1.1 현재)"
     url: "https://image.kebhana.com/cont/download/documents/manual/0100152000201_20260101_m.pdf"
   - title: "청약통장 종합저축 전환 1년 연장…금리 즉시 3.1% 적용 (데일리안, 2026.9.23)"
-    url: "https://www.dailian.co.kr/news/view/1694104/%EC%B2%AD%EC%95%BD%ED%86%B5%EC%9E%A5-%EC%A2%85%ED%95%A9%EC%A0%80%EC%B6%95-%EC%A0%84%ED%99%98-1%EB%85%84-%EC%97%B0%EC%9E%A5%EA%B8%88%EB%A6%AC-2026"
+    url: "https://m.dailian.co.kr/news/view/1694104/%EC%B2%AD%EC%95%BD%ED%86%B5%EC%9E%A5-%EC%A2%85%ED%95%A9%EC%A0%80%EC%B6%95-%EC%A0%84%ED%99%98-1%EB%85%84-%EC%97%B0%EC%9E%A5%EA%B8%88%EB%A6%AC-2026"
   - title: "청년주택드림청약통장 안내 (국토교통부)"
     url: "https://www.molit.go.kr/2024dreamaccount/main.jsp"
   - title: "청약 예·부금→종합저축 전환 1년 연장 (아주경제, 2026.9.23)"

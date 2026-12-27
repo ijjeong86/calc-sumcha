@@ -36,8 +36,8 @@ sources:
     url: "https://www.nps.or.kr"
   - title: "건강보험료 산정 (국민건강보험공단)"
     url: "https://www.nhis.or.kr"
-  - title: "고용보험료율 (근로복지공단 고용·산재보험 토털서비스)"
-    url: "https://total.comwel.or.kr"
+  - title: "고용산재보험료징수법 시행령 제12조 — 고용보험료율 (국가법령정보센터)"
+    url: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031431095"
 ---
 
 연봉 실수령액은 **세전 월급 − 4대보험 − 소득세 − 지방소득세**예요. 4대보험은 정해진 비율로 빠지고, 소득세는 연봉과 부양가족 수에 따라 간이세액표로 정해져요. 아래 표는 이 사이트의 [연봉 실수령액 계산기](/salary.html)와 같은 방식으로 계산했어요.

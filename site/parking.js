@@ -8,7 +8,7 @@
   const short = n => n >= 1e8 && !(n%1e8) ? num(n/1e8)+'억원' : num(n/10000)+'만원';
   const quote = ParkingMath.quote;
   const query = new URLSearchParams(location.search);
-  const response = await fetch('/data/parking.json?v=2');
+  const response = await fetch('/data/parking.json?v=3');
   if (!response.ok) throw Error('data');
   const {date,products:all} = await response.json();
   const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);

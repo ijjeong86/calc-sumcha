@@ -27,8 +27,8 @@ faq:
 sources:
   - title: "\"올해 배당 받으려면 언제까지 종목 매수해야 할까?\" (국제뉴스, 2026.12.4)"
     url: "https://www.gukjenews.com/news/articleView.html?idxno=3772293"
-  - title: "12월 28일이 마지막이라고?…'선배당 후투자'가 바꾼 연말 배당 달력 (라이프타임뉴스, 2026.12.2)"
-    url: "https://www.lifetimenews.net/news/573453"
+  - title: "선배당 후투자가 바꾼 연말 배당 달력 (라이프타임뉴스 제공 · 얼리어답터뉴스 게재)"
+    url: "https://www.eanews.kr/news/1065861"
   - title: "'12월 배당락' 공식 깨졌다…'배당액 보고 투자' 확산 (직썰, 2026.11.24)"
     url: "https://www.ziksir.com/news/articleView.html?idxno=154216"
   - title: "달라지는 배당 투자…찬바람 분다고 배당株 덜컥 샀다간 낭패 (서울경제, 2025.12.15)"

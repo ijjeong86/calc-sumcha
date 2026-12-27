@@ -27,7 +27,7 @@ sources:
   - title: "사회적 배려대상자 요금경감 안내 (한국가스공사)"
     url: "https://www.kogas.or.kr/site/koGas/1020408030000"
   - title: "가스공사, 도시가스 요금 경감 '대신 신청'으로 1만7700가구 혜택 (경향신문, 2026.1.16)"
-    url: "https://www.khan.co.kr/article/202601161642001/"
+    url: "https://www.khan.co.kr/article/202601161642001"
   - title: "대가족·다자녀·출산가구 전기요금 30% 할인 (정책브리핑, 2021.3.18)"
     url: "https://www.korea.kr/news/policyNewsView.do?newsId=148885177"
 ---

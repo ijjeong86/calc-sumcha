@@ -30,8 +30,8 @@ sources:
     url: "https://www.job-post.co.kr/news/articleView.html?idxno=238163"
   - title: "엔화, 19년 만의 최저에도 반등은 '안갯속' (시사통신, 2026.10.19)"
     url: "https://www.sisats.com/news/articleView.html?idxno=317622"
-  - title: "환율 정보 (한국수출입은행)"
-    url: "https://www.koreaexim.go.kr"
+  - title: "한국수출입은행 환율 정보 및 제공 기준 (공공데이터포털)"
+    url: "https://www.data.go.kr/data/3068846/openapi.do"
 ---
 
 엔화 약세가 다시 빨라졌어요. 미국 뉴욕 외환시장에서 12일(현지시간) 달러·엔 환율이 장중 **달러당 160엔대**까지 올랐고, 원·엔 환율은 **100엔당 830.61원**까지 내려 2008년 1월 초 이후 가장 낮아졌어요.

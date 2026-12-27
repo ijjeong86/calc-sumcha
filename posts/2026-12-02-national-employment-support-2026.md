@@ -36,7 +36,7 @@ sources:
   - title: "구직촉진수당 알바 소득 감액·가족수당 (매일신문, 2026.10.18)"
     url: "https://www.imaeil.com/page/view/2026101600115982793"
   - title: "여야, 법정시한에 예산안 심사 완료 불발될 듯…정부안 본회의 자동부의 (경향신문, 2026.11.30)"
-    url: "https://www.khan.co.kr/article/202611301758001/"
+    url: "https://www.khan.co.kr/article/202611301758001"
   - title: "노동부 내년 예산 39조1401억원…청년 첫 취업·특고 육아지원 확대 (헤럴드경제, 2026.12.3)"
     url: "https://biz.heraldcorp.com/article/10957445"
   - title: "고용24 — 국민취업지원제도 신청"

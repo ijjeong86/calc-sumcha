@@ -28,7 +28,7 @@ sources:
   - title: "부양가족 소득요건 상향, 국회 심사 쟁점 (매일신문, 2026.10.12)"
     url: "https://www.imaeil.com/page/view/2026101216002907263"
   - title: "[2026 세법개정안] 아이 낳고 키우면 세금 덜 낸다 (데일리안, 2026.8.3)"
-    url: "https://www.dailian.co.kr/news/view/1673964"
+    url: "https://www.dailian.co.kr/news/view/1673964/2026-%EC%84%B8%EB%B2%95%EA%B0%9C%EC%A0%95%EC%95%88-%EC%95%84%EC%9D%B4-%EB%82%B3%EA%B3%A0-%ED%82%A4%EC%9A%B0%EB%A9%B4-2026"
   - title: "국세청 — 연말정산 종합안내"
     url: "https://www.nts.go.kr"
 ---

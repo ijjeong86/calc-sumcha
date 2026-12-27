@@ -24,8 +24,8 @@ faq:
 sources:
   - title: "안정적인 노후생활을 위한 소비자 유의사항 안내 — 중도인출 시 기타소득세 16.5%, 부득이한 인출 3.3~5.5% (금융위원회·금융감독원, 2026.10.22)"
     url: "https://eiec.kdi.re.kr/policy/materialView.do?num=288351"
-  - title: "연금저축계좌 설정약관 — 부득이한 인출 사유, 6개월 신청 기한, 인출 순서 (하나은행 공시, 2024.12.16 개정)"
-    url: "https://image.kebhana.com/cont/download/menu/menu08/notice_1504921_2.pdf"
+  - title: "소득세법 시행령 제20조의2 — 의료 목적 또는 부득이한 인출의 요건 및 증빙 기한 (국가법령정보센터)"
+    url: "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033294147"
   - title: "소득세법 시행령 제40조의2·제40조의3 — 연금수령 요건과 인출 순서 (국가법령정보센터)"
     url: "https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=126416"
   - title: "연금을 개시하면 적립금은 어떤 순서로 인출되나요? (미래에셋투자와연금센터)"

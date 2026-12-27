@@ -28,8 +28,8 @@ sources:
     url: "https://www.news1.kr/finance/market-exr/6349414"
   - title: "원·달러 환율, 9.6원 내린 1337.5원 마감 (뉴시스, 2026.11.10)"
     url: "https://www.newsis.com/view/NISX20261110_0003862381"
-  - title: "한국수출입은행 환율 정보"
-    url: "https://www.koreaexim.go.kr"
+  - title: "한국수출입은행 환율 정보 및 제공 기준 (공공데이터포털)"
+    url: "https://www.data.go.kr/data/3068846/openapi.do"
 ---
 
 원·달러 환율이 다시 1,330원대로 내려왔어요. 숫자가 바뀔 때마다 "지금 바꿔야 하나" 고민되는데, 환전 비용이 어디서 생기는지 알면 판단이 쉬워져요.

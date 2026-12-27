@@ -30,7 +30,7 @@ sources:
   - title: "기업 달러예금 1200억달러 돌파…외화예금 또 '사상 최대' (비즈니스워치, 2026.11.30)"
     url: "https://news.bizwatch.co.kr/article/finance/2026/11/30/0014"
   - title: "이찬진 \"환율 변동 따른 손실 위험 커…과도한 마케팅 자제\" (경향신문, 2026.1.13)"
-    url: "https://www.khan.co.kr/article/202601131656011/"
+    url: "https://www.khan.co.kr/article/202601131656011"
   - title: "금감원, 은행들에 \"달러예금 과도한 유치 자제\" (비즈니스워치, 2026.6.9)"
     url: "https://news.bizwatch.co.kr/article/finance/2026/06/09/0032"
   - title: "삼일PwC 원포인트 택스 — 채권투자 세무(이자 과세·매매차익 비과세, 열거주의)"
