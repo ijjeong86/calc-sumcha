@@ -28,8 +28,8 @@ sources:
     url: "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004656"
   - title: "둘째부터 첫만남이용권 300만원 (대한민국 정책브리핑, 2024.1.5)"
     url: "https://www.korea.kr/news/policyNewsView.do?newsId=148924447"
-  - title: "사회서비스 전자바우처 — 바우처 잔액 조회"
-    url: "https://www.socialservice.or.kr"
+  - title: "첫만남이용권 등 행복출산 통합신청 (정부24)"
+    url: "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=17410000001&tp_seq=01"
 ---
 
 첫만남이용권은 아이가 태어나면 출생 순위에 따라 **200만원 또는 300만원**을 국민행복카드 포인트로 주는 출산 지원 바우처예요. 출생신고 때 '행복출산 원스톱 서비스'로 한 번에 신청하는 경우가 많아서, 받았다는 사실과 남은 금액을 잊고 지나가기 쉬워요. 아래 내용은 **2026년 12월 16일 기준** 보건복지부 지침과 지자체 안내로 정리했어요.

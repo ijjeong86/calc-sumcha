@@ -33,8 +33,8 @@ sources:
     url: "https://www.archivernews.com/news/508002"
   - title: "생계급여 기준 2030년까지 중위소득 35%로 상향 (서울신문, 2026.10.28)"
     url: "https://www.seoul.co.kr/news/newsView.php?id=20261028500350"
-  - title: "경기도 주거복지포털 — 주거급여 안내 (청년 분리지급·신청 방법)"
-    url: "https://housing.gg.go.kr/html/24202.do"
+  - title: "정부24 주거급여 신청 방법과 제출서류"
+    url: "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=16130000040&tp_seq="
   - title: "복지로 (보건복지부)"
     url: "https://www.bokjiro.go.kr"
 ---

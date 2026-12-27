@@ -1,0 +1,20 @@
+.post .annual-test{margin:22px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);font-variant-numeric:tabular-nums}
+.post .annual-test h2{margin:0 0 8px;font-size:1.18rem}
+.annual-fields,.table-compare{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.annual-fields label,.table-compare select{flex:1 1 130px;min-width:0;font-size:14px;font-weight:600}
+.annual-fields select,.annual-fields input,.table-compare select{display:block;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);background:var(--field);font:inherit;font-size:16px;width:100%;margin-top:4px;min-width:0}
+.annual-test output{display:block;color:var(--accent);background:var(--accent-soft);border-radius:10px;font-size:14px;padding:14px;margin:14px 0}
+.annual-test strong{display:block;font-size:1.18rem}
+.annual-test small,.post-src small,.post .evidence{color:var(--muted);font-size:.86rem;line-height:1.6}
+.post .evidence{padding:10px 0;border-bottom:1px solid var(--line);margin:0 0 18px}
+.post .evidence a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.post .post-src h3{font-size:1rem;margin:14px 0 0}
+.post-src li{overflow-wrap:anywhere}
+.post .post-src,.post [id^=s]{scroll-margin-top:84px}
+.post .table-compare button{min-height:42px}
+.table-compare button:disabled{opacity:.6}
+.post-body tr[hidden]{display:none}
+.post [data-layout=apply] ul,.post [data-layout=work] ul{list-style:decimal;padding-left:1.5rem}
+.post [data-layout=news]{border-left:4px solid var(--accent);border-radius:0;background:none}
+.post [data-layout=money] li,.post [data-layout=tax] li,.post [data-layout=home] li{font-variant-numeric:tabular-nums}
+@media(max-width:520px){.post .annual-test{padding:15px}.annual-fields label{flex-basis:100%}.table-compare select{flex-basis:42%}.table-compare button{width:100%}}

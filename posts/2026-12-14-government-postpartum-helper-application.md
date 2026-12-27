@@ -24,8 +24,8 @@ faq:
 sources:
   - title: "산모·신생아 건강관리 지원 — 2026 가격표·소득유형 (서울 구로구보건소, 2026.11.27 수정)"
     url: "https://www.guro.go.kr/health/contents.do?key=1329"
-  - title: "산모신생아 건강관리 지원 — 가구원 수·맞벌이 합산·2026 건강보험료 기준표 (서울 동대문구보건소)"
-    url: "https://www.ddm.go.kr/health/contents.do?key=1260"
+  - title: "산모·신생아 건강관리 서비스 신청 안내 (정부24)"
+    url: "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13520000043"
   - title: "산모신생아 건강관리 지원사업 — 라형 가격표·구비서류 (김포시보건소, 2026.12.8 수정)"
     url: "https://www.gimpo.go.kr/health/contents.do?key=2201"
   - title: "산모신생아 건강관리 지원사업 — 150% 초과 지원 중단 안내 (하남시보건소, 2026.12.7 수정)"

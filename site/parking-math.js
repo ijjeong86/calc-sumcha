@@ -21,6 +21,12 @@ const ParkingMath = (() => {
       sum+(!limit || limit*10000>b.lower ? rate : 0),0)));
     return {before,net,tax:before-net,base:base/amount,effective:(base+extra)/amount,best,bands,options};
   }
-  return {quote};
+  function availableProduct(p,today) {
+    const w=p.eventWindow;
+    if(!w || (today>=w[0] && today<=w[1])) return p;
+    return {...p,bonus:p.bonus.filter(([key])=>key!=='이벤트' && !(p.id==='bnk' && key==='마케팅 동의')),
+      note:p.note+' · 이벤트 가입 기간 외로 우대 제외 ('+w[0]+' ~ '+w[1]+')'};
+  }
+  return {quote,availableProduct};
 })();
 if (typeof module !== 'undefined') module.exports = ParkingMath;

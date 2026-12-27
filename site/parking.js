@@ -8,14 +8,16 @@
   const short = n => n >= 1e8 && !(n%1e8) ? num(n/1e8)+'억원' : num(n/10000)+'만원';
   const quote = ParkingMath.quote;
   const query = new URLSearchParams(location.search);
-  const response = await fetch('/data/parking.json?v=1');
+  const response = await fetch('/data/parking.json?v=2');
   if (!response.ok) throw Error('data');
-  const {date,products} = await response.json();
+  const {date,products:all} = await response.json();
+  const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const products=all.map(p=>ParkingMath.availableProduct(p,today));
   const keys = p => p.bonus.map(b=>b[0]);
   const types = [...new Set(products.flatMap(keys))].sort();
   const checked = new Set(query.getAll('bonus').filter(t=>types.includes(t)));
   const compact = s => s.toLowerCase().replace(/\s/g,'');
-  el('scope').textContent = date+' 자료 기준 · '+new Set(products.map(p=>p.bank)).size+'개 금융회사 '+products.length+'개 상품. 금융회사·Npay·빠꼼이 공개 자료에서 금리 구간을 확인한 상품만 비교합니다. 전수 목록이나 실시간 공시가 아니므로 가입 전 금융회사에서 금리와 판매 여부를 확인하세요.';
+  el('scope').textContent = date+' 자료 기준 · '+new Set(products.map(p=>p.bank)).size+'개 금융회사 '+products.length+'개 상품. 금융회사·Npay·빠꼼이 공개 자료에서 금리 구간을 확인한 상품만 비교합니다. 가입 기간이 지정된 이벤트는 신규 가입 기준으로 기간 밖이면 우대에서 제외합니다. 전수 목록이나 실시간 공시가 아니므로 가입 전 금융회사에서 금리와 판매 여부를 확인하세요.';
   el(calc?'calcLink':'compareLink').setAttribute('aria-current','page');
   if(calc){
     for(const p of [...products].sort((a,b)=>a.bank.localeCompare(b.bank,'ko')))

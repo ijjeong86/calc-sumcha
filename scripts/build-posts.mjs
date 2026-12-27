@@ -1,3 +1,4 @@
+import { annualTool, cardFaq, readingMode, references, reward, pointRows, toolsHead, unit } from "./reader-tools.mjs";
 import { existsSync } from "node:fs";
 // posts 폴더의 글(.md)을 사이트 글 페이지로 바꿔 site/posts/ 에 만들고,
 // 글 목록(site/posts/index.html)과 사이트맵(site/sitemap.xml)을 새로 만듭니다.
@@ -292,30 +293,29 @@ function pagePost(p, all) {
   }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
-  const extra = `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  const extra = toolsHead + `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
   const image = p.image ? `${SITE}/${String(p.image).replace(/^\//, "")}` : `${SITE}/og-site.png`;
   const catSlug = CATS[p.category] || "issue";
+  const [mode,heading,notice] = readingMode(p, catSlug);
+  const actionFirst = ["apply","deal","work"].includes(mode);
   let s = head({ title: p.title, desc: p.description || p.title, url, image, extra }) + rails;
   s += `<div class="wrap">\n${nav(catSlug)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › <a href="/posts/${catSlug}/">${esc(p.category)}</a></nav>\n`;
   s += `<h1>${esc(p.title)}</h1>\n<p class="post-meta">${fmtDate(p.date)} 작성${p.updated ? ` · ${fmtDate(p.updated)} 수정` : ""}${p.exampleUpdated ? ` · ${fmtDate(p.exampleUpdated)} 사례 보강` : ""} · ${mins}분 읽기</p>\n`;
+  if (sources.length) s += `<p class="evidence">${esc(notice)} <a href="#references">출처 ${sources.length}건 확인</a></p>\n`;
   if (p.lead) s += `<p class="post-lead">${esc(p.lead)}</p>\n`;
-  if (Array.isArray(p.summary) && p.summary.length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${p.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
+  if (Array.isArray(p.summary) && p.summary.length) s += `<section class="post-sum" data-layout="${mode}"><h2 class="sum-h">${heading}</h2><ul>${p.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
   if (Array.isArray(p.deals) && p.deals.length) s += `<section class="deal-now post-body"><h2>지금 진행 중인 행사 <small>${fmtDate(p.updated || p.date)} 확인</small></h2><div class="tablewrap"><table><tr><th>행사</th><th>기간</th><th>내용</th></tr>${p.deals.map(d => `<tr><td>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="${d.sponsored === "true" ? "sponsored " : ""}noopener">${esc(d.name)}</a>` : esc(d.name)}</td><td>${esc(d.period || "")}</td><td>${marked.parseInline(String(d.note || ""))}</td></tr>`).join("")}</table></div></section>\n`;
-  if (p.calc && p.calc.url) s += `<a class="post-cta" href="${esc(p.calc.url)}"><span>${esc(p.calc.label || "계산기로 바로 계산하기")}</span><b>→</b></a>\n`;
+  if (actionFirst && p.calc && p.calc.url) s += `<a class="post-cta" href="${esc(p.calc.url)}"><span>${esc(p.calc.label || "계산기로 바로 계산하기")}</span><b>→</b></a>\n`;
   if (toc.length > 1) s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join("")}</ol></nav>\n`;
   s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n`;
-  s += `<article class="post-body">\n${html}</article>\n`;
-  if (p.calc && p.calc.url) s += `<a class="post-cta" href="${esc(p.calc.url)}"><span>${esc(p.calc.label || "계산기로 바로 계산하기")}</span><b>→</b></a>\n`;
+  s += `<article class="post-body" data-reading="${mode}">\n${html}</article>\n`;
+  if (!actionFirst && p.calc && p.calc.url) s += `<a class="post-cta" href="${esc(p.calc.url)}"><span>${esc(p.calc.label || "계산기로 바로 계산하기")}</span><b>→</b></a>\n`;
   if (faq.length) s += `<section class="post-faq"><h2>자주 묻는 질문</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${marked.parseInline(String(f.a))}</p></details>`).join("")}</section>\n`;
-  if (sources.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${sources.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
+  if (sources.length) s += references(sources, p.updated || p.date);
   if (Array.isArray(p.log) && p.log.length) s += `<section class="post-log"><h2>업데이트 내역</h2><ul>${p.log.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>\n`;
   if (related.length) s += `<section class="post-rel"><h2>함께 보면 좋은 글</h2><ul>${related.map(r => `<li><a href="/posts/${r.slug}.html">${r.image ? `<img class="card-img" src="${esc(sq(r.image))}" alt="${esc(r.title)}" loading="lazy" width="300" height="300">` : ""}<span class="rel-cat">${esc(r.category)}</span>${esc(r.title)}</a></li>`).join("")}</ul></section>\n`;
   s += KKO_BANNER + "\n";
-  const REF = { daily: "매일", weekly: "매주", biweekly: "2주마다", monthly: "매달", quarterly: "석 달마다" };
-  s += p.refresh
-    ? `<p class="post-note">이 글은 ${fmtDate(p.updated || p.date)} 기준 각 쇼핑몰·카드사 공식 안내를 바탕으로 정리했고, ${REF[p.refresh] || "주기적으로"} 다시 확인해 고쳐요. 행사와 쿠폰은 예고 없이 바뀌거나 일찍 끝날 수 있으니 결제 전에 공식 페이지에서 한 번 더 확인하세요.</p>\n`
-    : `<p class="post-note">이 글은 ${fmtDate(p.updated || p.date)} 기준 공개된 법령과 공식 안내를 바탕으로 정리했어요. 세법과 제도는 바뀔 수 있으니 실제 신고·신청 전에는 국세청 등 공식 기관에서 한 번 더 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }
@@ -545,13 +545,16 @@ function feeText(c) {
 function annualFee(c) {
   return '<strong>연회비</strong> ' + esc(feeText(c));
 }
-function feeBand(c) {
+function lowestFee(c) {
   // 발급수수료와 가족카드를 제외하고, 본인 발급 옵션 중 최저 연회비를 사용합니다.
   const value = feeText(c);
-  if (value.startsWith("0원")) return "free";
+  if (value.startsWith("0원")) return 0;
   const amounts = [...value.split("가족카드")[0].replace(/,/g, "").matchAll(/(\d+)(?=원|~)/g)].map(m => Number(m[1]));
   if (!amounts.length) throw new Error("연회비 구간 확인 필요 " + c.slug);
-  const min = Math.min(...amounts);
+  return Math.min(...amounts);
+}
+function feeBand(c) {
+  const min = lowestFee(c);
   return min === 0 ? "free" : min <= 10000 ? "low" : min <= 30000 ? "mid" : min < 50000 ? "high" : "premium";
 }
 const cardLi = c => `<li><a href="/cards/${c.slug}.html"><span class="cthumb">${cardVis(c)}</span><span class="ctxt"><span class="ctag">${esc((ISSM[c.ikey] || ISSM.etc).name)} · ${c.type === "credit" ? "신용카드" : "체크카드"}</span><b>${esc(c.name)} ${c.mileage?.kind === 'direct' ? '마일리지·연회비·적립 한도' : '혜택, 전월실적, 피킹률, 장단점 정리'}</b><span class="annual-fee">${annualFee(c)}</span><span class="card-hook">${esc(c.hook || "")}${c.mileage?.caption ? '' : ' · 전월실적 '+esc(c.min || "-")}</span><span class="month-cap"><strong>월 한도</strong><span>${esc(CARD_FACETS[c.slug]?.monthly || "상품설명서 확인")}</span></span>${travelInfo(c)}</span></a></li>`;
@@ -609,7 +612,7 @@ function pageCardList(t, ikey) {
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
-  s += `<p class="post-note">카드 혜택은 각 카드사 공식 상품 페이지에서 확인한 내용만 정리하고, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>\n`;
+  s += `<p class="post-note">카드별 출처와 기준일은 상세 페이지에 표시하며, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }
@@ -634,7 +637,7 @@ function cardComparison(c, peers) {
     const p = x.picking;
     if (direct) return x.mileage.estimate;
     if (!p?.spend) return "상품 조건 참조";
-    return won2(p.spend)+" 결제 시 "+(p.rewardLabel || won2(p.benefit));
+    return won2(p.spend)+" 결제 시 "+reward(x);
   };
   const rows = [c,...peers.slice(0,2)].map(x=>[x.name,feeText(x),x.min,x.hook,sample(x)]);
   const note = direct
@@ -647,13 +650,13 @@ function cardComparison(c, peers) {
 function pageCard(c) {
   const url = `${SITE}/cards/${c.slug}.html`, i = ISSM[c.ikey] || ISSM.etc, tn = c.type === "credit" ? "신용카드" : "체크카드", p = c.picking || {};
   const rel = cardPeers(c);
-  const faq = c.faq || [], src = c.sources || [];
+  const faq = cardFaq(c), src = c.sources || [];
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: cardRevision(c), author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
-  let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
+  let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + toolsHead + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
   s += `<div class="wrap">\n${headerFor(`/cards/${c.type}/${c.ikey}/`)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
-  s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · 카드사 공식 페이지 ${fmtDate(c.checked || c.updated || c.date)} 확인</p>\n`;
+  s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · <a href="#references">자료 기준 ${fmtDate(c.checked || c.updated || c.date)} · 출처 ${src.length}건</a></p>\n`;
   s += `<p class="annual-fee">${annualFee(c)}</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
 
@@ -678,9 +681,7 @@ function pageCard(c) {
     <p class="post-note">실적과 한도가 여러 개면 앞에서부터 짝을 이뤄요. 이용액은 혜택이 적용되는 결제 금액이에요. 통합 한도는 여러 혜택이 함께 써요.</p></section>\n`;
   }
   if (c.lead) s += `<p class="post-lead">${esc(c.lead)}</p>\n`;
-  if ((c.summary || []).length) s += `<section class="post-sum"><h2 class="sum-h">3줄 요약</h2><ul>${c.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
-  s += `<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기로 내 결제 비교하기</span><b>→</b></a>\n`;
-  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·혜택 한도"], ["c4", direct ? "100만원 예상 마일" : "피킹률 계산"], ["c5", "장점과 단점"]];
+  const toc = [["c1", "기본 정보"], ["c2", "주요 혜택"], ["c3", "전월실적·혜택 한도"], ["c4", direct ? "100만원 예상 마일" : unit(c)==='원'?'절감액 계산':'적립액 계산'], ["c5", "장점과 단점"]];
   s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join("")}</ol></nav>\n`;
   s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n<article class="post-body">\n`;
   s += `<h2 id="c1">1. ${esc(c.name)} 기본 정보</h2>\n${tbl2(["항목", "내용"], c.info || [])}\n`;
@@ -690,19 +691,20 @@ function pageCard(c) {
     s += `<h2 id="c4">4. 사용처별 100만원 예상 마일</h2><p>${esc(m.caption || '전월 50만원 이상 · 적립 한도 내')}. 각 행은 대상 금액 100만원을 따로 결제한 예시예요. 연간 보너스와 한시 행사는 제외했어요.</p>
     ${tbl2(['사용처',(m.unit || '1,000원')+'당','100만원 결제 시'],m.scenarios)}`;
   } else if (p.rows) {
-    s += `<h2 id="c4">4. 피킹률 계산: 한 달 ${won2(p.spend)} 쓰면</h2>\n<p>피킹률은 한 달에 쓴 돈 가운데 할인·적립으로 돌려받는 비율이에요. 아래처럼 쓴다고 가정하고 공식 할인 조건과 한도를 그대로 적용해 계산했어요.</p>\n`;
-    s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], p.rows.concat([["합계", won2(p.spend), p.rewardLabel || won2(p.benefit), `피킹률 ${p.rate}%`]]));
-    if (p.result) s += `<p>${esc(p.result)}</p>\n`;
-    else s += `<p>한 달 ${won2(p.spend)}을 쓰면 <b>${won2(p.benefit)}</b>을 돌려받아 피킹률은 <b>${p.rate}%</b>예요.${p.fee_m ? ` 연회비를 12개월로 나눈 ${won2(p.fee_m)}을 빼면 실제 이득은 ${won2(p.net)}, ${p.net_rate}%예요.` : ""}</p>\n`;
+    s += `<h2 id="c4">4. ${unit(c)==="원"?"할인·절감액":"적립액"} 계산 · 월 ${won2(p.spend)} 예시</h2>\n<p>${unit(c)==="원"?"아래 결제 조합에서 줄어든 비용을 총지출로 나눠 비율을 계산합니다.":"지출 대비 적립 비율은 적립 수량 기준입니다. 실제 원화 가치는 사용처와 전환 방식에 따라 달라집니다."}</p>\n`;
+    s += tbl2(["사용처", "쓴 돈", "받는 혜택", "계산"], pointRows(c).concat([["합계", won2(p.spend), reward(c), `${unit(c)==="원"?"피킹률":"적립 비율"} ${p.rate}%`]]));
+    if (unit(c)!=="원") s += `<p>이 예시의 적립량은 <b>${reward(c)}</b>입니다. 아래 계산에서 단위당 가치와 실제 이용 개월 수를 바꿔 보세요.</p>`;
+    else if (p.result) s += `<p>${esc(p.result)}</p>\n`;
+    else s += `<p>한 달 ${won2(p.spend)}을 쓰면 <b>${won2(p.benefit)}</b>을 돌려받아 피킹률은 <b>${p.rate}%</b>예요.${p.fee_m ? ` 연회비를 12개월로 나눈 ${won2(p.fee_m)}을 빼면 예상 순혜택은 ${won2(p.net)}, ${p.net_rate}%예요.` : ""}</p>\n`;
     if (c.picknote) s += `<p>${esc(c.picknote)}</p>\n`;
   }
   s += `<h2 id="c5">5. ${esc(c.name)} 장점과 단점</h2>\n<div class="pc-grid"><div><h3>장점</h3><ul>${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>단점</h3><ul>${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>\n`;
   if ((c.fit || []).length) s += `<h3>이런 분께 맞아요</h3><ul>${c.fit.map(x => `<li>${esc(x)}</li>`).join("")}</ul>\n`;
-  s += `</article>\n${cardComparison(c, rel)}\n<a class="post-cta" href="/cards.html"><span>다른 카드와 결제별 혜택 비교하기</span><b>→</b></a>\n`;
+  s += `</article>\n${annualTool(c, lowestFee(c))}\n${cardComparison(c, rel)}\n<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기에 등록된 10종 비교하기</span><b>→</b></a>\n`;
   if (faq.length) s += `<section class="post-faq"><h2>자주 묻는 질문</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>\n`;
-  if (src.length) s += `<section class="post-src"><h2>참고한 자료</h2><ol>${src.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("")}</ol></section>\n`;
+  if (src.length) s += references(src, c.checked || c.updated || c.date);
   if (rel.length) s += `<section class="post-rel"><h2>함께 보면 좋은 카드</h2><ul class="cgrid">${rel.map(cardLi).join("")}</ul></section>\n`;
-  s += `<p class="post-note">이 글은 ${fmtDate(c.checked || c.updated || c.date)} ${esc(i.name)} 공식 상품 페이지를 바탕으로 정리했어요. ${c.plate ? "카드 이미지는 카드사 공식 홈페이지의 이미지를 불러온 것이고" : "카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고"}, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
+  s += `<p class="post-note">${c.plate ? "카드 이미지는 카드사 공식 홈페이지의 이미지를 불러온 것이고" : "카드 이미지는 실제 카드 디자인이 아니라 이해를 돕기 위한 그림이고"}, 카드 발급(제휴) 링크는 넣지 않았어요. 부가서비스는 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서와 약관을 꼭 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }

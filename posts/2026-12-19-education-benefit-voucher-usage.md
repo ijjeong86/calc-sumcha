@@ -24,8 +24,6 @@ faq:
 sources:
   - title: "2026년 초·중·고 교육급여·교육비 신청하세요! (복지로·교육부, 2026.3.2)"
     url: "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309406_1114.html"
-  - title: "2026학년도 교육급여 지원 계획 (경기도교육청, 2026.2)"
-    url: "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/05/1d4e385d-9b72-4d67-84b8-50ff8432fca7.pdf"
   - title: "2026년 기준 중위소득·교육활동지원비 (대한민국 정책브리핑, 2025.8.7)"
     url: "https://www.korea.kr/briefing/policyBriefingView.do?newsId=148953762"
   - title: "내년 4인 가구 기준 중위소득 692만원, 역대 최고 6.7% 인상 (뉴시스, 2026.7.28)"
