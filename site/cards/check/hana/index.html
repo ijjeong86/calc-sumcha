@@ -60,6 +60,19 @@
 .pc-grid ul{margin:0;padding-left:18px}
 @media (max-width:640px){.pc-grid{grid-template-columns:1fr}}
 </style><style>
+.wrap>.post-list{width:100%;min-width:0}
+.spend-guide{border-top:1px solid var(--line);padding-top:18px;line-height:1.7;overflow-wrap:anywhere}
+.spend-guide h2,.spend-guide h3{font-size:1.15rem;margin:0 0 8px}
+.spend-guide h3{margin-top:20px}
+.spend-guide p{margin:7px 0 14px}
+.spend-guide table{width:100%;font-variant-numeric:tabular-nums;table-layout:fixed;border-collapse:collapse}
+.spend-guide th,.spend-guide td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:normal}
+.spend-guide thead th{background:var(--accent-soft)}
+.spend-guide th:first-child{width:18%;text-align:left}
+.spend-guide small{display:block;color:var(--muted);font-weight:400}
+.spend-guide a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:550px){.spend-guide table{font-size:13px}.spend-guide th,.spend-guide td{padding:9px 3px}.spend-guide th:first-child{width:20%}}
+
 #card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 #card-filter[hidden],#travel-row[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
 .cf-head,.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -91,7 +104,7 @@
 <h1>하나카드 체크카드</h1>
 <p class="post-lead">하나카드 체크카드의 할인·적립 혜택, 전월실적 조건, 한 달 사용 예시로 계산한 피킹률과 장단점을 카드사 공식 상품 페이지 기준으로 정리했어요.</p>
 <div class="cat-calcs"><a href="/cards.html">카드 혜택 계산기 — 결제 한 건에 카드별로 얼마?</a></div>
-<nav class="ciss" aria-label="카드사"><a href="/cards/check/">전체 34</a><a href="/cards/check/shinhan/">신한카드 12</a><a href="/cards/check/kb/">KB국민카드 15</a><a href="/cards/check/woori/">우리카드 1</a><a href="/cards/check/hana/" aria-current="page">하나카드 2</a><a href="/cards/check/nh/">NH농협카드 1</a><a href="/cards/check/toss/">토스뱅크 1</a><a href="/cards/check/kakao/">카카오뱅크 1</a><a href="/cards/check/kbank/">케이뱅크 1</a></nav>
+<nav class="ciss" aria-label="카드사"><a href="/cards/check/">전체 39</a><a href="/cards/check/shinhan/">신한카드 12</a><a href="/cards/check/kb/">KB국민카드 15</a><a href="/cards/check/woori/">우리카드 2</a><a href="/cards/check/hana/" aria-current="page">하나카드 2</a><a href="/cards/check/nh/">NH농협카드 2</a><a href="/cards/check/toss/">토스뱅크 2</a><a href="/cards/check/kakao/">카카오뱅크 2</a><a href="/cards/check/kbank/">케이뱅크 2</a></nav>
 <section id="card-filter" hidden aria-label="카드 필터">
   <div class="cf-head"><strong>혜택으로 찾기</strong><input type="search" maxlength="60" placeholder="카드명·카드사 검색" aria-label="카드명·카드사 검색"></div>
   <div class="cf-row"><b>사용처</b><div role="group" aria-label="사용처" data-key="use"></div></div>

@@ -7,7 +7,7 @@
   const pct = n => Number(n.toFixed(4))+'%';
   const short = n => n >= 1e8 && !(n%1e8) ? num(n/1e8)+'억원' : num(n/10000)+'만원';
   const quote = ParkingMath.quote;
-  const query = new URLSearchParams(location.search);
+  const query = new URLSearchParams(location.hash.startsWith("#amount=") ? location.hash.slice(1) : location.search);
   const response = await fetch('/data/parking.json?v=3');
   if (!response.ok) throw Error('data');
   const {date,products:all} = await response.json();
@@ -61,7 +61,7 @@
       const params=new URLSearchParams({amount,days});
       if(id) params.set('id',id);
       checked.forEach(k=>params.append('bonus',k));
-      return (calc?'/parking.html':'/parking-calculator.html')+'?'+params;
+      return (calc?'/parking.html':'/parking-calculator.html')+'#'+params;
     };
     el(calc?'compareLink':'calcLink').href=href();
     for(const b of document.querySelectorAll('.p-chips button')) b.setAttribute('aria-pressed',+b.dataset.value===(b.parentElement.id==='sums'?amount:days));

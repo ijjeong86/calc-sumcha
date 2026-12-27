@@ -18,6 +18,7 @@ export function references(items, date) {
   return `<section class="post-src" id="references"><h2>출처와 기준일</h2><p>본문 자료 기준 ${safe(date)} · 링크를 열면 원문으로 이동합니다.</p>${['법령','공공기관','금융회사','참고 자료'].filter(k=>groups.has(k)).map(k=>`<h3>${k}</h3><ul>${groups.get(k).join('')}</ul>`).join('')}</section>`;
 }
 const pointNames = {
+  'bc-paybooc':'페이북 머니',
   'hana-paymoney-check':'네이버페이 포인트','kb-coupang-wow':'쿠팡캐시','kb-modu-check':'포인트리',
   'shinhan-deep-dream':'마이신한포인트','shinhan-deep-dream-check':'마이신한포인트',
   'hyundai-m':'M포인트','hyundai-zero-edition3-point':'M포인트'
@@ -43,7 +44,7 @@ export function annualTool(c, fee){
   const n=mile ? Number(c.mileage.estimate.replace(/[^\d]/g,'')) : c.picking.benefit;
   const spend=mile?1000000:c.picking.spend;
   if(!Number.isFinite(n)||!Number.isFinite(fee)||n<=0||spend<=0)throw Error('혜택 예시 확인 필요 '+c.slug);
-  const prompt=mile?'마일을 얼마로 평가하면 연회비를 넘길까?':cash?(fee?'몇 달 할인받아야 연회비를 넘길까?':'자주 쓰는 달만 따지면 1년에 얼마일까?'):'쌓은 포인트를 실제로 쓰면 얼마나 남을까?';
+  const prompt=c.slug==='kakao-moim-check'?'매번 300원을 받으면 연간 얼마일까?':mile?'마일을 얼마로 평가하면 연회비를 넘길까?':cash?(fee?'몇 달 할인받아야 연회비를 넘길까?':'자주 쓰는 달만 따지면 1년에 얼마일까?'):'쌓은 포인트를 실제로 쓰면 얼마나 남을까?';
   const value=mile?'':mpoint?'0.666667':'1';
   return `<section class="annual-test" data-amount="${n}" data-unit="${u}">
     <h2>${prompt}</h2>
@@ -51,9 +52,9 @@ export function annualTool(c, fee){
     <div class="annual-fields">
       <label>같은 혜택을 받는 기간<select data-months>${Array.from({length:13},(_,i)=>`<option value="${i}"${i===12?' selected':''}>${i}개월</option>`).join('')}</select></label>
       <label>내 연회비 (원)<input type="number" min="0" max="10000000" step="1" data-fee value="${fee}"></label>
-${cash?'':`<label>${mile?'1마일':'1점'}당 가치 (원)<input data-price type="number" min="0" max="10000" step="any" value="${value}" placeholder="직접 입력"></label>`}
+${cash?'':`<label>${mile?'1마일':u==='페이북 머니'?'1머니':'1점'}당 가치 (원)<input data-price type="number" min="0" max="10000" step="any" value="${value}" placeholder="직접 입력"></label>`}
     </div><output aria-live="polite"></output>
-    <small>기본 연회비는 표시된 본인카드 최저액입니다. ${mpoint?'M포인트는 1.5점당 1 H-Coin 전환 기준으로 시작해요.':mile?'마일 가치는 사용할 항공권과 공제 마일에 맞게 입력하세요.':cash?'':'기본값은 1점당 1원을 가정합니다.'} 월 예시를 선택한 횟수만큼 합산하고 연회비를 한 번 뺍니다. 나머지 달의 혜택은 0으로 보며 연간 한도·일회성 혜택·전월실적은 자동 판정하지 않습니다.</small>
+    <small>기본 연회비는 표시된 본인카드 최저액입니다. ${mpoint?'M포인트는 1.5점당 1 H-Coin 전환 기준으로 시작해요.':mile?'마일 가치는 사용할 항공권과 공제 마일에 맞게 입력하세요.':cash?'':u==='페이북 머니'?'기본값은 1머니당 1원을 가정합니다.':'기본값은 1점당 1원을 가정합니다.'} 월 예시를 선택한 횟수만큼 합산하고 연회비를 한 번 뺍니다. 나머지 달의 혜택은 0으로 보며 연간 한도·일회성 혜택·전월실적은 자동 판정하지 않습니다.</small>
     <noscript>연간 예상 가치는 월 혜택에 사용 개월 수와 단위 가치를 곱하고 연회비를 빼서 구합니다.</noscript></section>`;
 }
 export function cardFaq(c){

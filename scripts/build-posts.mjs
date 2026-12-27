@@ -1,3 +1,4 @@
+import { comparison } from "./issuer-examples.mjs";
 import { annualTool, cardFaq, readingMode, references, reward, pointRows, toolsHead, unit } from "./reader-tools.mjs";
 import { existsSync } from "node:fs";
 // posts 폴더의 글(.md)을 사이트 글 페이지로 바꿔 site/posts/ 에 만들고,
@@ -301,7 +302,7 @@ function pagePost(p, all) {
   let s = head({ title: p.title, desc: p.description || p.title, url, image, extra }) + rails;
   s += `<div class="wrap">\n${nav(catSlug)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › <a href="/posts/${catSlug}/">${esc(p.category)}</a></nav>\n`;
-  s += `<h1>${esc(p.title)}</h1>\n<p class="post-meta">${fmtDate(p.date)} 작성${p.updated ? ` · ${fmtDate(p.updated)} 수정` : ""}${p.exampleUpdated ? ` · ${fmtDate(p.exampleUpdated)} 사례 보강` : ""} · ${mins}분 읽기</p>\n`;
+  s += `<h1>${esc(p.title)}</h1>\n<p class="post-meta"><a href="/about.html#editorial">숨차 · 작성 기준</a> · ${fmtDate(p.date)} 작성${p.updated ? ` · ${fmtDate(p.updated)} 수정` : ""}${p.exampleUpdated ? ` · ${fmtDate(p.exampleUpdated)} 사례 보강` : ""} · ${mins}분 읽기</p>\n`;
   if (sources.length) s += `<p class="evidence">${esc(notice)} <a href="#references">출처 ${sources.length}건 확인</a></p>\n`;
   if (p.lead) s += `<p class="post-lead">${esc(p.lead)}</p>\n`;
   if (Array.isArray(p.summary) && p.summary.length) s += `<section class="post-sum" data-layout="${mode}"><h2 class="sum-h">${heading}</h2><ul>${p.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
@@ -562,6 +563,19 @@ const tbl2 = (head, rows) => `<div class="tablewrap"><table><tr>${head.map(h => 
 const won2 = n => Number(n).toLocaleString("ko-KR") + "원";
 const CARD_FACETS = JSON.parse(await readFile("scripts/card-facets.json","utf8"));
 const FILTER_CSS = `<style>
+.wrap>.post-list{width:100%;min-width:0}
+.spend-guide{border-top:1px solid var(--line);padding-top:18px;line-height:1.7;overflow-wrap:anywhere}
+.spend-guide h2,.spend-guide h3{font-size:1.15rem;margin:0 0 8px}
+.spend-guide h3{margin-top:20px}
+.spend-guide p{margin:7px 0 14px}
+.spend-guide table{width:100%;font-variant-numeric:tabular-nums;table-layout:fixed;border-collapse:collapse}
+.spend-guide th,.spend-guide td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:normal}
+.spend-guide thead th{background:var(--accent-soft)}
+.spend-guide th:first-child{width:18%;text-align:left}
+.spend-guide small{display:block;color:var(--muted);font-weight:400}
+.spend-guide a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:550px){.spend-guide table{font-size:13px}.spend-guide th,.spend-guide td{padding:9px 3px}.spend-guide th:first-child{width:20%}}
+
 #card-filter{margin:18px 0;padding:18px 20px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 #card-filter[hidden],#travel-row[hidden],.cgrid li[hidden],.deal-group[hidden]{display:none!important}
 .cf-head,.cf-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -612,6 +626,7 @@ function pageCardList(t, ikey) {
 
   if (!t) for (const [k, v] of TYPES) { const l = CARD_LIST.filter(c => c.type === k); if (l.length) s += `<section class="deal-group"><h2>${v}</h2><ul class="cgrid">${l.map(cardLi).join("")}</ul></section>\n`; }
   else s += list.length ? `<ul class="cgrid">${list.map(cardLi).join("")}</ul>\n` : `<p class="cards-empty">이 카드사 카드는 곧 올라와요.</p>\n`;
+  if (ikey) s += comparison(t+"/"+ikey,CARD_LIST);
   s += `<p class="post-note">카드별 출처와 기준일은 상세 페이지에 표시하며, 카드 발급(제휴) 링크는 넣지 않아요. 혜택은 카드사 사정으로 바뀔 수 있으니 신청 전 상품설명서를 꼭 확인하세요.</p>\n`;
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
@@ -653,10 +668,10 @@ function pageCard(c) {
   const faq = cardFaq(c), src = c.sources || [];
   const ld = [{ "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description, datePublished: c.date, dateModified: cardRevision(c), author: { "@type": "Person", name: "숨차" }, publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
-  let s = head({ title: c.title, desc: c.description, url, image: `${SITE}/og-cards.png`, extra: CARD_CSS + toolsHead + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
+  let s = head({ title: c.title, desc: c.description, url, image: c.plate?.startsWith("/") ? SITE+c.plate : SITE+"/og-cards.png", extra: CARD_CSS + toolsHead + `<script type="application/ld+json">${JSON.stringify(ld)}</script>` }) + rails;
   s += `<div class="wrap">\n${headerFor(`/cards/${c.type}/${c.ikey}/`)}\n<main class="post">\n`;
   s += `<nav class="crumb" aria-label="위치"><a href="/cards/">카드 모음</a> › <a href="/cards/${c.type}/">${tn}</a> › <a href="/cards/${c.type}/${c.ikey}/">${esc(i.name)}</a></nav>\n`;
-  s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta">${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · <a href="#references">자료 기준 ${fmtDate(c.checked || c.updated || c.date)} · 출처 ${src.length}건</a></p>\n`;
+  s += `<h1>${esc(c.title)}</h1>\n<p class="post-meta"><a href="/about.html#editorial">숨차 · 작성 기준</a> · ${fmtDate(c.date)} 작성${c.updated && c.updated !== c.date ? ` · ${fmtDate(c.updated)} 수정` : ""} · <a href="#references">자료 기준 ${fmtDate(c.checked || c.updated || c.date)} · 출처 ${src.length}건</a></p>\n`;
   s += `<p class="annual-fee">${annualFee(c)}</p>\n`;
   s += `<div class="chero">${cardVis(c, true)}</div>\n${c.plate ? `<p class="ccredit">카드 이미지: ${esc(i.name)} 공식 홈페이지 · 실제 발급 디자인은 선택에 따라 다를 수 있어요</p>\n` : ""}`;
 
