@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 // posts 폴더의 글(.md)을 사이트 글 페이지로 바꿔 site/posts/ 에 만들고,
 // 글 목록(site/posts/index.html)과 사이트맵(site/sitemap.xml)을 새로 만듭니다.
 // GitHub Actions가 사이트를 올릴 때마다 실행해요.
-import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
+import { readFile, writeFile, readdir, mkdir, unlink } from "node:fs/promises";
 
 // ---------- 외부 패키지 없이 쓰는 간단한 YAML · 마크다운 변환기 ----------
 function unq(v) {
@@ -82,7 +82,7 @@ function mdToHtml(md, onH2) {
 const SITE = "https://calc-sumcha.com";
 // 분류: 이름 → 주소(/posts/주소/), 소개, 관련 계산기
 const CAT_INFO = [
-  { name: "세금·연금", key: "tax", desc: "연말정산, 부가세, 자동차세, 퇴직연금처럼 해마다 바뀌는 세금과 연금 제도를 내 돈 기준으로 정리했어요.", calcs: [["/yearend.html", "연말정산 계산기"], ["/vat.html", "부가세 계산기"], ["/severance.html", "퇴직금 계산기"]] },
+  { name: "세금·연금", key: "tax", desc: "연말정산, 부가세, 자동차세, 퇴직연금처럼 해마다 바뀌는 세금과 연금 제도를 내 돈 기준으로 정리했어요.", calcs: [["/yearend.html", "연말정산 계산기"], ["/guide.html", "연말정산 공제 가이드"], ["/vat.html", "부가세 계산기"], ["/severance.html", "퇴직금 계산기"]] },
   { name: "월급·직장", key: "work", desc: "최저임금, 주휴수당, 퇴직금, 실업급여처럼 직장인과 알바가 꼭 알아야 할 월급 이야기를 모았어요.", calcs: [["/salary.html", "연봉 실수령액 계산기"], ["/insurance.html", "4대보험 계산기"], ["/freelance.html", "3.3% 계산기"], ["/hourly.html", "시급·주휴수당 계산기"], ["/unemployment.html", "실업급여 계산기"]] },
   { name: "대출·부동산", key: "home", desc: "대출 규제, 금리, 전월세, 중개수수료처럼 집과 대출에 관한 제도를 계산 예시와 함께 정리했어요.", calcs: [["/loan.html", "대출 이자 계산기"]] },
   { name: "예적금·투자", key: "money", desc: "예금·적금 금리, 복리, 절세 계좌까지 돈을 모으고 불리는 방법을 숫자로 비교했어요.", calcs: [["/parking.html", "파킹통장 비교"], ["/parking-calculator.html", "파킹통장 이자 계산기"], ["/savings.html", "예금·적금 이자 계산기"], ["/compound.html", "복리 계산기"]] },
@@ -101,12 +101,23 @@ const ISS = [
   ["kbank", "케이뱅크", "#3a3fd9", "#1d1f8a", "#fff"], ["post", "우체국", "#e8483d", "#a52018", "#fff"], ["etc", "기타", "#6b7a72", "#3c4741", "#fff"]];
 const ISSM = Object.fromEntries(ISS.map(x => [x[0], { key: x[0], name: x[1], c1: x[2], c2: x[3], ink: x[4] }]));
 const CARD_LIST = [];
+const draftCards = new Set();
 try {
   for (const n of (await readdir("cards")).filter(n => n.endsWith(".json")).sort()) {
-    try { const c = JSON.parse(await readFile(`cards/${n}`, "utf8")); if (!ISSM[c.ikey]) c.ikey = "etc"; if (c.draft !== true) CARD_LIST.push(c); }
+    try { const c = JSON.parse(await readFile(`cards/${n}`, "utf8")); if (!ISSM[c.ikey]) c.ikey = "etc"; if (c.draft !== true) CARD_LIST.push(c);
+      else if (/^[a-z0-9-]+$/.test(c.slug) && n === c.slug + ".json") draftCards.add(c.slug); }
     catch (e) { console.error("카드 건너뜀:", n, e.message); }
   }
 } catch { /* cards 폴더 없음 */ }
+// 공개 후 초안으로 되돌린 카드의 이전 생성물만 배포 대상에서 제거합니다.
+for (const slug of draftCards) {
+  const path = `site/cards/${slug}.html`;
+  if (!existsSync(path) || CARD_LIST.some(c => c.slug === slug)) continue;
+  const html = await readFile(path, "utf8");
+  if (!html.includes(`rel="canonical" href="https://calc-sumcha.com/cards/${slug}.html"`) ||
+      !html.includes('<article class="post-body">')) throw Error(`초안의 기존 파일 확인 필요: ${path}`);
+  await unlink(path);
+}
 CARD_LIST.sort((a, b) => ISS.findIndex(x => x[0] === a.ikey) - ISS.findIndex(x => x[0] === b.ikey) || a.name.localeCompare(b.name, "ko"));
 const TYPES = [["credit", "신용카드"], ["check", "체크카드"]];
 // 사이트 공통 메뉴. 시즌 링크는 season.mjs가 관리합니다.

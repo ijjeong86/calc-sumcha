@@ -19,7 +19,7 @@
 <main class="park" data-mode="parking">
 <nav class="p-tabs" aria-label="파킹통장"><a href="/parking.html" id="compareLink">상품 비교</a><a id="calcLink" href="/parking-calculator.html">이자 계산기</a></nav>
 <h1>파킹통장 금리 비교</h1><p>보유 금액에 맞춰 은행별 구간금리와 세후 이자를 비교해 보세요.</p>
-<p id="scope"></p><div class="p-wrap">
+<p id="scope">금융회사별 금리 구간과 우대조건을 반영해 일반과세 기준으로 비교합니다.</p><div class="p-wrap">
 <section class="p-pane" aria-label="계산 조건">
 <div class="p-line"><strong>예치금액</strong><button id="clear">초기화</button></div>
 <label class="p-money"><input aria-label="예치금액 원" id="amount" value="10,000,000" inputmode="numeric" maxlength="18">원</label>
@@ -46,6 +46,7 @@
 </div></div>
 <section class="p-method"><h2>계산 기준과 유의사항</h2>
 
+<p><a href="/posts/parking-account-vs-cma-vs-deposit.html">파킹통장·CMA·정기예금의 차이 보기 →</a></p>
 <p>일별 잔액이 일정하다고 가정하고 구간마다 원금 × 세전 연 금리 × 예치일 ÷ 365를 합산해요. 일반과세 15.4%를 뺀 예상 순이자를 원 단위로 반올림합니다. 한 달은 30일, 1년은 365일이에요.</p>
 <p>기본금리는 우대 전, 적용금리는 선택한 우대 반영 후의 잔액 가중평균이에요. 최고금리는 모든 조건을 충족했을 때 가장 높은 구간의 연 금리로, 전체 금액에 적용되지 않을 수 있어요.</p>
 <p>우대는 첫해 기준으로 계산하며 단기 우대는 명시한 기간까지만 적용합니다. 지급 주기는 정기 지급 기준입니다. 이자 재예치, 결산일, 세금 절사·소액부징수, 우대 개시일, 금리 변경에 따라 실제 입금액과 순위는 달라질 수 있어요.</p>
