@@ -3,6 +3,7 @@ title: "전월세 안심신탁 신청 조건: 보증금을 HUG가 맡아 준다?
 description: "11월 4일 첫 임대인 모집을 시작한 전월세 안심신탁의 구조와 대상 주택 조건, 세입자·집주인이 각각 얻는 것, 신청 절차와 아직 확정되지 않은 부분을 정리했어요."
 category: "대출·부동산"
 date: 2026-11-21
+exampleUpdated: 2026-12-28
 slug: jeonse-safe-trust-hug
 image: "/img/posts/jeonse-safe-trust-hug.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261120_194956_bd721eb8-6743-4e21-a333-7c11db2ae601.png"
@@ -104,3 +105,9 @@ sources:
 일반 전세로 계약한다면 보증금을 지키는 방법을 먼저 챙겨야 해요. 피해를 입었을 때 받을 수 있는 지원은 [전세사기 최소보장제 글](/posts/jeonse-fraud-minimum-guarantee.html)에 정리했어요.
 
 > 이 글은 2026년 11월 4일 첫 모집 공고 기준이에요. 계약 기간, 보증부 월세형의 세부 비율 같은 조건은 HUG 안심전세포털의 모집공고문에서 최종 확인하세요.
+
+## 계약서와 입금 안내의 수취인이 다르면
+
+신탁 계약서에는 수탁기관이 적혀 있는데 문자로 개인 명의 계좌를 받았다면 송금부터 하지 마세요. 계약서의 부동산 주소와 신탁 범위, 입금 권한을 대조한 뒤 기관 공식 홈페이지의 대표번호로 입금처와 만기 반환 절차를 각각 확인하세요.
+
+[보증보험 사전심사도 확인하기](/posts/jeonse-guarantee-pre-screening.html)

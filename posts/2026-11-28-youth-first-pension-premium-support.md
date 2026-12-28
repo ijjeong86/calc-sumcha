@@ -3,6 +3,7 @@ title: "청년 생애 첫 국민연금 보험료 지원 신청: 2009년생 4만 
 description: "2027년 1월부터 18세가 되는 청년의 첫 국민연금 보험료 1개월분을 나라가 대신 내 줘요. 대상(2009년생부터), 지원 금액, 사전신청 방법과 부모 대리신청, 추납으로 가입기간을 늘리는 원리, 주의할 점을 정리했어요."
 category: "지원금·혜택"
 date: 2026-11-28
+exampleUpdated: 2026-12-28
 slug: youth-first-pension-premium-support
 image: "/img/posts/youth-first-pension-premium-support.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261127_194655_34b5a622-a0ad-4641-a52f-efc99cf7a18c.png"
@@ -97,3 +98,9 @@ sources:
 - 다른 지원 제도와 중복으로 받을 수 있어요.
 
 함께 챙길 2027년 청년 지원은 [청년월세 지원 2027](/posts/youth-monthly-rent-support-2027.html)과 [청년미래적금 조건 총정리](/posts/youth-future-savings.html)에서 볼 수 있어요.
+
+## 첫 급여명세서에서 확인할 두 가지
+
+입사월 급여에 연금 공제액이 보이지 않으면 곧바로 지원받았다고 판단하지 마세요. 국민연금 가입 이력에서 자격 취득월을 확인하고 회사 급여 담당자에게 어느 달 보험료가 이번 급여에 반영됐는지 물어보세요. 지원 처리 내역과 급여 공제는 각각 따로 확인할 수 있어요.
+
+[실업크레딧도 확인하기](/posts/unemployment-credit-national-pension.html)

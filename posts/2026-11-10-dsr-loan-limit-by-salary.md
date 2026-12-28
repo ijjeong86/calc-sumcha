@@ -3,6 +3,7 @@ title: "DSR 계산법: 연봉 5천만원이면 주담대 얼마까지? 스트레
 description: "DSR은 1년 동안 갚는 대출 원금과 이자가 연소득의 몇 %인지 보는 규제예요. 계산법, 스트레스 금리가 한도를 줄이는 원리, 연봉별 대출 한도 예시를 정리했어요."
 category: "대출·부동산"
 date: 2026-11-10
+exampleUpdated: 2026-12-28
 slug: dsr-loan-limit-by-salary
 image: "/img/posts/dsr-loan-limit-by-salary.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261110_080337_4c4ba5b8-91ad-42da-bda4-ee0b92b2366f.png"
@@ -77,3 +78,9 @@ DSR은 Debt Service Ratio, 우리말로 **총부채원리금상환비율**이에
 ## 5. 정부가 DSR을 자주 바꾸는 이유
 
 가계부채가 빠르게 늘거나 집값이 오르면 정부는 스트레스 금리를 올리거나 적용 범위를 넓혀 대출을 조여요. 반대로 경기가 나쁘면 일부 지역이나 대출 종류에 완화를 적용해요. 대출 계획이 있다면 **실행 시점의 규제**를 꼭 확인하세요.
+
+## 기존 대출 한 건이 남아 있다면
+
+인정 연소득 5천만원, 가정한 상한 40%라면 연간 원리금 예산은 2천만원입니다. 기존 대출에서 연 600만원을 이미 쓴다면 남는 예산은 연 1,400만원, 월평균 약 116만7천원입니다. 이 금액은 빌릴 수 있는 원금이 아니며 실제 심사에는 대출별 산정 만기와 적용금리가 필요해요.
+
+[스트레스 DSR도 확인하기](/posts/stress-dsr-non-capital-mortgage-2027.html)

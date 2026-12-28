@@ -3,6 +3,7 @@ title: "2027 기준중위소득 6.7% 인상: 4인 가구 692만원, 생계급여
 description: "2027년 기준중위소득이 역대 최고인 6.7% 올라 4인 가구 692만 9,885원이 됐어요. 생계·의료·주거·교육급여 가구원수별 선정기준, 생계급여 최대 금액, 주거급여·교육활동지원비와 신청 방법을 정리했어요."
 category: "지원금·혜택"
 date: 2026-11-14
+exampleUpdated: 2026-12-28
 slug: median-income-2027-basic-livelihood
 image: "/img/posts/median-income-2027-basic-livelihood.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261113_194849_703baa85-72fd-4ba0-b6b6-fc6e27429c9a.png"
@@ -100,3 +101,9 @@ sources:
 올해 기준으로 대상이 아니었더라도 2027년 기준이 올라 새로 선정될 수 있어요. 수급 자격이 생기면 겨울 난방비를 돕는 [에너지바우처](/posts/energy-voucher-winter-2026.html)와 연 15만원 [문화누리카드](/posts/culture-nuri-card-2026.html)도 함께 챙길 수 있어요.
 
 정부는 올해 안에 나올 '제4차 기초생활보장 종합계획'에서 부양의무자 기준 등 제도 개편을 함께 검토하겠다고 밝혔어요. 구체적인 내용은 계획이 확정된 뒤 정리할게요.
+
+## 가구원 수가 달라질 때 기준표 보는 순서
+
+어떤 사업의 소득 기준이 중위소득 60%이고 가상의 기준액이 500만원이라면 비교선은 월 300만원이에요. 가족이 한 명 늘면 300만원에 일정액을 더하는 대신 새 가구 규모의 기준액부터 다시 찾아야 해요. 해당 사업이 가구원을 어떻게 정하는지도 확인하세요.
+
+[기초연금도 확인하기](/posts/basic-pension-2027-reform.html)

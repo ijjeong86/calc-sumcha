@@ -3,6 +3,7 @@ title: "하이브리드 개소세 감면 12월 31일 종료: 1월에 출고되�
 description: "하이브리드차 개별소비세 감면(최대 70만원)이 2026년 12월 31일 출고분까지만 적용될 예정이에요. 감면이 끝나면 오르는 차값 약 100만원의 계산, 전기·수소차 감면 축소, 계약일이 아닌 출고일 기준 등 연말 신차 구매 전 확인할 점을 정리했어요."
 category: "경제 이슈"
 date: 2026-11-28
+exampleUpdated: 2026-12-28
 slug: hybrid-car-tax-cut-ends-2026
 image: "/img/posts/hybrid-car-tax-cut-ends-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261127_194655_07b8c4cc-f3ae-450f-89d8-eb6fa88faf45.png"
@@ -104,3 +105,7 @@ sources:
 ## 5. 계산기로 총비용 확인하기
 
 신차 구매 비용 계산기에 2027년에 오른 차값(약 100만원 더한 가격)을 넣으면 취득세·공채·부대비용까지 포함한 총비용을 볼 수 있어요. 차 유지비 부담을 줄이는 방법은 [자동차세 연납 2027](/posts/car-tax-annual-payment-2027.html)과 [유류세 인하 2027년 1월까지 연장](/posts/fuel-tax-cut-extension-jan-2027.html)에 정리해 뒀어요.
+
+## 출고일이 바뀌었을 때 견적서 대조하기
+
+같은 트림과 옵션으로 받은 두 견적의 총액 차이가 90만원인데 판매사 할인이 40만원 줄었다면, 나머지 50만원이 어떤 항목에서 생겼는지 확인해야 해요. 차량 가격, 세금, 탁송비를 줄별로 비교하고 적용 시점은 계약서와 판매사 서면 답변으로 남기세요.

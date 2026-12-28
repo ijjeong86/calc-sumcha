@@ -4,6 +4,7 @@ description: "아고다 할인코드, 카드사 제휴 할인, VIP 등급 특가
 category: "할인·쿠폰"
 group: "여행"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: agoda-discount-guide
 image: "/img/posts/agoda-discount-guide.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_124108_5902369f-2de5-4993-80c4-ac3061521329.png"
@@ -107,3 +108,7 @@ sources:
 | 카드사 이벤트 | 전용 링크로 들어가야 적용 |
 
 여행 전에 환전도 해야 한다면 [환전 계산기](/exchange.html)로 은행별 우대율을 비교해 보세요. 숙소 말고 항공권까지 한 번에 예약한다면 [트립닷컴 할인 받는 법](/posts/tripcom-discount-guide.html)도 같이 보면 좋아요.
+
+## 호텔 예약의 무료 취소 옵션은 얼마짜리인가요
+
+환불 불가 객실이 18만원, 같은 조건의 무료 취소 객실이 20만원이면 일정 변경에 대비해 더 내는 금액은 2만원입니다. 무료 취소 기한이 현지 시각인지 먼저 확인하고, 금액은 세금과 현장 결제 비용을 모두 더한 뒤 비교하세요.

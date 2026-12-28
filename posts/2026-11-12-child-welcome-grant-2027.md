@@ -4,6 +4,7 @@ description: "2026년 12월 2일 국회를 통과한 2027년 예산으로 아이
 category: "지원금·혜택"
 date: 2026-11-12
 updated: 2026-12-08
+exampleUpdated: 2026-12-28
 slug: child-welcome-grant-2027
 image: "/img/posts/child-welcome-grant-2027.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261111_194132_59904f0b-466a-440a-99f7-003d05d3c41a.png"
@@ -98,3 +99,9 @@ sources:
 > 이 글은 2026년 12월 3일 국회 예산 확정 보도 기준이에요. 우대지역 명단과 신청 방법은 공식 발표 전이에요.
 
 저소득 가구라면 [근로장려금 2027 신청 조건](/posts/earned-income-tax-credit-2027.html)과 [에너지바우처 동절기 신청](/posts/energy-voucher-winter-2026.html)도 함께 확인해 보세요.
+
+## 일시금과 매월 받는 돈을 나눠 적기
+
+예를 들어 한 번 받는 100만원과 매달 10만원을 첫해에 여섯 번 받는다면 합계는 160만원입니다. 다음 해에도 100만원이 반복되는 것으로 예산을 짜지 마세요. 실제 사업명, 출생일 기준, 지급 수단을 구분하고 아직 확정되지 않은 지원은 따로 표시하세요.
+
+[아동수당도 확인하기](/posts/welfare-auto-payment-2027.html)

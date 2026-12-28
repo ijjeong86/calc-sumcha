@@ -3,6 +3,7 @@ title: "신생아 특례대출 조건 2026: 맞벌이 소득 2억까지 된다? 
 description: "출산 2년 이내 가구가 받는 신생아 특례 디딤돌(구입)·버팀목(전세) 대출의 소득·자산·주택 조건, 2025년 6월 줄어든 한도, LTV 계산 예시, 추가 출산 때 늘어나는 특례 기간과 신청 순서를 정리했어요."
 category: "대출·부동산"
 date: 2026-11-23
+exampleUpdated: 2026-12-28
 slug: newborn-special-loan-conditions-2026
 image: "/img/posts/newborn-special-loan-conditions-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261122_194913_edf8456b-0940-4dc6-8d33-65d0ef68b587.png"
@@ -133,3 +134,9 @@ sources:
 - **둘째를 계획 중인 집**: 추가 출산 때 특례 기간이 늘어나서, 이미 신생아 특례를 쓰고 있어도 혜택이 이어져요
 
 > 이 글은 2026년 11월 23일 기준이에요. 금리와 순자산 기준은 매년·수시로 바뀌니, 신청 전 주택도시기금 기금e든든과 수탁은행에서 최종 조건을 확인하세요.
+
+## 우대기간이 끝난 뒤의 월 부담
+
+잔액이 2억원일 때 적용금리가 1%p 높아진다고 가정하면 첫 달 이자 차이는 약 16만7천원입니다. 우대 종료 때는 원금이 일부 줄어 있을 수 있으니 상환 예정표에서 그 달의 잔액을 찾아 넣으세요. 구입자금과 전세자금 공고의 적용 조건도 따로 확인하세요.
+
+[스트레스 DSR도 확인하기](/posts/stress-dsr-non-capital-mortgage-2027.html)

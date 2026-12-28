@@ -3,6 +3,7 @@ title: "전세사기 최소보장제 신청: 보증금 1억 날렸다면 얼마 
 description: "2026년 11월 13일부터 전세사기 피해자에게 보증금의 3분의 1까지 회복을 보장하는 최소보장제가 시행됐어요. 대상, 지원금 계산식과 예시, LH 신청 방법·기한, 신탁사기 선지급까지 정리했어요."
 category: "대출·부동산"
 date: 2026-11-18
+exampleUpdated: 2026-12-28
 slug: jeonse-fraud-minimum-guarantee
 image: "/img/posts/jeonse-fraud-minimum-guarantee.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261117_194816_60494441-f248-4312-9416-9acae1a0ce30.png"
@@ -96,3 +97,9 @@ sources:
 전세사기 피해 주택은 다세대(28.3%), 오피스텔(21.0%), 다가구(18.8%) 순으로 많고 아파트는 13.3%였어요. 계약 전에는 등기부등본의 근저당·신탁 여부, 집주인의 세금 체납, 전세가율을 꼭 확인하고, 전세보증금 반환보증 가입이 되는 집인지 보세요.
 
 계약할 때 드는 중개수수료는 [부동산 중개수수료 계산 글](/posts/real-estate-brokerage-fee.html), 비거주 집주인 전세대출 규제는 [비거주 1주택자 전세대출 금지 글](/posts/non-resident-homeowner-jeonse-loan-2027.html)을 참고하세요.
+
+## 보증금에서 이미 돌려받은 돈을 빼는 순서
+
+보증금 1억원, 실제 배당 입금 4천만원, 별도 반환금 1천만원이라면 미회수액은 5천만원이에요. 배당표와 통장에 같은 돈이 한 번씩 보인다고 두 번 빼지 마세요. 이 숫자는 내 손실을 확인하는 출발점이고 제도상 지급액과는 다를 수 있어요.
+
+[안심신탁도 확인하기](/posts/jeonse-safe-trust-hug.html)

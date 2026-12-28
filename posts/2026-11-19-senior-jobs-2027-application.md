@@ -4,6 +4,7 @@ description: "2027년 노인일자리는 국회 예산 심의에서 12만 개가
 category: "지원금·혜택"
 date: 2026-11-19
 updated: 2026-12-25
+exampleUpdated: 2026-12-28
 slug: senior-jobs-2027-application
 image: "/img/posts/senior-jobs-2027-application.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261118_194417_f9166e5f-ca61-4ea4-8054-c278fb2cd6a9.png"
@@ -96,3 +97,9 @@ sources:
 - **결원은 수시로 나요**: 1년 단위 사업이라 중간에 그만두는 참여자가 생기면 대기자 순으로 연락해요. 대기 신청은 빠를수록 유리해요
 - **기초연금과 함께 받기**: 공익활동형은 기초연금 수급자가 대상이라 함께 받는 게 일반적이에요. 2027년 기초연금 개편 내용은 [기초연금 2027 개편 글](/posts/basic-pension-2027-reform.html)에 정리했어요
 - **문의처**: 주소지 주민센터나 지역 시니어클럽·노인복지관에서 우리 동네 사업과 모집 일정을 안내받을 수 있어요
+
+## 선발 연락을 받은 뒤 비교할 시간
+
+같은 월 30시간 활동이라도 3시간씩 열 번 나가면 왕복 1시간 기준 이동에 10시간이 들어요. 2시간씩 열다섯 번 나가면 이동은 15시간이에요. 배치 장소와 하루 활동 시간을 물어본 뒤 다른 일정을 조정하세요. 대기 통보라면 추가 선발 연락 방식도 확인해 두세요.
+
+[출생연도별 수령 나이도 확인하기](/posts/national-pension-age-by-birth-year.html)

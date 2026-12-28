@@ -3,6 +3,7 @@ title: "청년 근속인센티브 신청 방법 2026: 지방 취업하면 2년 �
 description: "청년일자리도약장려금 비수도권 유형에 참여한 회사에 정규직으로 입사한 청년은 본인 명의로 2년간 최대 720만원을 받아요. 지역별 금액, 청년 요건, 회차별 신청 기한과 서류, 2027년 정부안을 정리했어요."
 category: "지원금·혜택"
 date: 2026-11-21
+exampleUpdated: 2026-12-28
 slug: youth-job-retention-incentive-2026
 image: "/img/posts/youth-job-retention-incentive-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261120_194955_a166316a-c64e-45de-bc6b-8561013eea46.png"
@@ -127,3 +128,9 @@ sources:
 2027년 기준은 2027년에 채용된 청년부터 적용될 가능성이 커요. **2026년에 입사한 청년은 2026년 지침(최대 720만원)을 따르는 게 원칙**이라, 내년 확대를 기다리며 입사를 미루는 건 손해일 수 있어요.
 
 지방 중소기업에 다니는 청년이라면 정부 기여금이 붙는 [청년미래적금](/posts/youth-future-savings.html)도 함께 챙겨 보세요. 부모님과 따로 사는 무주택 청년은 [청년월세 지원 2027 정부안](/posts/youth-monthly-rent-support-2027.html)도 확인해 볼 만해요.
+
+## 첫 출근일과 지원 기준일을 구분하기
+
+입사일이 3월 4일이고 사업 참여가 처리된 날이 4월 1일이라면 어느 날짜부터 근속을 세는지에 따라 준비할 달력이 달라져요. 회사의 참여 승인 내역과 본인의 고용보험 이력을 나란히 놓고, 공고의 기준일과 신청 가능 기간을 담당자에게 확인하세요.
+
+[내일배움카드도 확인하기](/posts/naeil-learning-card-application-2026.html)

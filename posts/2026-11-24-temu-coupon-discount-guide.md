@@ -4,6 +4,7 @@ description: "테무(Temu) 신규 가입 쿠폰팩, 기존 회원 쿠폰, 장바
 category: "할인·쿠폰"
 group: "해외직구"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: temu-coupon-discount-guide
 image: "/img/posts/temu-coupon-discount-guide.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_122435_e78d8a89-da7a-4705-aa05-8c87ba737a02.png"
@@ -106,3 +107,7 @@ sources:
 | 해외 발송인지 국내 출고인지 | 상품 페이지 배송 정보에서 확인 |
 
 내 장바구니 금액을 원화 그대로 넣으면 면세인지, 세금이 얼마인지 아래 계산기에서 바로 확인할 수 있어요. 알리익스프레스도 함께 쓴다면 [알리익스프레스 할인 받는 법](/posts/aliexpress-discount-coupon-guide.html)도 확인해 보세요.
+
+## 쿠폰팩을 주문별로 다시 계산하기
+
+3만원 이상 주문 시 5천원, 7만원 이상 주문 시 1만원 쿠폰을 각각 한 번씩 준다고 가정해요. 4만원짜리 한 건만 살 계획이면 당장 쓸 수 있는 금액은 5천원입니다. 다음 주문의 최소금액과 만료일을 먼저 적으면 쿠폰팩 액면가와 실제 절약액을 구분할 수 있어요.

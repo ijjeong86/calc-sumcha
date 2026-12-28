@@ -3,6 +3,7 @@ title: "단기 육아휴직 1~2주 신청법: 방학·아이 아플 때 일주�
 description: "2026년 8월 20일부터 8세 이하 자녀를 둔 근로자는 1년에 한 번 1주 또는 2주 단위로 육아휴직을 쓸 수 있어요. 대상, 사유, 급여, 기존 육아휴직 기간과의 관계, 회사가 시기를 바꿀 수 있는 경우를 정리했어요."
 category: "월급·직장"
 date: 2026-11-12
+exampleUpdated: 2026-12-28
 slug: short-term-parental-leave
 image: "/img/posts/short-term-parental-leave.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261111_194130_f8cc20b8-df7a-4f40-815a-6162a2e6606e.png"
@@ -91,3 +92,9 @@ sources:
 | 2026.11.27 | 난임치료휴가 급여 | 유급 기간 최초 2일 → **4일** |
 
 육아휴직 기간은 근속기간에 포함돼요. 그래서 휴직을 써도 퇴직금 계산에서 근속연수가 줄지 않아요. 퇴직금이 어떻게 계산되는지는 [퇴직금 계산 방법 2026](/posts/severance-pay-calculation-2026.html)에서 확인해 보세요.
+
+## 짧은 휴직이 필요한 날짜 세기
+
+월요일부터 다음 주 금요일까지는 달력으로 12일이고 주말을 빼면 평일 10일입니다. 휴직 신청 단위와 급여 산정에 쓰는 기간이 같다고 가정하지 말고, 신청서의 시작·종료일과 회사의 복귀 예정일을 나란히 확인하세요.
+
+[육아휴직 급여도 확인하기](/posts/parental-leave-pay-2026.html)

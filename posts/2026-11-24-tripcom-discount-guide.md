@@ -4,6 +4,7 @@ description: "트립닷컴 카드 할인(삼성 VISA 호텔 15%·항공 10%, 신
 category: "할인·쿠폰"
 group: "여행"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: tripcom-discount-guide
 image: "/img/posts/tripcom-discount-guide.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_124112_907a8eb3-43e4-4d0b-8a53-ba32a5ff49fd.png"
@@ -132,3 +133,7 @@ sources:
 | 현장 결제 시 통화 | 원화 결제(DCC)는 수수료가 더 붙어요 |
 
 숙소를 여러 곳에서 비교한다면 [아고다 할인 받는 법](/posts/agoda-discount-guide.html)도 같이 보세요. 해외에서 카드 쓸 때 붙는 수수료는 [해외결제 수수료 아끼는 법](/posts/overseas-card-fee-dcc-travel-card.html)에 정리했어요.
+
+## 카드 할인과 환불 수수료를 한 번에 보기
+
+항공권 40만원에 8% 할인이어도 최대 할인액이 2만원이라면 실제 결제액은 38만원이에요. 동일 운임의 다른 판매처가 39만원이면 차이는 1만원입니다. 일정 변경 수수료와 위탁수하물 비용 차이가 이보다 큰지 확인하세요.

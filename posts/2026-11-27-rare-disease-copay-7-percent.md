@@ -3,6 +3,7 @@ title: "산정특례 희귀질환·중증난치질환 본인부담 10%→7%: 12�
 description: "산정특례에 등록된 희귀·중증난치질환자의 건강보험 본인부담률이 10%에서 7%로, 2028년 상반기에는 5%로 단계적으로 낮아져요. 적용 시점, 대상, 빠지는 비용, 재등록 간소화까지 보건복지부 발표를 기준으로 정리했어요."
 category: "지원금·혜택"
 date: 2026-11-27
+exampleUpdated: 2026-12-28
 slug: rare-disease-copay-7-percent
 updated: 2026-11-27
 image: "/img/posts/rare-disease-copay-7-percent.jpg"
@@ -99,3 +100,9 @@ sources:
 - **12월 진료 영수증 확인**: 12월 1일 이후 진료분부터 본인부담률이 7%로 찍히는지 확인해요.
 
 갑작스러운 질병·실직으로 생계가 어렵다면 [긴급복지지원 글](/posts/emergency-welfare-support-winter-2026.html)도 함께 확인해 보세요. 연말정산에서 돌려받는 의료비는 [의료비 세액공제 글](/posts/medical-expense-tax-credit.html)에 정리했어요.
+
+## 병원비 총액에 비율을 곱하면 안 되는 이유
+
+가령 적용 대상 금액이 20만원이고 별도 비급여가 8만원이라면 두 금액을 분리하세요. 예시 부담률을 7%로 놓으면 20만원의 7%는 1만4천원이고, 비급여까지 더한 예시 부담액은 9만4천원입니다. 실제 적용 범위와 시작일은 병원 원무과에 확인하세요.
+
+[건강검진 기한도 확인하기](/posts/employee-health-checkup-deadline-2026.html)

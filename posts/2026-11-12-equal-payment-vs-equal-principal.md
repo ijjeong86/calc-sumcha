@@ -3,6 +3,7 @@ title: "원리금균등상환 vs 원금균등상환: 3억 30년 대출, 총이�
 description: "주택담보대출 상환방식을 원리금균등, 원금균등, 만기일시로 고를 때 월 상환액과 총이자가 어떻게 달라지는지 3억원·연 4%·30년 예시로 계산했어요. 어떤 사람에게 어떤 방식이 맞는지도 정리했어요."
 category: "대출·부동산"
 date: 2026-11-12
+exampleUpdated: 2026-12-28
 slug: equal-payment-vs-equal-principal
 image: "/img/posts/equal-payment-vs-equal-principal.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261111_194129_a876ff7d-e4a7-4619-bc8c-722df6606f61.png"
@@ -28,8 +29,8 @@ sources:
     url: "https://fine.fss.or.kr"
   - title: "은행연합회 소비자포털 — 대출금리 비교공시"
     url: "https://portal.kfb.or.kr"
-  - title: "보금자리론 상품설명서 5쪽 — 상환방법 비교 (한국주택금융공사 PDF)"
-    url: "https://corp.hf.go.kr/cms/etcResourceDown.do?key=%24cms%24AwRg+sBsEExjlgBYRIHQAcAmAzIA&site=%24cms%24NYeyA#page=5"
+  - title: "원금만기·원금균등·원리금균등상환 비교 계산기 (우리은행)"
+    url: "https://svc.wooribank.com/svc/Dream?cc=c006244%3Ac006294&withyou=CMBBS0086"
 ---
 
 상환방식은 대출 원금과 이자를 **언제, 얼마씩** 갚을지 정하는 규칙이에요. 금리가 같아도 원금이 줄어드는 속도가 다르면 이자 총액이 달라져요. 이자는 늘 **남아 있는 원금**에만 붙기 때문이에요.
@@ -88,3 +89,9 @@ sources:
 | DSR 한도가 빠듯하다 | 원리금균등 | 초기 원리금이 작아 한도에 유리해요 |
 
 DSR이 한도를 어떻게 정하는지는 [DSR 계산법: 연봉 5천만원이면 주담대 얼마까지](/posts/dsr-loan-limit-by-salary.html)를 함께 보세요. 실제 금리와 기간을 넣어 보면 매달 얼마를 내야 하는지 바로 비교할 수 있어요.
+
+## 첫 달에 준비할 돈이 얼마나 다른가요
+
+1,200만원을 12개월, 연 6%로 빌리고 월 이율을 0.5%로 가정해요. 원금균등 첫 달은 원금 100만원과 이자 6만원, 마지막 달은 100만5천원입니다. 원리금균등은 월 약 103만3천원이에요. 총이자보다 첫 달 예산이 빠듯할 때는 첫 납부액부터 비교하세요.
+
+[중도상환 방식도 확인하기](/posts/mortgage-prepay-shorten-term-vs-lower-payment.html)

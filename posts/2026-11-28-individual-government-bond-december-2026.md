@@ -4,6 +4,7 @@ description: "2026년 12월 개인투자용 국채는 신규 발행 없이 중�
 updated: 2026-12-17
 category: "예적금·투자"
 date: 2026-11-28
+exampleUpdated: 2026-12-28
 slug: individual-government-bond-december-2026
 image: "/img/posts/individual-government-bond-december-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261127_194656_756448f0-217c-4d55-8784-4abd248c3cf3.png"
@@ -102,3 +103,9 @@ sources:
 - 12월 중도환매 신청액·배정 결과는 재정경제부 국채 통계(개인투자용 국채 중도환매 결과)에 지급일 무렵 올라와요. 11월 결과는 11월 20일에 게시됐어요.
 - 1인당 최소 10만원, 최대 2억원까지 살 수 있고, 분리과세는 2027년 말까지 매입한 분에 적용돼요.
 - 그 사이 여윳돈은 예금이나 파킹통장에 잠시 두는 방법이 있어요. 기준금리 인상 이후 예금 금리 흐름은 [은행 예금금리 4% 다시 등장](/posts/bank-deposit-4-percent-interest.html) 글과 [1억 모으기 기간 계산](/posts/save-100-million-how-long.html)을 함께 참고하세요.
+
+## 청약을 여러 달에 나눌 때
+
+1월과 4월에 각각 100만원씩 같은 만기의 국채를 샀다면 두 건의 상환 시점도 달라집니다. 발행월별 적용금리와 상환 예정일을 따로 기록하고, 필요한 날짜보다 늦게 만기가 오는 금액은 목돈 계획에서 제외해 두세요.
+
+[원금이 두 배 되는 기간도 확인하기](/posts/rule-of-72-compound-interest.html)

@@ -4,6 +4,7 @@ description: "2026년 종합부동산세 납부기한(12월 15일)이 지났어�
 category: "세금·연금"
 date: 2026-11-18
 updated: 2026-12-16
+exampleUpdated: 2026-12-28
 slug: comprehensive-property-tax-payment-2026
 image: "/img/posts/comprehensive-property-tax-payment-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261117_194822_7e60979b-fa30-4f67-b59e-0dd292b2b4c1.png"
@@ -146,3 +147,9 @@ sources:
 비거주 사유로는 손주 돌봄, 특수학교 통학, 리모델링 등이 폭넓게 인정되도록 했어요. 구체적인 세율표와 시행령 내용은 공포·시행령 개정 뒤 국세청 안내로 확인하세요. 2026년 12월에 낸 세금은 종전 기준으로 계산된 것이라 다시 정산되지 않아요.
 
 집을 가진 가구가 얼마나 되는지는 [2025 주택소유통계 글](/posts/housing-ownership-statistics-2025.html)에, 비거주 1주택자 대출 규제는 [비거주 1주택자 전세대출 금지 글](/posts/non-resident-homeowner-jeonse-loan-2027.html)에 정리해 뒀어요.
+
+## 납부 내역과 고지서를 맞추는 순서
+
+고지액 400만원 중 250만원을 냈다면 산술상 잔액은 150만원입니다. 이 금액만으로 분납 승인 여부나 가산액을 판단할 수는 없어요. 고지서 번호별로 납부일과 영수증을 연결하고, 홈택스에서 분납 상태와 실제 납부할 금액을 확인하세요.
+
+[부가세 확정신고도 확인하기](/posts/vat-filing-january-2027.html)

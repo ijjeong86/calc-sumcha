@@ -3,6 +3,7 @@ title: "실업급여 조건과 금액 2026: 월급 200만원과 400만원, 하�
 description: "2026년 실업급여는 하루 최대 68,100원, 최소 66,048원이에요. 받는 조건, 금액 계산법, 받는 기간, 자진퇴사도 받을 수 있는 경우를 정리했어요."
 category: "월급·직장"
 date: 2026-11-10
+exampleUpdated: 2026-12-28
 slug: unemployment-benefit-2026
 image: "/img/posts/unemployment-benefit-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261110_080337_c42954b3-9929-4388-9b15-9427dcd1a842.png"
@@ -100,3 +101,9 @@ sources:
 4. 1~4주마다 **실업인정**을 받으면 그때마다 실업급여가 들어와요
 
 신청한 날부터 7일은 대기기간이라 돈이 나오지 않아요.
+
+## 첫 입금액으로 하루 금액을 거꾸로 확인하기
+
+예를 들어 지급 내역에 인정일 8일, 입금액 48만원으로 표시됐다면 하루 금액은 6만원이에요. 다음 회차 인정일이 28일이고 같은 일액이 적용된다면 168만원입니다. 첫 입금액을 한 달치로 보고 생활비를 짜기 전에 지급 대상 일수를 확인하세요.
+
+[자진퇴사 증빙도 확인하기](/posts/voluntary-resignation-unemployment-benefit.html)

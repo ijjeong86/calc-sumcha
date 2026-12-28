@@ -3,6 +3,7 @@ title: "배당소득 분리과세 2026: 고배당주 배당이 2천만원을 넘
 description: "2026년부터 고배당기업에서 받은 배당은 금융소득종합과세와 따로 14~30% 세율로 낼 수 있어요. 대상 기업 요건, 세율 구간, 종합과세와 비교, 2027년 5월 신고 방법과 건보료 주의점까지 정리했어요."
 category: "예적금·투자"
 date: 2026-11-21
+exampleUpdated: 2026-12-28
 slug: dividend-income-separate-taxation-2026
 image: "/img/posts/dividend-income-separate-taxation-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261120_194955_3559aaf0-a034-45e5-9983-8556035d35a8.png"
@@ -118,3 +119,9 @@ sources:
 분리과세 배당을 이 기준에서 뺄지는 아직 지침이 확정되지 않았어요. 배당을 늘리기 전에 건보료 변화도 같이 따져 봐야 해요.
 
 배당 세금을 아예 줄이고 싶다면 계좌를 활용하는 방법도 있어요. ISA는 계좌 안 이자·배당을 200만~400만원까지 비과세해 주고([ISA 계좌 총정리 2026](/posts/isa-account-2026-changes.html)), 65세 이상 등은 원금 5천만원까지 이자·배당 세금이 없는 통장을 쓸 수 있어요([비과세종합저축 2026](/posts/tax-free-savings-senior-2026.html)). 이 글은 제도 설명이며 특정 종목 투자를 권하지 않아요.
+
+## 배당 명세서에서 세율 착각을 피하는 법
+
+두 회사가 각각 50만원과 30만원을 지급했다면 세전 합계는 80만원입니다. 먼저 회사별로 적용 대상 여부와 귀속 연도를 확인하고 원천징수액은 별도 열에 적으세요. 통장 실수령액에 다시 세율을 곱하면 이미 공제된 세금을 중복 계산하게 됩니다.
+
+[배당기준일도 확인하기](/posts/year-end-dividend-last-buy-date-2026.html)

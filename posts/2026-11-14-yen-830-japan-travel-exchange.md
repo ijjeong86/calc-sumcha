@@ -3,6 +3,7 @@ title: "엔화 환율 100엔 830원대: 2008년 이후 최저, 일본여행 10�
 description: "원·엔 환율이 11월 12일 장중 100엔당 830.61원까지 내려 2008년 1월 이후 가장 낮아졌어요. 엔화가 약한 이유, 10만엔·30만엔 환전 비용을 우대율별로 계산하고, 환율이 900원·1,000원일 때와 비교했어요."
 category: "경제 이슈"
 date: 2026-11-14
+exampleUpdated: 2026-12-28
 slug: yen-830-japan-travel-exchange
 image: "/img/posts/yen-830-japan-travel-exchange.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261113_194850_3cfa5e7d-baf8-4dde-a0fc-6e1946de1be1.png"
@@ -92,3 +93,9 @@ sources:
 - **투자 목적이라면 신중하게**: 엔화 예금·엔화 관련 상품도 환율이 더 내려가면 원화 기준 손실이 날 수 있어요.
 
 달러 환전의 우대율 구조는 [달러 환전 지금 할까](/posts/usd-krw-exchange-1330.html) 글에도 정리해 뒀어요. 내 금액으로 바로 계산하려면 아래 환율 계산기에서 통화를 '일본 엔'으로 바꿔 보세요.
+
+## 환율이 10원 움직이는 것과 수수료 차이
+
+10만엔을 바꾸려면 100엔 단위로 1,000번 계산해요. 100엔당 830원과 840원의 차이는 총 1만원입니다. 첫 번째 방법에만 인출 수수료 1만2천원이 든다면 오히려 두 번째가 2천원 저렴합니다. 환전 화면에 표시되는 최종 출금액으로 비교하세요.
+
+[트래블카드도 확인하기](/posts/travel-card-comparison-2026.html)

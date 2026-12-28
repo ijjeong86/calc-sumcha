@@ -4,6 +4,7 @@ description: "2026년 11월 넷플릭스·티빙·웨이브·디즈니+·유튜�
 category: "할인·쿠폰"
 group: "구독 서비스"
 date: 2026-11-25
+exampleUpdated: 2026-12-28
 slug: ott-subscription-save-guide
 image: "/img/posts/ott-subscription-save-guide.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_215450_a70b4fd2-2f02-4e59-9a66-ebc2042c8751.png"
@@ -98,3 +99,9 @@ OTT는 보고 싶은 작품이 서비스마다 흩어져 있어서 하나씩 늘
 | 광고형 제한 | 일부 콘텐츠·저장 기능이 빠질 수 있어요 |
 
 지금 쓰고 있는 구독을 [구독료 계산기](/subscription.html)에 체크하면 1년·10년 합계와 겹치는 혜택을 바로 볼 수 있어요.
+
+## 구독을 쉬는 달까지 넣어 비교하기
+
+월 1만2천원과 연 12만원 중에서는 열 달 이용할 때 비용이 같아요. 신작이 나오는 여덟 달만 본다면 월 결제를 중간에 해지하는 쪽이 2만4천원 저렴합니다. 연간권의 환불 조건과 해지 예약일을 함께 적어 두세요.
+
+[유튜브 요금제도 확인하기](/posts/youtube-premium-lite-price.html)

@@ -3,6 +3,7 @@ title: "2027 최저임금 10,700원 주휴수당 계산: 주 15시간 넘기면 
 description: "2027년 최저임금은 시급 10,700원, 월 223만 6,300원이에요. 주휴수당 받는 조건과 계산법, 주 근무시간별 월급표를 정리했어요."
 category: "월급·직장"
 date: 2026-11-10
+exampleUpdated: 2026-12-28
 slug: minimum-wage-2027-weekly-holiday-pay
 image: "/img/posts/minimum-wage-2027-weekly-holiday-pay.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261110_080242_d7da5ab3-eece-4d69-a2f0-c5f4d78b93dc.png"
@@ -82,3 +83,9 @@ sources:
 | 4대보험 | 약 9.7% (2026년 요율) | 주 15시간 이상, 월 60시간 이상 근무 |
 
 근로자로 일하는데 3.3%를 떼는 건 원래는 맞지 않아요. 5월 종합소득세 신고 때 떼인 세금을 대부분 돌려받을 수 있으니 꼭 신고하세요.
+
+## 주마다 근무 시간이 다를 때 시급 검산
+
+예시 시급 1만700원에 실제 근무가 첫 주 12시간, 둘째 주 18시간이면 두 주의 기본급은 32만1천원입니다. 주휴수당이나 야간 가산액을 섞기 전에 기본급부터 대조하세요. 계약서의 소정근로시간과 실제 출퇴근 기록을 구분하면 차이가 난 주를 찾을 수 있어요.
+
+[연장·야간·휴일근로도 확인하기](/posts/overtime-night-holiday-pay.html)

@@ -4,6 +4,7 @@ description: "유튜브 프리미엄 라이트(웹·안드로이드 8,500원, �
 category: "할인·쿠폰"
 group: "구독 서비스"
 date: 2026-11-25
+exampleUpdated: 2026-12-28
 slug: youtube-premium-lite-price
 image: "/img/posts/youtube-premium-lite-price.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_215449_c166469a-dbf9-4fa0-bf31-95f27167f62f.png"
@@ -96,3 +97,7 @@ sources:
 | ④ | 웹·안드로이드 결제라면 프로필 메뉴의 구매 및 멤버십에서 바로 바꿔요 |
 
 OTT까지 함께 줄이고 싶다면 [OTT 구독료 아끼는 법](/posts/ott-subscription-save-guide.html)을, 내 구독 전체 합계는 [구독료 계산기](/subscription.html)로 확인해 보세요.
+
+## 음악 구독을 따로 살 때의 손익
+
+가벼운 요금제로 내려 월 6천원을 아껴도 별도 음악 이용권에 월 7천원을 쓰면 연간 비용은 1만2천원 늘어요. 현재 쓰는 음악 앱의 만료일과 요금제 전환일을 대조하고 새로 결제해야 하는 기능만 합산하세요.

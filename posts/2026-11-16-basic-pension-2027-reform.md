@@ -4,6 +4,7 @@ description: "2027년 기초연금은 소득 하위 70% 기준을 유지하면�
 updated: 2026-12-22
 category: "지원금·혜택"
 date: 2026-11-16
+exampleUpdated: 2026-12-28
 slug: basic-pension-2027-reform
 image: "/img/posts/basic-pension-2027-reform.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261115_194302_79458d04-1dcf-4ee4-82d1-8e7c76745689.png"
@@ -111,3 +112,9 @@ sources:
 | 문의 | 보건복지상담센터 ☎129, 국민연금 ☎1355 |
 
 이미 기초연금을 받고 있다면 개편이 확정돼도 다시 신청할 필요가 없어요. 반대로 '우리는 안 될 것 같다'며 신청하지 않은 부모님이 있다면, 소득인정액은 생각보다 낮게 계산되는 경우가 많으니 모의계산부터 해 보세요. 국민연금 수령액이 많으면 기초연금이 줄어드는 연계 감액은 이번 개편에서 바뀌지 않아요.
+
+## 월 지급액과 연간 수입을 혼동하지 않기
+
+예시 월액이 30만원이고 첫 지급 대상월이 9월이라면 그해 12월까지 네 달 합계는 120만원이에요. 첫 입금에 여러 달이 합쳐질 수 있으니 입금액을 그대로 매달 받는 금액으로 보지 말고 결정 통지서의 월액과 적용 기간을 분리하세요.
+
+[출생연도별 수령 나이도 확인하기](/posts/national-pension-age-by-birth-year.html)

@@ -3,6 +3,7 @@ title: "연말정산 환급 많이 받는 법 2026: 카드 25% 문턱·연금저
 description: "2026년 귀속 연말정산에서 환급을 늘리려면 12월 31일 전에 움직여야 해요. 카드 공제 문턱, 연금저축·IRP 한도, 고향사랑기부금, 월세, 맞벌이 몰아주기까지 정리했어요."
 category: "세금·연금"
 date: 2026-11-10
+exampleUpdated: 2026-12-28
 slug: year-end-tax-refund-tips-2026
 image: "/img/posts/year-end-tax-refund-tips-2026.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261110_075900_9246aff9-67b6-4206-aa06-66cff534f18b.png"
@@ -100,3 +101,9 @@ sources:
 - **월세**: 위에서 말한 계약서와 이체 내역
 
 내 상황에서 위 방법을 쓰면 환급이 얼마나 늘어나는지 연말정산 계산기에 숫자를 넣어 바로 비교해 보세요.
+
+## 환급이 늘어도 세금이 줄지 않은 경우
+
+결정세액이 두 해 모두 120만원인데 미리 낸 금액이 140만원에서 170만원으로 늘었다면 환급액은 20만원에서 50만원으로 커집니다. 세금 자체는 그대로예요. 올해의 공제 효과를 보려면 같은 소득과 기납부세액을 유지한 채 공제 항목 하나만 바꿔 보세요.
+
+[미리보기 이후도 확인하기](/posts/year-end-tax-preview-2026.html)

@@ -4,6 +4,7 @@ description: "버거·치킨·피자·카페·편의점·배달앱에서 오늘 
 category: "할인·쿠폰"
 group: "오늘의 할인"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: today-food-cafe-deals
 image: "/img/posts/today-food-cafe-deals.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_131910_33465e15-409a-42cb-bde0-b9bd4ecd12bb.png"
@@ -177,3 +178,9 @@ sources:
 | 하루 중 | [앱테크 체크리스트](/apptech.html)로 포인트 모으기 |
 
 앱테크로 모은 포인트는 편의점·카페 기프티콘으로 바꿀 수 있는 앱이 많아요. 할인과 포인트를 같이 쓰면 한 달 외식비가 꽤 줄어요.
+
+## 포장 할인과 배달 쿠폰 비교
+
+정가 2만원에 포장 20% 할인이면 1만6천원입니다. 배달은 쿠폰 5천원을 적용해도 배달비가 3천원이면 1만8천원이에요. 포장하러 가는 교통비가 왕복 2천원을 넘으면 결과가 뒤집힙니다. 실제 행사와 구분하기 위한 가상 주문이에요.
+
+[올리브영 일정도 확인하기](/posts/oliveyoung-sale-schedule-2026.html)

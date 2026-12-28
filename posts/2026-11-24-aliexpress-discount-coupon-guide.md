@@ -4,6 +4,7 @@ description: "알리익스프레스 12월 연말 감사대전(12월 7~13일, 종
 category: "할인·쿠폰"
 group: "해외직구"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: aliexpress-discount-coupon-guide
 image: "/img/posts/aliexpress-discount-coupon-guide.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_122427_5ed85777-ff12-4d91-aa00-cbd28960b928.png"
@@ -107,3 +108,9 @@ sources:
 | 건강기능식품은 6병 이하 | 넘으면 통관 보류 |
 
 내 장바구니가 면세인지, 넘으면 세금이 얼마인지는 아래 계산기에 원화 결제 금액을 넣으면 바로 나와요.
+
+## 묶음 할인이 오히려 비싸지는 장바구니
+
+필요한 물건이 2만8천원인데 4만원부터 6천원 할인이라면, 1만2천원을 더 담은 뒤 결제액은 3만4천원입니다. 배송비가 같고 추가 상품을 쓸 일이 없다면 쿠폰을 포기하는 편이 6천원 저렴해요.
+
+[테무 쿠폰팩도 확인하기](/posts/temu-coupon-discount-guide.html)

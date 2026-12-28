@@ -3,6 +3,7 @@ title: "퇴직연금 DC형 vs DB형 계산: 20년 다니면 얼마 차이? 월�
 description: "퇴직연금 DB형과 DC형을 월급 300만원·20년 근속 예시로 계산했어요. 임금상승률과 운용수익률 중 무엇이 더 높으냐에 따라 수천만원이 갈리는 원리와 갈아타기 전 확인할 점을 정리했어요."
 category: "월급·직장"
 date: 2026-11-19
+exampleUpdated: 2026-12-28
 slug: retirement-pension-db-vs-dc
 image: "/img/posts/retirement-pension-db-vs-dc.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261118_194417_9b608439-46f8-4bdb-880f-9b9980d9113c.png"
@@ -94,3 +95,9 @@ DB형은 사실상 예전 퇴직금과 같은 계산이에요. 그래서 **마�
 - **직접 상품을 고르고 점검할 시간이 있는 사람**: 1년에 한두 번이라도 상품을 확인해야 해요
 
 반대로 **월급이 꾸준히 크게 오르고, 투자에 신경 쓰기 어렵다면 DB형**이 마음 편해요. 결정 전에는 사이트 [퇴직금 계산기](/severance.html)로 지금 기준 DB형 금액을 확인하고, 회사 규약에서 전환 시점과 방법을 꼭 확인하세요. 퇴직금을 받은 뒤 IRP 세액공제는 [연금저축·IRP 세액공제 글](/posts/pension-savings-irp-tax-credit.html)에 정리했어요.
+
+## 수익률과 추가 납입액을 구별하기
+
+연초 잔액 2천만원이 연말에 2,350만원이 됐는데 회사가 300만원을 더 넣었다면, 중간 인출이 없을 때 잔액 증가분 중 운용으로 늘어난 금액은 50만원입니다. 납입 시점이 달라 단순 증가율 17.5%를 그대로 운용수익률로 쓰면 안 돼요.
+
+[중간정산도 확인하기](/posts/severance-interim-settlement.html)

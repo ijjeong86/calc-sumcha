@@ -1,3 +1,4 @@
+import { readingPaths } from "./reading-paths.mjs";
 import { comparison } from "./issuer-examples.mjs";
 import { annualTool, cardFaq, readingMode, references, reward, pointRows, toolsHead, unit } from "./reader-tools.mjs";
 import { existsSync } from "node:fs";
@@ -266,14 +267,25 @@ function topics(post) {
   }
   return topicCache.get(post);
 }
+function topicIndex(key, list) {
+  const published = new Set(list.map(p => p.slug));
+  const groups = (readingPaths[key] || []).map(([name, entries]) => {
+    const links = Object.entries(entries).filter(([slug]) => published.has(slug))
+      .map(([slug, label]) => '<a href="/posts/'+slug+'.html">'+esc(label)+'</a>');
+    return links.length ? '<li><strong>'+esc(name)+'</strong> '+links.join(' · ')+'</li>' : '';
+  }).join('');
+  return groups ? '<nav class="topic-index" aria-label="주제별 바로가기"><h2>주제별로 찾기</h2><ul>'+groups+'</ul></nav>\n' : '';
+}
 function relatedPosts(p, all) {
+  const group = readingPaths[CATS[p.category]]?.find(([, entries]) => Object.hasOwn(entries, p.slug))?.[1];
   const tags = topics(p);
   return all.filter(x => x !== p).map(x => {
     let score = x.category === p.category ? 3 : 0;
     if (p.calc?.url && p.calc.url === x.calc?.url) score += 2;
+    if (group && Object.hasOwn(group,x.slug)) score += 25;
     if (x.body.includes('/posts/'+p.slug+'.html')) score += 8;
     for (const tag of topics(x)) if (tags.has(tag)) score += tag.length>2 ? 3 : 1;
-    if (p.body.includes('/posts/'+x.slug+'.html')) score -= 20;
+    if (p.body.includes('/posts/'+x.slug+'.html')) score -= 50;
     return {x,score};
   }).sort((a,b)=>b.score-a.score).slice(0,4).map(r=>r.x);
 }
@@ -289,11 +301,15 @@ function pagePost(p, all) {
   const related = relatedPosts(p, all);
   const ld = [{
     "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description || "",
-    datePublished: p.date, dateModified: revised(p), author: { "@type": "Person", name: "숨차" },
+    datePublished: p.date, dateModified: revised(p), author: { "@type": "Person", name: "숨차", url: SITE + "/about.html#editorial" },
     publisher: { "@type": "Organization", name: "숨차의 경제노트" }, mainEntityOfPage: url
   }];
   if (faq.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+  if (p.image) ld[0].image = SITE + "/" + String(p.image).replace(/^\//, "");
+  ld[0].articleSection = p.category;
+  ld[0].inLanguage = "ko-KR";
+  ld[0].citation = sources.map(s => s.url);
   const extra = toolsHead + `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
   const image = p.image ? `${SITE}/${String(p.image).replace(/^\//, "")}` : `${SITE}/og-site.png`;
   const catSlug = CATS[p.category] || "issue";
@@ -344,10 +360,11 @@ function pageIndex(all) {
 function pageCat(c, all) {
   const url = `${SITE}/posts/${c.key}/`;
   const list = all.filter(p => p.category === c.name);
-  let s = head({ title: `${c.name} 정보 | 숨차의 경제노트`, desc: c.desc, url, image: `${SITE}/og-site.png` }) + rails;
+  let s = head({ title: `${c.name} 정보 | 숨차의 경제노트`, desc: c.desc, url, extra: '<style>.topic-index{margin:20px 0;padding:16px;border:1px solid var(--line);border-radius:14px;line-height:1.75}.topic-index h2{font-size:1.08rem;margin:0 0 8px}.topic-index ul{padding:0;margin:0;list-style:none}.topic-index li+li{margin-top:9px}.topic-index strong{display:inline-block;min-width:10em}.topic-index a{display:inline-block;text-decoration:underline;text-underline-offset:3px}@media(max-width:650px){.topic-index strong{display:block}}</style>', image: `${SITE}/og-site.png` }) + rails;
   s += `<div class="wrap">\n${nav(c.key)}\n<main class="post-list">\n<nav class="crumb" aria-label="위치"><a href="/posts/">정보 글</a> › ${esc(c.name)}</nav>\n<h1>${esc(c.name)}</h1>\n<p class="post-lead">${esc(c.desc)}</p>\n`;
   if (c.calcs.length) s += `<div class="cat-calcs">${c.calcs.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join("")}</div>\n`;
   s += chips(all, c.key);
+  s += topicIndex(c.key, list);
   s += KKO_BANNER + "\n";
   if (c.groups && list.length) { // 할인·쿠폰: 묶음(group)별로 나눠 보여 줘요
     const gs = c.groups.concat(list.some(p => !c.groups.includes(p.group)) ? ["기타"] : []);
@@ -371,7 +388,7 @@ async function sitemap(all) {
   const newest = all.reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), "");
   const urls = pages.map(n => `  <url><loc>${SITE}/${n === "index.html" ? "" : n}</loc>${lm(n === "index.html" ? newest : gitDate(n))}<priority>${pri[n] || "0.5"}</priority></url>`);
   urls.push(`  <url><loc>${SITE}/posts/</loc>${lm(newest)}<priority>0.8</priority></url>`);
-  for (const c of CAT_INFO) { const d = all.filter(p => p.category === c.name).reduce((m, p) => ((p.updated || p.date) > m ? (p.updated || p.date) : m), ""); urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc>${lm(d)}<priority>0.8</priority></url>`); }
+  for (const c of CAT_INFO) { const d = all.filter(p => p.category === c.name).reduce((m, p) => revised(p) > m ? revised(p) : m, ""); urls.push(`  <url><loc>${SITE}/posts/${c.key}/</loc>${lm(d)}<priority>0.8</priority></url>`); }
   for (const p of all) urls.push(`  <url><loc>${SITE}/posts/${p.slug}.html</loc><lastmod>${revised(p)}</lastmod><priority>0.7</priority></url>`);
   if (CARD_LIST.length) {
     const cd = CARD_LIST.reduce((m, c) => ((c.updated || c.date) > m ? (c.updated || c.date) : m), "");

@@ -4,6 +4,7 @@ description: "무신사 무진장 26 겨울 블랙프라이데이(11월 20일~12
 category: "할인·쿠폰"
 group: "패션·뷰티"
 date: 2026-11-24
+exampleUpdated: 2026-12-28
 slug: musinsa-black-friday-coupon
 image: "/img/posts/musinsa-black-friday-coupon.jpg"
 photo: "https://d8j0ntlcm91z4.cloudfront.net/user_3JPaj6CPWlCwqPa7AUzniqsBrFh/hf_20261124_124116_b350ae99-3403-4cb2-9cb1-0d2275cdad20.png"
@@ -108,3 +109,9 @@ sources:
 | 카드 즉시할인 조건 | 최소 금액·횟수 제한 |
 
 해외 브랜드를 직구로 살지 고민된다면 [해외직구 관세 계산기](/customs.html)로 관부가세를 더한 가격과 비교해 보세요. 의류는 관세가 13%라 한도를 넘으면 세금이 꽤 커요.
+
+## 부분 반품 전 남는 금액 계산하기
+
+12만원 이상 2만원 할인 조건으로 9만원짜리 코트와 3만원짜리 티셔츠를 샀다고 해 볼게요. 티셔츠를 반품하면서 쿠폰이 전액 취소되면 처음 낸 10만원에서 1만원만 돌려받게 돼요. 반품 배송비를 빼기 전 금액이므로 반품 신청 화면의 쿠폰 회수 항목부터 살펴보세요.
+
+[올리브영 일정도 확인하기](/posts/oliveyoung-sale-schedule-2026.html)
