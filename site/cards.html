@@ -43,6 +43,8 @@
 .filt{display:flex;gap:6px;flex-wrap:wrap}
 .filt label{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:.86rem;font-weight:500}
 .filt input{accent-color:var(--accent)}
+footer .site-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:16px;border-top:1px solid var(--line)}
+footer .site-links a{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;color:inherit;text-underline-offset:3px}
 </style>
 <!-- calc-ld --><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "카드 혜택 계산기 | 편의점·카페·주유 결제하면 카드별로 얼마 할인?", "description": "편의점·카페·음식점·배달앱·마트·쿠팡·주유·대중교통·휴대폰 요금·해외 결제까지, 어디서 얼마를 언제 결제하는지 고르면 신한·KB국민·현대·토스뱅크·하나 인기 신용카드·체크카드 10종의 할인·적립 금액을 계산해 1등부터 보여 주는 무료 카드 혜택 계산기", "url": "https://calc-sumcha.com/cards.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "숨차의 경제노트"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과만큼 실제로 할인되나요?", "acceptedAnswer": {"@type": "Answer", "text": "결제 1건 기준이에요. 이번 달에 이미 같은 할인을 받아 월 한도를 썼다면 덜 받거나 못 받아요. 또 가맹점이 카드사에 다른 업종으로 등록돼 있거나, 네이버페이·카카오페이 같은 간편결제나 결제대행(PG)으로 결제하면 할인이 빠질 수 있어요."}}, {"@type": "Question", "name": "전월실적은 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "그 카드로 지난달 1일~말일에 쓴 금액(일시불+할부)을 넣으면 돼요. 할인받은 금액, 상품권·선불카드 충전, 세금·공과금 등은 카드에 따라 실적에서 빠져요. 모든 카드에 같은 금액을 넣어 비교하니, 실제로는 주로 쓰는 카드 하나만 실적이 채워진다는 점도 생각하세요."}}, {"@type": "Question", "name": "선택형 카드는 어떻게 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "KB국민 My WE:SH는 '더욱 진심' 팩 중 이 결제에 가장 유리한 팩을 골랐다고 보고 계산했어요. 토스뱅크 체크카드는 '오프라인 캐시백'을 골랐을 때 기준이에요. 실제로는 한 달에 한 가지 팩·옵션만 쓸 수 있어요."}}, {"@type": "Question", "name": "해외 결제 혜택은 어떻게 계산했나요?", "acceptedAnswer": {"@type": "Answer", "text": "체크카드의 해외 혜택은 면제되는 해외 결제 수수료(약 1~1.25%)를 아끼는 돈으로 계산했어요. 신용카드는 할인과 별개로 결제할 때 해외 수수료가 따로 붙어요. 여행 카드 비교는 관련 글을 참고하세요."}}]}]</script><!-- /calc-ld -->
 </head>
@@ -121,6 +123,11 @@
   <details class="method-note" style="padding:16px;border:1px solid var(--line);border-radius:12px;line-height:1.75"><summary style="cursor:pointer;font-weight:700">계산 방법과 예외</summary><p>대상 결제액에 할인율을 곱하거나 정액 혜택을 적용하고 건별 상한과 월 잔여 한도 중 작은 금액으로 제한합니다.</p><p>승인 가맹점, 간편결제 경로, 전월실적과 당일 이용 횟수를 확인하세요. 포인트는 사용처별 가치가 달라요.</p><a href="/about.html#editorial">숨차 · 검증 기준</a> · <a href="/about.html#updates">수정 이력</a> · <a href="/contact.html">오류 제보</a></details>
 <footer>
     혜택은 2026년 12월 23일 각 카드사 공식 상품 페이지 기준이에요. 카드사가 혜택을 바꾸거나 시즌 행사가 끝나면 달라질 수 있고, 가맹점이 카드사에 어떤 업종으로 등록됐는지, 간편결제·결제대행(PG)으로 결제했는지에 따라 할인이 안 될 수 있어요. 이 계산기는 결제 1건에 받는 혜택을 계산하고, 이번 달에 이미 받은 할인(월 한도 사용분)은 반영하지 않아요. 삼성카드·우리카드·롯데카드·케이뱅크 카드는 공식 페이지에서 혜택 숫자를 확인하지 못해 아직 넣지 않았어요. 카드 발급(제휴) 링크는 넣지 않았고, 신청 전에는 꼭 카드사 상품설명서를 확인하세요.
+    <nav class="site-links" aria-label="사이트 안내">
+      <a href="/about.html">사이트 소개</a>
+      <a href="/contact.html">문의</a>
+      <a href="/privacy.html"><strong>개인정보처리방침</strong></a>
+    </nav>
   </footer>
 </div>
 
