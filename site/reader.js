@@ -62,3 +62,23 @@ if(typeof document!=='undefined'){
     panel.append(reset);refresh();table.parentElement.before(panel);
   }
 }
+
+// 페이지를 열어 둔 상태에서 한국 날짜가 바뀌는 경우도 처리합니다.
+;(() => {
+  if (typeof document==='undefined') return;
+  const section = document.querySelector('.deal-now');
+  if (!section) return;
+  function expire() {
+    const now = Date.now() + 32400000;
+    const day = new Date(now).toISOString().slice(0,10);
+    for (const row of section.querySelectorAll('[data-until]')) {
+      if (row.dataset.until < day) row.remove();
+    }
+    if (!section.querySelector('[data-until]')) {
+      section.textContent = '현재 표시할 행사가 없습니다. 아래 내용은 지난 행사와 이용 방법입니다.';
+      return;
+    }
+    setTimeout(expire,86400000-now%86400000+100);
+  }
+  expire();
+})();

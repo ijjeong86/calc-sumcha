@@ -103,6 +103,7 @@ const ISS = [
   ["ibk", "IBK기업은행", "#2878c8", "#124a85", "#fff"], ["toss", "토스뱅크", "#3b8cff", "#0b55d9", "#fff"], ["kakao", "카카오뱅크", "#ffe14d", "#f2c200", "#3a2f00"],
   ["kbank", "케이뱅크", "#3a3fd9", "#1d1f8a", "#fff"], ["post", "우체국", "#e8483d", "#a52018", "#fff"], ["etc", "기타", "#6b7a72", "#3c4741", "#fff"]];
 const ISSM = Object.fromEntries(ISS.map(x => [x[0], { key: x[0], name: x[1], c1: x[2], c2: x[3], ink: x[4] }]));
+const cases = JSON.parse(await readFile("scripts/spending-cases.json","utf8"));
 const CARD_LIST = [];
 const draftCards = new Set();
 try {
@@ -322,7 +323,15 @@ function pagePost(p, all) {
   if (sources.length) s += `<p class="evidence">${esc(notice)} <a href="#references">출처 ${sources.length}건 확인</a></p>\n`;
   if (p.lead) s += `<p class="post-lead">${esc(p.lead)}</p>\n`;
   if (Array.isArray(p.summary) && p.summary.length) s += `<section class="post-sum" data-layout="${mode}"><h2 class="sum-h">${heading}</h2><ul>${p.summary.map(x => `<li>${marked.parseInline(String(x))}</li>`).join("")}</ul></section>\n`;
-  if (Array.isArray(p.deals) && p.deals.length) s += `<section class="deal-now post-body"><h2>지금 진행 중인 행사 <small>${fmtDate(p.updated || p.date)} 확인</small></h2><div class="tablewrap"><table><tr><th>행사</th><th>기간</th><th>내용</th></tr>${p.deals.map(d => `<tr><td>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="${d.sponsored === "true" ? "sponsored " : ""}noopener">${esc(d.name)}</a>` : esc(d.name)}</td><td>${esc(d.period || "")}</td><td>${marked.parseInline(String(d.note || ""))}</td></tr>`).join("")}</table></div></section>\n`;
+  const active = (p.deals || []).filter(d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.expires || "")) {
+      console.warn("종료일 또는 재확인 기한이 없어 제외:",p.slug,d.name);
+      return false;
+    }
+    return (!d.starts || d.starts<=today) && today<=d.expires;
+  });
+  if (p.deals?.length && !active.length) s += '<p class="post-note">현재 표시할 행사가 없습니다. 아래 내용은 지난 행사와 이용 방법입니다.</p>';
+  if (active.length) s += `<section class="deal-now post-body"><h2>지금 진행 중인 행사 <small>${fmtDate(p.updated || p.date)} 확인</small></h2><div class="tablewrap"><table><tr><th>행사</th><th>기간</th><th>내용</th></tr>${active.map(d => `<tr data-until="${esc(d.expires)}"><td>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="${d.sponsored === "true" ? "sponsored " : ""}noopener">${esc(d.name)}</a>` : esc(d.name)}</td><td>${esc(d.period || "")}</td><td>${marked.parseInline(String(d.note || ""))}</td></tr>`).join("")}</table></div></section>\n`;
   if (actionFirst && p.calc && p.calc.url) s += `<a class="post-cta" href="${esc(p.calc.url)}"><span>${esc(p.calc.label || "계산기로 바로 계산하기")}</span><b>→</b></a>\n`;
   if (toc.length > 1) s += `<nav class="post-toc" aria-label="목차"><b>목차</b><ol>${toc.map(t => `<li><a href="#${t.id}">${t.text}</a></li>`).join("")}</ol></nav>\n`;
   s += `<!-- [글 광고 자리] 애드센스 승인 후 광고 코드를 아래 칸 안에 넣어요 -->\n<div class="ad-slot" id="adPost"></div>\n`;
@@ -648,7 +657,7 @@ function pageCardList(t, ikey) {
   s += `</main>\n${bottom}\n</div>\n${coupangScript}${tail}`;
   return s;
 }
-function cardRevision(c) { return [c.updated || c.date, "2026-12-27"].sort().at(-1); }
+function cardRevision(c) { return [c.updated || c.date, cases[c.slug] ? "2026-12-28" : "2026-12-27"].sort().at(-1); }
 function cardPeers(c) {
   const uses = x => new Set((CARD_FACETS[x.slug]?.offers || []).map(a=>a[0]));
   const mine = uses(c);
@@ -679,6 +688,35 @@ function cardComparison(c, peers) {
   <p>${note}</p>${tbl2(["상품","연회비","전월실적","주요 혜택",direct?"100만원 예시":"월 이용 예시"],rows)}
   <p>${peers.slice(0,2).map(x=>`<a href="/cards/${x.slug}.html">${esc(x.name)} 조건 보기</a>`).join(" · ")}</p></section>`;
 }
+function spendingCase(c) {
+  const g = cases[c.slug];
+  if (!g) return "";
+  const other = CARD_LIST.find(x=>x.slug===g.peer);
+  if (!other) throw Error("비교 카드 확인: "+c.slug);
+  const fee = lowestFee(c), unit = g.mileUnit ? "마일" : g.unit;
+  const value = g.mileUnit ? 10 : 1;
+  const rows = [30,50,100].map((total,i)=>{
+    const amount = (g.mileUnit ? total : g.spend[i])*10000;
+    const n = g.mileUnit ? Math.round(amount/g.mileUnit) :
+      g.rate ? Math.min(g.cap, Math.floor(amount*g.rate/100)) : g.cap;
+    const monthly = g.mileUnit ? amount/g.mileUnit*value : n*value;
+    const months = Math.ceil(fee/monthly);
+    return [total+"만원",won2(amount), (g.mileUnit?"약 ":"")+n.toLocaleString("ko-KR")+unit,
+      !fee?"연회비 없음":months>12?"연간 "+won2(Math.round(fee-12*monthly))+" 부족":months+"개월"];
+  });
+  const basis = g.mileUnit ? "국내 일반 일시불만 반영했어요. 1마일 10원 가정, 보너스·우대와 건별 절사 제외." :
+    g.target+" "+(g.rate?g.rate+"% 혜택":"1회 정액 혜택")+
+    "만 계산하고 나머지는 혜택 없는 지출로 봤어요."+(unit==="점"?" 1점당 1원으로 사용한다고 가정해요.":"");
+  const tier = g.mileUnit ? c.min : c.tiers.rows.find(r=>r[0]==="예시 구간")?.[1] || c.min;
+  return `<section class="post-body" data-spending-case><h2>${esc(g.title)}</h2><p>${esc(g.body)}</p>
+${g.question?`<h3>${esc(g.question)}</h3><p>${esc(g.example)}</p>`:""}
+  <p><a href="/cards/${other.slug}.html">${esc(other.name)} 조건 보기</a> · 비교 카드 연회비 ${esc(feeText(other))}</p>
+  <h3>월 지출에 따른 ${esc(g.target||"국내 일반 결제")} 예시</h3>
+  <p>전월 기준 · ${esc(tier)}${g.mileUnit?"":" (첫 적용 구간)"}. 이번 달 지출만 바꿨어요. ${esc(basis)}</p>
+  ${tbl2(["월 총액","대상 결제액","예상 혜택","연회비 회수"],rows)}
+  ${fee?`<p>본인 최저 연회비 ${won2(fee)} 기준으로 월평균 ${won2(Math.ceil(fee/12))} 상당이 필요해요. 같은 혜택이 매달 반복되는 경우예요.</p>`:""}</section>\n`;
+}
+
 function pageCard(c) {
   const url = `${SITE}/cards/${c.slug}.html`, i = ISSM[c.ikey] || ISSM.etc, tn = c.type === "credit" ? "신용카드" : "체크카드", p = c.picking || {};
   const rel = cardPeers(c);
@@ -694,6 +732,22 @@ function pageCard(c) {
 
   const m = c.mileage, direct = m?.kind === 'direct';
   const caps = CARD_FACETS[c.slug];
+  if (cases[c.slug]) {
+    const tierRows=c.tiers.rows.filter(([label])=>!["월 지출","연회비 기준"].includes(label));
+    const extra = direct ? c.benefits.filter(r=>r[0]==="연간 보너스" || !r[1].includes("마일")) : [];
+    s += `<article class="post-body"><div id="c1"><b>${esc(c.name)}</b> · ${esc(c.min)} · ${esc(c.hook)}</div>
+    ${spendingCase(c)}
+    <h2 id="c2">${direct?"사용처별 적립과 부가서비스":esc(c.name)+" 할인·적립 조건"}</h2>
+    ${direct ? tbl2(["사용처",(m.unit||"1,000원")+"당","100만원 결제 시"],m.scenarios) + (extra.length?tbl2(["부가서비스","내용","조건"],extra):"") : tbl2(["구분","혜택","한도"],c.benefits)}
+    <h2 id="c3">전월실적과 한도</h2>${tbl2(c.tiers.head,tierRows)}
+${direct || tierRows.some(r=>r[0]==="월 한도") ? "" : "<p>"+esc(caps.monthly)+"</p>"}
+    <h2 id="c4">${direct?(cases[c.slug].limitCase?"한도와 연회비를 반영한 계산":"마일리지 계산 기준"):won2(p.spend)+" 결제 내역"}</h2>
+    ${direct ? "<p>"+esc(cases[c.slug].limitCase || m.note)+"</p>" : tbl2(["사용처","쓴 돈","혜택","계산"],pointRows(c))+"<p>"+esc(reward(c))+" · "+(unit(c)==="원"?"피킹률":"적립 비율")+" "+esc(String(p.rate))+"% (연회비 차감 전)</p>"}
+    <h2 id="c5">선택 전 확인할 점</h2>
+    <p><b>추천 대상</b> · ${esc(c.fit.join(" "))}</p>
+    ${direct && cases[c.slug].limitCase && c.slug.startsWith("hyundai-") ? "" : "<p>"+esc(c.pros.join(" "))+"</p>"}<p>${esc(c.cons.join(" "))}</p>
+`;
+  } else {
   if (m) {
     s += `<section class="post-body"><h2>대한항공 마일리지 · ${direct ? '직접 적립' : '포인트 전환'}</h2>
     ${tbl2(['구분','예상 마일·한도'], [['국내 일반 100만원',m.estimate],['월 한도',m.monthly || caps.monthly],['연간 한도',m.annual]])}
@@ -732,6 +786,7 @@ function pageCard(c) {
   }
   s += `<h2 id="c5">5. ${esc(c.name)} 장점과 단점</h2>\n<div class="pc-grid"><div><h3>장점</h3><ul>${(c.pros || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div><div><h3>단점</h3><ul>${(c.cons || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></div>\n`;
   if ((c.fit || []).length) s += `<h3>이런 분께 맞아요</h3><ul>${c.fit.map(x => `<li>${esc(x)}</li>`).join("")}</ul>\n`;
+  }
   s += `</article>\n${annualTool(c, lowestFee(c))}\n${cardComparison(c, rel)}\n<a class="post-cta" href="/cards.html"><span>카드 혜택 계산기에 등록된 10종 비교하기</span><b>→</b></a>\n`;
   if (faq.length) s += `<section class="post-faq"><h2>자주 묻는 질문</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</section>\n`;
   if (src.length) s += references(src, c.checked || c.updated || c.date);

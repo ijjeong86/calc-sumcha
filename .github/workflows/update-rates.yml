@@ -52,6 +52,8 @@ jobs:
           node scripts/fetch-photos.mjs
       - name: 시즌 바로가기 바꾸기
         run: node scripts/season.mjs
+      - name: 할인 행사와 파킹통장 검토 기한 점검
+        run: node scripts/deals-due.mjs
       - name: 정보 글 만들기
         run: node scripts/build-posts.mjs
       - uses: actions/configure-pages@v5

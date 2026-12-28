@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "products": [
     {
       "id": "kbank",
@@ -19,7 +19,8 @@
       "source": "https://www.kbanknow.com/web/product/deposit/plusbox",
       "pay": "매월",
       "note": "입출금통장 연결 · 바로 이자받기 가능",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "kakao",
@@ -39,7 +40,8 @@
       "source": "https://www.kakaobank.com/products/safeboxes",
       "pay": "매월",
       "note": "연결계좌 필요 · 요청 시 이자받기 가능",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "toss",
@@ -55,7 +57,9 @@
       "source": "https://www.tossbank.com/product-service/savings/space-account",
       "pay": "매일",
       "note": "토스뱅크 통장으로만 출금 가능",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28",
+      "reviewUrl": "https://www.tossbank.com/product-service/savings/space-account"
     },
     {
       "id": "mono",
@@ -90,7 +94,8 @@
           200,
           "KB와 모니모 모두 동의"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "shinhan",
@@ -113,7 +118,8 @@
           100,
           "전월 해당 계좌 또는 신한은행 결제 신한카드를 땡겨요페이에 등록하고 월 1회 이상 주문 결제"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "hana",
@@ -136,7 +142,9 @@
           200,
           "급여로 인정되는 월 50만원 이상 입금"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28",
+      "reviewUrl": "https://m.hanabank.com/cont/event/new/event01/1522104_152465.jsp"
     },
     {
       "id": "woori",
@@ -167,7 +175,9 @@
           365,
           "급여이체"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28",
+      "reviewUrl": "https://pay.naver.com/savings/detail/e6bb080c0b08a8a4421ba7525cdd23a8"
     },
     {
       "id": "pension",
@@ -182,7 +192,7 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/woori-bank/wonder-life-pension-account",
       "pay": "매월",
-      "note": "첫 2개월 실적 유예는 별도 확인",
+      "note": "첫 2개월 실적 유예는 별도 확인 · 우대 한도 초과분은 기본금리로 가정한 예시입니다.",
       "bonus": [
         [
           "연금",
@@ -198,7 +208,8 @@
           365,
           "연금"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "npay",
@@ -213,7 +224,7 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/woori-bank/npay-account",
       "pay": "매월",
-      "note": "신규 1년 기준 · 이벤트 75만좌 한도 확인",
+      "note": "신규 1년 기준 · 이벤트 75만좌 한도 확인 · 우대 한도 초과분은 기본금리로 가정한 예시입니다.",
       "bonus": [
         [
           "간편결제",
@@ -233,7 +244,8 @@
       "eventWindow": [
         "2026-10-21",
         "2027-04-21"
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "wallet",
@@ -248,7 +260,7 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/woori-bank/samsung-wollet-money-account",
       "pay": "매월",
-      "note": "첫 가입 1년 기준",
+      "note": "첫 가입 1년 기준 · 우대 한도 초과분은 기본금리로 가정한 예시입니다.",
       "bonus": [
         [
           "간편결제",
@@ -268,7 +280,8 @@
       "eventWindow": [
         "",
         "2026-12-31"
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "cj",
@@ -283,15 +296,17 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/woori-bank/cj-pay-account",
       "pay": "매월",
-      "note": "",
+      "note": "신규 가입 첫해 기준. 2025년 12월 10일까지 가입한 고객 대상 특별금리는 제외했어요. · 우대 한도 초과분은 기본금리로 가정한 예시입니다.",
       "bonus": [
         [
           "간편결제",
           1.9,
           200,
-          "CJ PAY 우리 통장 서비스 이용 · 신규 1년 이내"
+          "CJ PAY 우리 통장 서비스 이용 · 신규 1년 이내",
+          365
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ez",
@@ -315,7 +330,8 @@
           "은행 순신규 고객 6개월간 (182일로 추정)",
           182
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "im",
@@ -332,7 +348,8 @@
       "pay": "매월",
       "note": "만 18세 이상 연결계좌 보유 · 계좌당 5천만원 한도",
       "bonus": [],
-      "cap": 5000
+      "cap": 5000,
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ibk",
@@ -355,7 +372,8 @@
           300,
           "전월 급여이체 조건 충족 (인정 입금 월 50만원 이상)"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "nh",
@@ -383,7 +401,8 @@
         "급여이체",
         "카드실적",
         "자동이체"
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "kj",
@@ -407,7 +426,8 @@
       "source": "https://pay.naver.com/savings/detail/8c94f9ea922d4f8bfe0a70e9644a3c28?from=search",
       "pay": "매주",
       "note": "만 17세 이상 내국인 · 직전 6개월 입출금 계좌 보유·거래 이력 없음 · 7만좌 한정",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "jbb",
@@ -452,7 +472,8 @@
           "가입 우대"
         ]
       ],
-      "whole": true
+      "whole": true,
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "jbs",
@@ -497,7 +518,8 @@
           "가입 우대"
         ]
       ],
-      "whole": false
+      "whole": false,
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "bnk",
@@ -540,7 +562,8 @@
       "eventWindow": [
         "2026-11-17",
         "2026-12-31"
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "hb",
@@ -571,7 +594,8 @@
           0,
           "수시입출금 포함 예·적금 가입 이력 없음"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "fi",
@@ -595,7 +619,8 @@
       "source": "https://pay.naver.com/savings/detail/c02a450f4961cb82e4730d8f2f9a62b4",
       "pay": "매월",
       "note": "개인 1인 1계좌",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "fimin",
@@ -626,7 +651,8 @@
           0,
           "토스·카카오페이·네이버페이·페이코 중 한 곳에 계좌 등록"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "fiasset",
@@ -647,7 +673,8 @@
       "pay": "매월",
       "note": "3억원 이상 시 전체 잔액에 높은 금리 적용",
       "bonus": [],
-      "whole": true
+      "whole": true,
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "fisa",
@@ -663,7 +690,8 @@
       "source": "https://ppakkomi.com/parking-accounts/daol-savings-bank/fi-savings",
       "pay": "매월",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "moa",
@@ -687,7 +715,8 @@
       "source": "https://ppakkomi.com/parking-accounts/moa-savings-bank/e-parking-account",
       "pay": "분기별",
       "note": "만 19세 이상 개인 · 앱 전용",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "jt",
@@ -711,7 +740,8 @@
       "source": "https://ppakkomi.com/parking-accounts/jt-savings-bank/jeompeueop-ii-savings",
       "pay": "매월",
       "note": "개인 1인 1계좌",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "acu",
@@ -727,7 +757,8 @@
       "source": "https://ppakkomi.com/parking-accounts/acuon-savings-bank/gosuik-free-deposit-2",
       "pay": "분기별",
       "note": "개인 1인 1계좌",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "wf",
@@ -747,7 +778,8 @@
       "source": "https://www.woorisavingsbank.com/product/deposite/view.do?prdSn=317",
       "pay": "분기별",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ds",
@@ -767,7 +799,8 @@
       "source": "https://ppakkomi.com/parking-accounts/daishin-savings-bank/deodeurigo-checking-account",
       "pay": "매월",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "dbm",
@@ -791,7 +824,8 @@
       "source": "https://ppakkomi.com/parking-accounts/db-savings-bank/m-dreambig-savings",
       "pay": "매월",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "db",
@@ -815,7 +849,8 @@
       "source": "https://ppakkomi.com/parking-accounts/db-savings-bank/dreambig-savings",
       "pay": "매월",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ibks",
@@ -839,7 +874,8 @@
       "source": "https://ppakkomi.com/parking-accounts/ibk-savings-bank/ibksb-e-parking-account",
       "pay": "분기별",
       "note": "만 19세 이상 내국인 · 기존 파킹통장 보유자 제한",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "shs",
@@ -863,7 +899,8 @@
       "source": "https://ppakkomi.com/parking-accounts/shinhan-savings-bank/shinhan-parking-account",
       "pay": "매월",
       "note": "만 19세 이상 · 최근 20영업일 입출금 계좌 개설 이력 확인",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "goryo",
@@ -898,7 +935,8 @@
           0,
           "연결한 당행 체크카드 전월 10만원 이상"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ok",
@@ -942,7 +980,8 @@
       ],
       "tags": [
         "간편결제"
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "okflex",
@@ -966,7 +1005,8 @@
       "source": "https://www.oksavingsbank.com/product/withdraw/parking.jsp",
       "pay": "매월",
       "note": "OK 보통예금 미보유 개인",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "pep",
@@ -986,7 +1026,8 @@
       "source": "https://pepperbank.kr/product/deposite/view.pepper?prdSn=98",
       "pay": "분기별",
       "note": "디지털페퍼 앱 · 1인 1계좌",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "bs",
@@ -1005,7 +1046,7 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/bnk-savings-bank/samsamhan-parking-account",
       "pay": "분기별",
-      "note": "",
+      "note": " · 1억원 초과분 금리 재확인 필요. 확인 범위까지만 계산합니다.",
       "bonus": [
         [
           "마케팅 동의",
@@ -1013,7 +1054,9 @@
           0,
           "마케팅 수신 동의"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28",
+      "verifiedLimit": 10000
     },
     {
       "id": "soda",
@@ -1032,8 +1075,10 @@
       ],
       "source": "https://ppakkomi.com/parking-accounts/sbi-savings-bank/cider-checking-account",
       "pay": "매월",
-      "note": "",
-      "bonus": []
+      "note": " · 1억원 초과분 금리 재확인 필요. 확인 범위까지만 계산합니다.",
+      "bonus": [],
+      "rateChecked": "2026-12-28",
+      "verifiedLimit": 10000
     },
     {
       "id": "life",
@@ -1076,7 +1121,8 @@
           200,
           "신규 고객 개설 후 1년 이내"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "fic",
@@ -1115,7 +1161,8 @@
           5000,
           "연결한 페이 월 1회 이상 거래"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "jin",
@@ -1124,18 +1171,16 @@
       "kind": "저축은행",
       "rates": [
         [
-          2000,
-          2.5
-        ],
-        [
           0,
-          1
+          3
         ]
       ],
       "source": "https://ppakkomi.com/parking-accounts/jinju-savings-bank/genie-parking-account",
       "pay": "분기별",
-      "note": "",
-      "bonus": []
+      "note": "12월 28일 비교 자료 기준. 5천만원 초과분의 금리는 확인되지 않아 그보다 큰 금액은 비교에서 제외합니다.",
+      "bonus": [],
+      "rateChecked": "2026-12-28",
+      "verifiedLimit": 5000
     },
     {
       "id": "osbs",
@@ -1155,7 +1200,8 @@
       "source": "https://www.osb.co.kr/ib20/mnu/HOM00211",
       "pay": "분기별",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "osbe",
@@ -1175,7 +1221,8 @@
       "source": "https://ppakkomi.com/parking-accounts/osb-savings-bank/e-savings",
       "pay": "분기별",
       "note": "",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "ki",
@@ -1199,7 +1246,8 @@
       "source": "https://ppakkomi.com/parking-accounts/kiwoom-savings-bank/parking-account",
       "pay": "분기별",
       "note": "비대면 앱 가입",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "yr",
@@ -1228,7 +1276,8 @@
           0,
           "당행 대출·적금 자동이체 등록"
         ]
-      ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "kiwi",
@@ -1270,7 +1319,9 @@
       ],
       "tags": [
         "간편결제"
-      ]
+      ],
+      "rateChecked": "2026-12-28",
+      "reviewUrl": "https://m.kbsavings.com/mobweb/kiwisavings/liivSavingsProd2.do?KIWI_GOODS_CODE=kiwiPAK"
     },
     {
       "id": "mini",
@@ -1320,7 +1371,9 @@
       ],
       "tags": [
         "자동이체"
-      ]
+      ],
+      "rateChecked": "2026-12-28",
+      "reviewUrl": "https://ppakkomi.com/parking-accounts/kb-savings-bank/pangpang-mini-account"
     },
     {
       "id": "kiwic",
@@ -1340,7 +1393,15 @@
       "source": "https://ppakkomi.com/parking-accounts/kb-savings-bank/kiwi-checking-account",
       "pay": "분기별",
       "note": "",
-      "bonus": []
+      "bonus": [
+        [
+          "kiwibank 체크카드",
+          0.2,
+          20000,
+          "이자 결산 전월(2·5·8·11월) 말 기준 직전 3개월 동안 이 통장으로 KB국민 kiwibank 체크카드 결제 1회 이상"
+        ]
+      ],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "charm",
@@ -1364,7 +1425,8 @@
       "source": "https://ppakkomi.com/parking-accounts/cham-savings-bank/parking-account",
       "pay": "분기별",
       "note": "만 19세 이상 내국인 · SB톡톡플러스",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     },
     {
       "id": "yes",
@@ -1392,7 +1454,8 @@
       "source": "https://ppakkomi.com/parking-accounts/kiwoom-yes-savings-bank/yes-parking-account",
       "pay": "분기별",
       "note": "만 19세 이상 내국인 · SB톡톡플러스",
-      "bonus": []
+      "bonus": [],
+      "rateChecked": "2026-12-28"
     }
   ]
 }

@@ -15,4 +15,13 @@ for (const f of (await readdir("posts")).filter(n => n.endsWith(".md")).sort()) 
     : refresh === "monthly" ? today.slice(0, 7) > last.slice(0, 7) : false;
   (isDue ? due : ok).push(`${f}  (${refresh}, 마지막 확인 ${last}, ${d}일 전)`);
 }
+const parking=JSON.parse(await readFile("site/data/parking.json","utf8"));
+const stale=parking.products.filter(p=>!p.rateChecked || days(p.rateChecked,today)>=7);
+const reminders=[...due,...stale.map(p=>p.bank+" "+p.name+" 금리 재확인 "+(p.rateChecked||"기준일 없음"))];
+console.log("파킹통장 재확인 "+stale.length+"건");
+if(process.env.GITHUB_STEP_SUMMARY && reminders.length) {
+  const {appendFile}=await import("node:fs/promises");
+  await appendFile(process.env.GITHUB_STEP_SUMMARY,"## 자료 재확인 대상\n"+reminders.map(s=>"- "+s).join("\n")+"\n");
+  console.log("::warning::할인 글 "+due.length+"편, 파킹통장 "+stale.length+"개 자료 재확인 필요");
+}
 console.log(`기준일 ${today}\n\n다시 확인할 글 ${due.length}편:\n${due.map(x => "  - " + x).join("\n") || "  없음"}\n\n아직 괜찮은 글 ${ok.length}편:\n${ok.map(x => "  - " + x).join("\n")}`);
