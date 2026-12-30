@@ -116,7 +116,7 @@ function render(){const v=id=>Math.max(0,+$(id).value||0);
   if(kind==="etc"&&g&&t.inc<=5e4)tp.push(`기타소득금액이 5만원 이하라(지급액 12만 5천원 이하) <b>세금을 떼지 않아요.</b>`);
   if(kind==="etc")tp.push(`기타소득은 1년 기타소득금액(지급액의 40%)이 <b>300만원 이하</b>면 8.8%로 끝내거나(분리과세) 5월에 다른 소득과 합쳐 신고하는 것 중 고를 수 있어요. 1년 지급액으로 치면 750만원이에요. 지금 입력 기준 1년 기타소득금액은 <b>${won(t.inc*n)}</b>이에요.`);
   else tp.push(`3.3%는 세금을 <b>미리 떼어 둔 것</b>이에요. 다음 해 5월 종합소득세 신고 때 1년 소득과 경비로 다시 계산해서, 미리 낸 세금이 더 많으면 돌려받고 적으면 더 내요. 신고하지 않으면 환급도 받을 수 없어요.`);
-  if(kind==="biz"&&g){const ins=f10(Math.min(Math.max(g,41e4),659e4)*.0475)+f10(g*.03595)+f10(f10(g*.03595)*.1314)+f10(g*.009);
+  if(kind==="biz"&&g){const ins=f10(Math.min(Math.max(g,41e4),659e4)*.05)+f10(g*.03595)+f10(f10(g*.03595)*.139)+f10(g*.009);
     tp.push(`같은 ${won(g)}을 4대보험 가입 근로자 월급으로 받으면 4대보험만 약 <b>${won(ins)}</b>이 빠져요(2026년 요율, 소득세 별도). 대신 실업급여·국민연금 가입 기간이 쌓여요. 자세한 비교는 <a href="insurance.html">4대보험 계산기</a>에서 볼 수 있어요.`);}
   $("tip").innerHTML=tp.join("<br><br>");
   let tb=`<tr><th>세전 지급액</th><th style="text-align:right">3.3% 뗀 뒤</th><th style="text-align:right">8.8% 뗀 뒤</th></tr>`;
